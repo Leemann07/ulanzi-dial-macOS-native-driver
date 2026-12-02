@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install and use Dial OSS with the Ulanzi D100H on macOS.">
+  <meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2026" media="(prefers-color-scheme: dark)">
+  <title>Dial OSS User Guide</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell nav-inner">
+      <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"></span>Dial OSS</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html#features">Features</a>
+        <a href="guide.html" aria-current="page">User guide</a>
+        <a href="https://github.com/clementmouchet/ulanzi-D100H-native-driver">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell guide-layout" id="main" tabindex="-1">
+    <header class="guide-intro">
+      <h1>Dial OSS user guide</h1>
+      <p class="lead">Set up the Ulanzi D100H and map its buttons and dial on your Mac.</p>
+    </header>
+
+    <aside class="guide-toc">
+      <nav aria-label="On this page">
+        <p class="toc-title">On this page</p>
+        <ul>
+          <li><a href="#install">Install Dial OSS</a></li>
+          <li><a href="#connect-the-d100h">Connect the D100H</a></li>
+          <li><a href="#map-a-control">Map a control</a></li>
+          <li><a href="#available-actions">Available actions</a></li>
+          <li><a href="#application-profiles">Application profiles</a></li>
+          <li><a href="#macros">Macros</a></li>
+          <li><a href="#combinations">Combinations</a></li>
+          <li><a href="#virtual-shuttle">Virtual Shuttle</a></li>
+          <li><a href="#settings-files">Settings files</a></li>
+          <li><a href="#apple-intelligence">Apple Intelligence</a></li>
+          <li><a href="#mcp-setup">MCP setup</a></li>
+          <li><a href="#agent-edit-setup">ACP and command-line edits</a></li>
+          <li><a href="#undo-and-redo">Undo and redo</a></li>
+          <li><a href="#run-at-login">Run at login</a></li>
+          <li><a href="#remove-dial-oss">Remove Dial OSS</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="guide-content">
+      <section aria-labelledby="install">
+        <h2 id="install">Install Dial OSS</h2>
+        <p>Dial OSS targets macOS 15 or later on Apple silicon and Intel. Testing with a physical D100H is pending.</p>
+        <p>Check <strong>Apple menu → About This Mac</strong>. Choose <strong>Dial OSS (Apple silicon).dmg</strong> for an Apple chip or <strong>Dial OSS (Intel).dmg</strong> for an Intel processor. <a href="index.html#get-dial-oss">Dial OSS downloads</a></p>
+        <p>Open the matching disk image and drag <strong>Dial OSS</strong> to Applications. Opening the app starts the bundled <strong>Dial OSS Driver</strong>.</p>
+        <p>If macOS blocks a copy you trust, follow Apple’s instructions for opening an app from an unidentified developer. <a href="https://support.apple.com/en-us/102445">Open a trusted copy</a></p>
+      </section>
+
+      <section aria-labelledby="connect-the-d100h">
+        <h2 id="connect-the-d100h">Connect the D100H</h2>
+        <ol>
+          <li>Quit Ulanzi Studio if it is running. Both apps use the same Bluetooth connection.</li>
+          <li>Power on the D100H. Put it in pairing mode if needed and connect to <strong>Ulanzi Dial</strong> in <strong>System Settings → Bluetooth</strong>.</li>
+          <li>Open Dial OSS and allow Bluetooth access for <strong>Dial OSS Driver</strong> when macOS prompts you.</li>
+          <li>When Dial OSS offers Accessibility setup, choose <strong>Request Access…</strong> and enable <strong>Dial OSS Driver</strong> in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.</li>
+        </ol>
+        <p>If the driver is missing from the list, choose <strong>Copy Driver Folder Path</strong> in the setup sheet. In Accessibility, click <strong>+</strong>, press <strong>Shift–Command–G</strong>, and paste the path. Select <strong>Dial OSS Driver</strong>, click <strong>Open</strong>, then turn it on. If Dial OSS still shows that access is needed, choose <strong>Relaunch After Enabling Access</strong>. Click <strong>Done</strong> once access is enabled.</p>
+        <p>You can choose <strong>Set Up Later</strong> and keep editing mappings. To resume, choose <strong>Set Up…</strong> in the warning banner or <strong>Driver Settings… → Set Up Accessibility…</strong>.</p>
+        <p>When you upgrade from a version that ran the driver inside Settings, Dial OSS keeps your saved mappings and preferences, including your launch-at-login choice. macOS may ask for Bluetooth and Accessibility access for <strong>Dial OSS Driver</strong>.</p>
+        <p>Dial OSS connects over Bluetooth. On the <a href="https://www.ulanzi.com/products/d100h-dial-creative-controller-i003">Dual-Mode D100H</a>, disconnect USB before connecting over Bluetooth.</p>
+        <p>If the dial is missing, wake it and check that it is using the paired slot for this Mac. If you previously declined Bluetooth access, enable <strong>Dial OSS Driver</strong> in <strong>System Settings → Privacy &amp; Security → Bluetooth</strong>. Choose <strong>Reconnect</strong> in <strong>Driver Settings…</strong> to retry.</p>
+      </section>
+
+      <section aria-labelledby="map-a-control">
+        <h2 id="map-a-control">Map a control</h2>
+        <p>In Settings, select a profile and use the <strong>Control</strong> picker at the top of the editor on the right to choose a control from <strong>Left Side</strong>, <strong>Top</strong>, <strong>Right Side</strong>, or <strong>Dial</strong>. In <strong>Diagram</strong>, select a button or the dial directly, or choose <strong>Left</strong> or <strong>Right</strong> in the <strong>Turn</strong> and <strong>Press and Turn</strong> rows. <strong>List</strong> shows the same four groups. Under <strong>Dial</strong>, assign <strong>Dial Click</strong>, <strong>Turn Counterclockwise</strong>, <strong>Turn Clockwise</strong>, <strong>Press and Turn Counterclockwise</strong>, and <strong>Press and Turn Clockwise</strong> separately. By default, turning the dial scrolls vertically by one line per step.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-settings.png">
+            <img src="images/dial-oss-settings.png" width="2432" height="1664" alt="The Premiere Pro profile maps a clockwise dial turn to the Right Arrow key to advance one frame." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>Use the live input preview to see which control the app receives. The right side of the Settings header shows the connection status and the battery level when the dial reports it.</p>
+        <p>For a top or side button, use <strong>Trigger</strong> to assign actions for a press, double press, long press, or holding the button while turning the dial in either direction.</p>
+        <h3 id="profile-preview">Preview the profile</h3>
+        <p>Choose <strong>Preview</strong> beside <strong>Diagram</strong>. Button assignments appear around the D100H, with wheel mappings, combinations, and configured button triggers below. Scroll to see Virtual Shuttle positions and configured transitions. Select a mapping to highlight its controls on the device.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-profile-preview.png">
+            <img src="images/dial-oss-profile-preview.png" width="2432" height="1664" alt="Dial OSS Preview with annotated D100H buttons, wheel mappings, and combinations visible together." loading="lazy" decoding="async">
+          </a>
+        </figure>
+      </section>
+
+      <section aria-labelledby="available-actions">
+        <h2 id="available-actions">Available actions</h2>
+        <dl>
+          <dt>Keyboard shortcut</dt>
+          <dd>Record a chord or pick a key. A modifier-only draft waits until you assign its key. On a physical button, use Repetition to hold a shortcut or set how often it repeats.</dd>
+          <dt>Scroll and smooth scroll</dt>
+          <dd>Scroll by lines or ease through a set number of pixels per dial detent. Set a direction and optional modifier keys for each mapping.</dd>
+          <dt>Mouse click</dt>
+          <dd>Send single, double, or triple clicks with optional modifier keys, or toggle a left or right button lock.</dd>
+          <dt>Modifier Keys</dt>
+          <dd>Hold Control, Option, Shift, or Command with a physical button. Dial inputs and macro steps tap the selected modifiers.</dd>
+          <dt>System Control</dt>
+          <dd>Use Windows and Desktop to switch Spaces, cycle windows, or open Mission Control. Window Tiling can fill, center, or arrange windows. Find Spotlight and screenshots under System Tools and keyboard navigation under Accessibility.</dd>
+          <dt>Open an app</dt>
+          <dd>Choose an application to open.</dd>
+          <dt>Open Website</dt>
+          <dd>Enter an HTTP or HTTPS address.</dd>
+          <dt>Type text</dt>
+          <dd>Enter a saved snippet in the focused text field.</dd>
+          <dt>Switch profile</dt>
+          <dd>Cycle profiles for the current app, select a named profile, or resume automatic selection.</dd>
+          <dt>Run macro</dt>
+          <dd>Run a saved sequence of actions and delays.</dd>
+        </dl>
+        <p><strong>Switch Space Left</strong> and <strong>Switch Space Right</strong> use Control–Left Arrow and Control–Right Arrow. Enable both shortcuts in <strong>System Settings → Keyboard → Keyboard Shortcuts → Mission Control</strong> if needed. <a href="https://support.apple.com/en-sg/guide/mac-help/-mh14112/mac">Apple’s Spaces guide</a></p>
+      </section>
+
+      <section aria-labelledby="application-profiles">
+        <h2 id="application-profiles">Application profiles</h2>
+        <p>The sidebar shows <strong>All Applications</strong> first, then groups profiles A–Z by name. Names that begin with a number or fall outside A–Z appear under <strong>#</strong>.</p>
+        <p>Shift-click to select a range of profiles, or Command-click to add or remove individual profiles from the selection. With the sidebar focused, press <strong>Command–Delete</strong> to delete the selection. For a multi-profile selection, right-click a selected row and choose <strong>Delete Selected Profiles</strong>. <strong>Command–Z</strong> restores the deleted profiles together.</p>
+        <p><strong>All Applications</strong> supplies the mappings when the frontmost app has no profile. Add an application profile in Settings and choose its app, then edit the controls for that profile. Dial OSS switches profiles when you switch apps, and controls without an override keep their All Applications mapping.</p>
+        <p>The profile you’re editing appears below <strong>Ulanzi D100H</strong> on the left of the Settings header. On the right, <strong>Active App</strong> appears below connection status and shows the icon and name of the last app you used outside Dial OSS. A green dot in the profile sidebar marks the active profile. Click its row to edit its mappings.</p>
+        <p>Choose the same app again when adding a profile to create another one. Select a profile and use the <strong>Default profile</strong> picker in the header to choose which profile activates when you switch to that app. A star marks the default in the sidebar.</p>
+        <p>Open the Dial OSS menu bar menu and point to the connected device. If the current app has multiple profiles, choose one under the app’s name. Changing apps ends that selection. To keep a profile active across apps, choose it under <strong>Manual Profiles</strong>. Choose <strong>Resume Automatic Selection</strong> to follow the frontmost app again.</p>
+        <p>Assign <strong>Switch Profile → Next Profile for Current App</strong> or <strong>Previous Profile for Current App</strong> to a control to cycle that app’s profiles. The <strong>Including Manual</strong> choices also cycle through manual profiles. To use a different profile temporarily from Settings, right-click it and choose <strong>Use for</strong> the active app. Choose <strong>Resume Automatic Selection</strong> to return to the default.</p>
+        <p>Enable <strong>Driver Settings → Profile Switching → Show profile switch overlay</strong> to see a brief on-screen profile name after a mapped switch within the same app. The overlay leaves Notification Center clear.</p>
+        <p>Use the profile’s context menu to duplicate, rename, or rebind it. Drag the divider to resize the profile sidebar.</p>
+      </section>
+
+      <section aria-labelledby="macros">
+        <h2 id="macros">Macros</h2>
+        <p>Open <strong>Macros…</strong> and create a macro. Choose <strong>Add Step</strong>, select an action or <strong>Wait</strong>, and set the delay before the step. Eligible actions can repeat at a configured interval.</p>
+        <p>Use <strong>Add Group</strong> to cycle through multiple sequences, one per activation. Choose <strong>Done</strong>, then assign the macro to a control with <strong>Run Macro</strong>.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-macros.png">
+            <img src="images/dial-oss-macros.png" width="1802" height="1324" alt="A Premiere Pro macro goes to the previous edit, advances two frames, and adds a marker." loading="lazy" decoding="async">
+          </a>
+          <figcaption>Place a review marker two frames after a cut in Premiere Pro.</figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="combinations">
+        <h2 id="combinations">Combinations</h2>
+        <p>Choose <strong>Combinations…</strong> in the mapping inspector and select inputs on the diagram. Assign one action to the combination, such as a keyboard shortcut, smooth scroll, or macro. Set shared combinations in <strong>All Applications</strong>, then override or disable them in individual profiles.</p>
+        <table aria-label="Mapping counts by Virtual Shuttle trigger">
+          <thead>
+            <tr><th scope="col">Virtual Shuttle trigger</th><th scope="col">Physical combinations</th><th scope="col">Virtual zones and transitions</th><th scope="col">Total</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Off</th><td>755</td><td>0</td><td><strong>755</strong></td></tr>
+            <tr><th scope="row">Any side button</th><td>372</td><td>225</td><td><strong>597</strong></td></tr>
+            <tr><th scope="row">Press and Turn Dial</th><td>501</td><td>225</td><td><strong>726</strong></td></tr>
+            <tr><th scope="row">Click Dial to Toggle</th><td>628</td><td>225</td><td><strong>853</strong></td></tr>
+          </tbody>
+        </table>
+        <p>With Virtual Shuttle off, the physical total includes 120 button-only sets and 635 button-and-dial combinations. A side trigger reserves one button. <strong>Press and Turn Dial</strong> reserves <strong>Press and Turn Counterclockwise</strong> and <strong>Press and Turn Clockwise</strong>. <strong>Click Dial to Toggle</strong> reserves <strong>Dial Click</strong>. Physical counts include the combinations available between shuttle sessions and depend on which simultaneous inputs the hardware reports.</p>
+        <p>Every enabled trigger supports 225 virtual inputs across 15 zones and 210 directed transitions. Longer transitions use the sequence of dial detents. <a href="#virtual-shuttle">Map zones and transitions</a></p>
+        <p>For one-handed use, press neighboring top buttons with two fingers or hold a side button with your thumb while you use the dial. Assign these examples in the matching app profile.</p>
+        <ul>
+          <li><strong>Premiere Pro.</strong> Press <strong>Top Left + Top Middle</strong> to add a marker (<kbd>M</kbd>). <a href="https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html">Premiere shortcuts</a></li>
+          <li><strong>After Effects.</strong> Hold <strong>Upper Left</strong> and turn counterclockwise for the previous frame (<kbd>Page Up</kbd>) or clockwise for the next frame (<kbd>Page Down</kbd>). Hold the same button and click the dial to start or stop the preview (<kbd>Space</kbd>). <a href="https://helpx.adobe.com/after-effects/desktop/get-started/keyboard-shortcuts/keyboard-shortcuts-reference.html">After Effects shortcuts</a></li>
+          <li><strong>Lightroom Classic.</strong> With a local adjustment brush active, hold <strong>Lower Left</strong> and turn the dial. Turn counterclockwise for a smaller brush (<kbd>[</kbd>) or clockwise for a larger brush (<kbd>]</kbd>). <a href="https://helpx.adobe.com/lightroom-classic/desktop/introduction-to-lightroom-classic/keyboard-shortcuts.html">Lightroom Classic shortcuts</a></li>
+        </ul>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-combinations.png">
+            <img src="images/dial-oss-combinations.png" width="1632" height="1294" alt="An After Effects mapping sends Page Down to advance a frame when you hold Upper Left and turn the dial clockwise." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>Choose <strong>Record Combination…</strong> to use the connected D100H. Hold the buttons together and release one to record a button-only combination. To record a dial input, hold the buttons while you click or turn the dial. The device reports <strong>Dial Click</strong> on release, so keep the other buttons held until then. Choose <strong>Press and Turn Counterclockwise</strong> or <strong>Press and Turn Clockwise</strong> for a turn with the dial held down.</p>
+        <p>The held buttons must match the saved set exactly. Adding a button changes the combination. A dial-turn combination runs on each matching detent. When button combinations overlap, the shorter one can wait briefly for more buttons or wait until release if a dial combination is possible.</p>
+        <p>A matching combination takes priority over its individual mappings. A standalone press on a button used in a combination waits for release, so a standalone hold or repeat mapping sends one press. With <strong>Click Dial to Toggle</strong>, a dial click toggles Virtual Shuttle even when other buttons are held. While a side-button or click-to-toggle shuttle is active, it handles all dial turns.</p>
+      </section>
+
+      <section aria-labelledby="virtual-shuttle">
+        <h2 id="virtual-shuttle">Virtual Shuttle</h2>
+        <p>Open <strong>Driver Settings… → Virtual Shuttle</strong> to choose the default activation. To choose a trigger or <strong>Off</strong> for a profile, use the <strong>Virtual Shuttle</strong> picker below <strong>Control</strong> in the <strong>Diagram</strong> or <strong>List</strong> mapping inspector. Select <strong>Use Driver Default</strong> to resume following the driver setting.</p>
+        <ul>
+          <li><strong>Click Dial to Toggle.</strong> Click the dial to enter Virtual Shuttle at Center. Turn to move through the positions, then click again to return to Center and restore normal turns. The mode stays active through pauses and resets when you switch apps or profiles or disconnect the dial. The dial click is reserved for toggling, even when you hold other buttons. The seven buttons keep their mappings. Both kinds of dial turns control the shuttle while it is active.</li>
+          <li><strong>Side button.</strong> Hold the selected side button while turning the dial. Release the button to return to Center.</li>
+          <li><strong>Press and Turn Dial.</strong> Press and turn the dial to move through the positions. The shuttle returns to Center after the configured idle timeout or when you turn the dial normally.</li>
+        </ul>
+        <p>With a Virtual Shuttle trigger enabled for the selected profile, open <strong>Diagram</strong> or <strong>Preview</strong> and use that trigger on your connected D100H. Both views show the current shuttle position and highlight transitions as you turn the dial.</p>
+        <p>In <strong>Diagram</strong>, click a blue marker along the top of the dial or a position on the shuttle track to edit its mapping. Select <strong>All Applications</strong> to edit mappings shared by profiles.</p>
+        <p>To map a transition, click a directional arrow between positions on the track. You can also choose a transition from the inspector’s <strong>Control</strong> menu or expand <strong>Shuttle Transitions</strong> in <strong>List</strong>. Set <strong>From</strong> and <strong>To</strong> to any two different positions. Click <strong>Swap</strong> to reverse the direction.</p>
+        <p>Turn in one direction with no more than half a second between detents to trigger a longer transition such as <strong>Center → Right 3</strong>. A pause or reversal starts a new sweep. If more than one assigned transition matches the current arrival, the longest one runs. On return to Center, a direct return mapping takes priority over the adjacent transitions crossed on the way back.</p>
+        <p>Drag the body of the optional overlay to move it, or drag any corner to resize it proportionally. Dial OSS remembers the overlay’s size and position.</p>
+        <p>Use <strong>Driver Settings… → Virtual Shuttle → Overlay appearance</strong> to choose <strong>Clear Glass</strong>, <strong>Tinted Glass</strong>, or <strong>Classic</strong>. Clear Glass is the default on macOS 26 or later. Both glass options follow the system’s light or dark appearance. Earlier macOS versions use Classic.</p>
+        <p>While Virtual Shuttle is active, the Dial OSS menu bar icon shows a ShuttlePRO v2 ring outline and the current level. Left positions show −1 through −7 and right positions show +1 through +7. At Center, <strong>Dial Only</strong> shows two short rotation arrows, one clockwise and one counterclockwise. The <strong>D100H</strong> icon shows 0. To change the dial’s built-in haptic detents, open <strong>Driver Settings… → Ulanzi D100H → Haptic feedback</strong> while the dial is connected. This is a device-wide setting.</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-virtual-shuttle.png">
+            <img src="images/dial-oss-virtual-shuttle.png" width="2432" height="1664" alt="In the Premiere Pro profile, the Virtual Shuttle transition from Right 2 to Right 3 sends L to speed up forward playback." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <h3 id="premiere-shuttle-example">Premiere Pro playback</h3>
+        <p>Use ordinary dial turns to step one frame at a time, then click the dial to switch to variable-speed playback. The example uses Premiere Pro’s J, K, and L keys. Activate the Program Monitor to try it with a sequence. <a href="https://helpx.adobe.com/premiere/desktop/render-and-export/render-sequences-for-playback/play-active-sequence-in-program-monitor.html">Adobe’s Premiere playback guide</a></p>
+        <table class="guide-mappings" aria-label="Premiere Pro Virtual Shuttle mappings">
+          <thead>
+            <tr><th scope="col">Input</th><th scope="col">Shortcut</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Ordinary Left or Right turn</td><td><kbd>←</kbd> or <kbd>→</kbd></td><td>Step one frame backward or forward</td></tr>
+            <tr><td>Center → Left 1 or Right 1</td><td><kbd>J</kbd> or <kbd>L</kbd></td><td>Start reverse or forward playback</td></tr>
+            <tr><td>Left 2 → Left 3 or Right 2 → Right 3</td><td><kbd>J</kbd> or <kbd>L</kbd></td><td>Increase speed in the same direction</td></tr>
+            <tr><td>Left 1 or Right 1 → Center</td><td><kbd>K</kbd></td><td>Stop playback</td></tr>
+          </tbody>
+        </table>
+        <p>In this mapping, Right 1 → Right 2 and Left 1 → Left 2 leave playback running at its current speed. A second dial click restores single-frame steps. <a href="index.html#preview-title">Try the animated Premiere Pro demo</a></p>
+      </section>
+
+      <section aria-labelledby="settings-files">
+        <h2 id="settings-files">Settings files</h2>
+        <p>Open <strong>Settings Files</strong> to export all settings or the current profile as a native Dial OSS file. Review a backup before replacing settings or merging everything or selected profiles. Selecting profiles brings over the profiles and macros they reference.</p>
+        <h3>Import a Studio preset</h3>
+        <ol>
+          <li>Export a single-layout D100H preset from Ulanzi Studio as an <code>.ulanziDeckProfile</code> or <code>.zip</code> file. <a href="https://bbs.ulanzistudio.com/thread-159-1-1.html">Ulanzi Studio preset instructions</a></li>
+          <li>In Dial OSS, open <strong>Settings Files → Import Settings → Ulanzi Studio Preset…</strong> and select the file. Click the D100H diagram or a mapping row to inspect that control. <strong>Not imported</strong> explains any skipped actions, including actions that depend on Studio plug-ins.</li>
+          <li>Studio exports omit the application assignment. Use <strong>Choose Application…</strong> to bind the new profile to an installed app, or leave it as a manual profile. Choose <strong>Import Profile</strong> to add it. To activate a manual profile, right-click its row and choose <strong>Use for</strong> the active app, or use a <strong>Switch Profile</strong> mapping that includes manual profiles.</li>
+        </ol>
+        <p>Dial OSS converts shortcuts, text, multimedia, HTTP and HTTPS websites, and actions that open installed macOS apps. It maps supported Studio button and dial gestures to native controls. Multi Action and Multi Action Switch become macros with ordered steps and delays. Review character shortcuts if you use a non-US keyboard layout.</p>
+        <h3 id="import-shuttle-settings">Import Shuttle settings</h3>
+        <ol>
+          <li>Export a <strong>Shuttle OSS Backup</strong> (<code>.contourshuttle</code>) from <strong>Settings Files</strong> in Shuttle OSS.</li>
+          <li>In Dial OSS, open <strong>Settings Files → Import Settings → Shuttle OSS Backup…</strong>. Select the Shuttle model and profiles. For longer lists, the bulk selection buttons appear below the profile card. On ShuttleXpress, buttons 1 and 5 can map to the upper or lower button on their respective sides. ShuttlePRO v1 and v2 use all four side positions.</li>
+          <li>Click either device diagram or a mapping row to see the source and destination together. The review shows notes on the left and mappings, actions, and repetition on the right. Check skipped or adjusted actions, including combinations the D100H cannot reproduce.</li>
+          <li><strong>Replace All Applications Mappings</strong> is selected when the backup includes defaults for the chosen model. Choose <strong>Import Settings</strong> to apply those defaults, the selected profiles, and their referenced macros as one undoable edit. Clear the option and choose <strong>Import Profiles</strong> to keep your current defaults.</li>
+        </ol>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-shuttle-import.png">
+            <img src="images/dial-oss-shuttle-import.png" width="1372" height="1584" alt="The Premiere Pro import preview maps ShuttlePRO v2 Button 6 to Top Left and Button 8 to Top Right. Notes appear on the left." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>On ShuttlePRO v1 and v2, Buttons <strong>6</strong>, <strong>7</strong>, and <strong>8</strong> map to <strong>Top Left</strong>, <strong>Top Middle</strong>, and <strong>Top Right</strong>. Assigned actions on Buttons 1 and 4 appear under <strong>Skipped</strong> in the review.</p>
+        <p><strong>Jog Counterclockwise</strong> and <strong>Jog Clockwise</strong> transfer to <strong>Turn Counterclockwise</strong> and <strong>Turn Clockwise</strong> on the D100H. The <strong>Shuttle Ring</strong> picker defaults to <strong>Virtual Shuttle · Click Dial to Toggle</strong>. It preserves separate ring zones and transitions and uses <strong>Dial Click</strong> to toggle Virtual Shuttle. Zones keep supported repeat intervals, smooth scrolling, and held shortcuts. Center and transitions keep explicitly configured finite repeats. Check the review for timing adjustments.</p>
+        <p>Choose a specific Virtual Shuttle trigger, follow the driver default, or choose <strong>Press and Turn Actions</strong> to convert compatible ring actions to <strong>Press and Turn Counterclockwise</strong> and <strong>Press and Turn Clockwise</strong>. To migrate an official Contour file, import it into Shuttle OSS and export a <strong>Shuttle OSS Backup</strong>.</p>
+      </section>
+
+      <section aria-labelledby="apple-intelligence">
+        <h2 id="apple-intelligence">Draft mappings with Apple Intelligence</h2>
+        <ol>
+          <li>Select a profile and open <strong>Preview</strong>. Click the sparkle button to show the Agents and Apple Intelligence sidebar, or choose <strong>Settings Files → Agents and Apple Intelligence…</strong>.</li>
+          <li>Keep the current profile or create a <strong>New Profile</strong>. Use <strong>Start With</strong> to choose <strong>Blank Preset</strong> or <strong>Inherit All Applications</strong>.</li>
+          <li>Describe your mappings or choose an example. Click a control in Preview and refer to it as “this control”. For a Premiere Pro profile, ask for Top Left and Top Right to mark in and out points.</li>
+          <li>Follow <strong>Drafting steps</strong> to see which sources Dial OSS checks and what it finds. Check the updated diagram and <strong>Proposed Changes</strong>. Ask a follow-up to refine the same draft.</li>
+          <li>Choose <strong>Apply Draft</strong> to save one undoable change. Choose <strong>Discard Draft</strong> to restore the saved preview or <strong>Start Over</strong> to clear the conversation.</li>
+        </ol>
+        <p>On an application profile, ask “What shortcuts does this app have?” to see verified commands, keys, and sources. You can refer to an option by number in a follow-up, such as “Map option 2 to Top Left.”</p>
+        <figure class="app-preview guide-preview">
+          <a href="images/dial-oss-apple-intelligence.png">
+            <img src="images/dial-oss-apple-intelligence.png" width="2432" height="1840" alt="A proposed Top Right mapping for Premiere Pro appears on the device diagram beside the assistant conversation." loading="lazy" decoding="async">
+          </a>
+        </figure>
+        <p>Keep the target app running to let Dial OSS check its live menu shortcuts. Dial OSS can also read shortcut tables in the app’s installed Help.</p>
+        <p>Drafting uses Apple’s on-device model on supported Apple silicon Macs with macOS 26 or later and Apple Intelligence enabled. Preview, MCP, and the explicit JSON edit workflow below are available on Intel and macOS 15.</p>
+      </section>
+
+      <section aria-labelledby="mcp-setup">
+        <a name="mcp-setup"></a>
+        <h2 id="mcp-setup">Connect a local MCP client</h2>
+        <p>Choose <strong>Help → Copy MCP Configuration</strong> to get the path to the bundled <code>dial-oss-mcp</code> server. Set your client to run it over stdio. For a copy installed in Applications, the configuration is:</p>
+        <pre><code>{
+  "mcpServers": {
+    "dial-oss": {
+      "command": "/Applications/Dial OSS.app/Contents/MacOS/dial-oss-mcp"
+    }
+  }
+}</code></pre>
+        <p>Choose <strong>Help → Show Preset Skill in Finder</strong> for the preset-authoring skill. Use the connected client to inspect profiles, look up shortcuts, and review a backup before applying it through <strong>Settings Files</strong>. <a href="https://github.com/clementmouchet/ulanzi-D100H-native-driver/blob/main/docs/MCPTools.md">MCP tool reference</a></p>
+      </section>
+
+      <section aria-labelledby="agent-edit-setup">
+        <a name="agent-edit-setup"></a>
+        <h2 id="agent-edit-setup">Apply approved preset edits</h2>
+        <p>Configure an ACP client such as IntelliJ or Zed to run <code>/Applications/Dial OSS.app/Contents/MacOS/dial-oss-agent</code> with the argument <code>acp</code>. Its prompt-based workflow uses the on-device Apple Intelligence model. Read the proposed changes in the client before granting permission to apply them.</p>
+        <p>For an explicit JSON proposal, run the bundled command with <code>prepare proposal.json</code>. Read the returned review and pass its ID to <code>apply REVIEW_ID</code> or <code>discard REVIEW_ID</code>. Call MCP’s <code>describe_preset_schema</code> for the JSON fields and control identifiers.</p>
+        <pre><code>agent="/Applications/Dial OSS.app/Contents/MacOS/dial-oss-agent"
+"$agent" prepare proposal.json
+"$agent" apply REVIEW_ID</code></pre>
+        <p>Approved changes save as a single transaction. Undo can reverse the latest approved batch after a Settings restart when the current mappings still match it. If mappings changed after <code>prepare</code>, submit the proposal again for a fresh review.</p>
+      </section>
+
+      <section aria-labelledby="undo-and-redo">
+        <h2 id="undo-and-redo">Undo and redo</h2>
+        <p>Use <strong>Edit → Undo</strong> or <strong>Redo</strong> for mapping edits, macros, profiles, settings imports, and driver preferences. The menu names the edit. Typing in a mapping field remains one edit until you leave the field.</p>
+      </section>
+
+      <section aria-labelledby="run-at-login">
+        <h2 id="run-at-login">Run at login</h2>
+        <p>Choose <strong>Driver Settings…</strong> in Dial OSS and enable <strong>Launch at login</strong> to start <strong>Dial OSS Driver</strong> when you sign in. Closing Settings quits the editor. The driver keeps the Bluetooth connection, mappings, and global Settings shortcut running in the background.</p>
+        <p>In <strong>Driver Settings…</strong>, set <strong>Show menu bar icon</strong> to <strong>When Connected</strong> (default), <strong>Always</strong>, or <strong>Never</strong>. The menu shows the connection status, active profile, and battery percentage when the dial reports it. It also has shortcuts to Settings and Bluetooth Settings. Under <strong>Appearance</strong>, choose <strong>D100H</strong> or <strong>Dial Only</strong> independently for the Dock and menu bar. Both default to <strong>Dial Only</strong>.</p>
+        <p>Open <strong>Dial OSS</strong> from the Dock or Applications to reach Settings while disconnected. While the driver is running, you can also use the global Settings shortcut, <strong>Control–Option–Command–D</strong> by default. Change the shortcut in <strong>Driver Settings…</strong>. Choose <strong>Help → Dial OSS Help</strong> for the offline guide.</p>
+        <p>Choose <strong>Quit Driver</strong> from the menu bar to stop the driver. If the icon is hidden, set <strong>Show menu bar icon</strong> to <strong>Always</strong> in <strong>Driver Settings…</strong> first. To start the driver again, reopen <strong>Dial OSS</strong> or choose <strong>Reconnect</strong> in <strong>Driver Settings…</strong> if Settings is still open.</p>
+      </section>
+
+      <section aria-labelledby="remove-dial-oss">
+        <h2 id="remove-dial-oss">Remove Dial OSS</h2>
+        <p>In <strong>Driver Settings…</strong>, turn off <strong>Launch at login</strong> if it was enabled. If the icon is hidden, set <strong>Show menu bar icon</strong> to <strong>Always</strong>. Choose <strong>Quit Driver</strong> from the menu bar, close Settings, and move <strong>Dial OSS</strong> to the Trash. You can remove the <strong>Dial OSS Driver</strong> entries from Accessibility and Bluetooth in macOS Privacy &amp; Security.</p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>Dial OSS is an independent project by Clément Mouchet, unaffiliated with Ulanzi.</p>
+      <a href="https://github.com/clementmouchet/ulanzi-D100H-native-driver/blob/main/LICENSE">MIT License</a>
+    </div>
+  </footer>
+</body>
+</html>

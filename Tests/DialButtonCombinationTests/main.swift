@@ -1,0 +1,16 @@
+runTests("Dial button combinations", [
+    ("Exact button chords are independent of press order", testExactButtonChord),
+    ("A larger overlap within the window wins", testOverlappingButtonChordsPreferLargerMatch),
+    ("An already committed chord cannot also fire its superset", testCommittedChordDoesNotAlsoDispatchLargerChord),
+    ("Releasing a member finishes a pending chord and permits another", testReleaseFinishesPendingChordAndAllowsReuseOfHeldMember),
+    ("Unrelated held buttons prevent exact matches", testExactMatchWithUnrelatedButtonHeld),
+    ("Held buttons combine with all five dial inputs", testAllDialInputsCombineWithHeldButtons),
+    ("An exact dial combination takes priority over the held button chord", testDialCombinationWinsOverSameHeldButtonChord),
+    ("A larger dial combination takes priority over its shorter button chord", testLargerDialCombinationWinsOverButtonChord),
+    ("Unassigned turns retain existing Hold + Turn gestures", testUnassignedTurnCanUseExistingGesture),
+    ("Buffered presses preserve legacy timing", testBufferedReleasePreservesDoubleAndLongPressTiming),
+    ("Replayed presses preserve hold order", testReplayedButtonRetainsItsOriginalHoldOrder),
+    ("Capture selects a button chord on release", testCaptureUsesHeldSetOnRelease),
+    ("Capture recognizes dial input and ignores stale releases", testCaptureRecordsDialAndIgnoresStaleReleases),
+    ("Live Preview consumes each combination while retaining held buttons", testCaptureContinuesAfterPreviewReadsACombination),
+])

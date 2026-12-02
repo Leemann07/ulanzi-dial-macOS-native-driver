@@ -1,0 +1,99 @@
+# Dial OSS architecture
+
+## Settings and background driver
+
+Dial OSS runs two user-space processes in the signed-in user’s session. **Dial OSS** opens the SwiftUI and AppKit Settings window and starts its bundled **Dial OSS Driver** when needed. The driver manages Bluetooth, mapped actions, the menu bar icon, and the global Settings shortcut after Settings quits. When **Launch at Login** is enabled, macOS can start the driver at sign-in. [Settings app](../Sources/DialApp) · [Background driver](../Sources/DialDriver)
+
+```mermaid
+flowchart TB
+    accTitle: Settings and background driver
+    accDescr: Settings and the login item can start the background driver. Settings writes shared preferences and the driver loads them at startup. A local message port carries commands and status between the processes.
+    settings["Dial OSS Settings<br/>SwiftUI and AppKit"]
+    store[("Shared preferences<br/>Profiles, mappings, and driver options")]
+    login["macOS login item<br/>When enabled"]
+    driver["Dial OSS Driver<br/>Background process"]
+
+    settings -->|Starts when needed| driver
+    settings -->|Saves edits| store
+    store -->|Loads at startup| driver
+    settings <-->|Commands and status snapshots| driver
+    login -->|Starts at sign-in| driver
+```
+
+Settings saves mappings to a shared `UserDefaults` suite and sends changes to the running driver over a local Core Foundation message port. The same connection returns status snapshots with Bluetooth state, battery, the active profile, and control activity for the diagram and Preview. Live menu shortcut lookup uses a separate message port. [Shared settings](../Sources/DialShared/SharedDriverSettings.swift) · [Driver messaging](../Sources/DialShared/DriverIPC.swift)
+
+## From dial input to macOS action
+
+CoreBluetooth connects to the D100H’s vendor GATT service. The driver sends a heartbeat to keep that mode active and decodes vendor notifications into control events and device status. This input path uses Bluetooth on both D100H variants. [Bluetooth implementation](../Sources/DialCore/D100HDriver.swift) · [Device compatibility](Compatibility.md)
+
+```mermaid
+flowchart TB
+    accTitle: From D100H input to macOS action
+    accDescr: The dial sends Bluetooth notifications. The driver decodes control events, uses the active profile to resolve an action, and performs it through Core Graphics or another macOS API. Settings can preview input while it is in the foreground.
+    dial["Ulanzi D100H<br/>Buttons and dial"]
+    apps["Frontmost application<br/>NSWorkspace"]
+    preview["Settings<br/>Live Preview and combination recording"]
+
+    subgraph driver["Driver process"]
+        bluetooth["CoreBluetooth<br/>Vendor GATT service"]
+        decode["Decode control events"]
+        profile["Resolve the active profile"]
+        recognize["Resolve Virtual Shuttle, combinations,<br/>gestures, or a single control"]
+        output["Dispatch the action<br/>Holds, repeats, scrolling, and macros"]
+        bluetooth --> decode --> profile --> recognize --> output
+    end
+
+    events["Core Graphics<br/>Keyboard, mouse, and scroll events"]
+    other["Other macOS APIs<br/>App launches and system actions"]
+
+    dial -->|BLE notifications| bluetooth
+    apps --> profile
+    decode -->|Settings in foreground| preview
+    output --> events
+    output --> other
+```
+
+The runtime selects the app’s default profile unless an active override applies. **All Applications** provides fallback mappings. The runtime gives Virtual Shuttle first use of the controls it reserves, then checks configured combinations and button gestures before falling through to individual mappings. Posting input events requires Accessibility. When Settings is in the foreground, input can light up the diagram and be used to preview Virtual Shuttle or record combinations. [Runtime](../Sources/DialDriver/Runtime/DialDriverRuntime.swift) · [Profile selection](../Sources/DialShared/ProfileSession.swift)
+
+## Preset tools and approved edits
+
+The bundled `dial-oss-mcp` process serves tools over stdio. It reads saved mappings, validates local backups, previews imports, and looks up app shortcuts using installed Help and live menus when available. Live menu lookup goes through the running driver with Accessibility access. [MCP tool reference](MCPTools.md) · [Preset tool implementation](../Sources/DialMCP/PresetTools.swift)
+
+The Settings assistant and `dial-oss-agent` share the preset edit transaction in Settings. The assistant and ACP use the on-device Apple Intelligence planner for natural-language requests. The command-line tool can also prepare explicit JSON proposals. The agent executable talks to the Settings broker over a local Unix domain socket. Settings stages the changes for review, checks for conflicting edits on apply, and records the approved batch for Undo. [Agent edit setup](UserGuide.md#apply-approved-preset-edits) · [Edit broker](../Sources/DialApp/Application/PresetEditBroker.swift)
+
+```mermaid
+flowchart TB
+    accTitle: Preset inspection and approved edits
+    accDescr: MCP reads saved presets and uses the driver to look up live application menu shortcuts. The Settings assistant and agent executable request a reviewed transaction in Settings. Applying that transaction saves the mappings and updates the driver.
+    settingsAI["Apple Intelligence<br/>Settings sidebar"]
+    agent["dial-oss-agent<br/>ACP or command line"]
+    mcp["dial-oss-mcp<br/>Preset inspection and import previews"]
+    broker["Preset edit broker<br/>Settings process"]
+    review["Validate and review<br/>Proposed changes"]
+    store[("Shared preferences<br/>Saved mappings")]
+    driver["Dial OSS Driver"]
+
+    settingsAI --> review
+    agent <-->|Local socket| broker
+    broker <-->|Prepare and apply| review
+    review -->|Saves after approval| store
+    review -->|Updates running mappings| driver
+    store -->|Reads presets| mcp
+    mcp <-->|Live menu shortcut lookup| driver
+```
+
+## Project layout
+
+| Directory | Contents |
+| --- | --- |
+| [`Sources/DialApp`](../Sources/DialApp) | Settings window, editors, profile imports, and edit history |
+| [`Sources/DialCore`](../Sources/DialCore) | CoreBluetooth connection lifecycle and D100H packet handling |
+| [`Sources/DialDriver`](../Sources/DialDriver) | Background runtime, menu bar, input recognition, and action output |
+| [`Sources/DialShared`](../Sources/DialShared) | Mappings, profiles, backup formats, and local messaging |
+| [`Sources/DialMCP`](../Sources/DialMCP) and [`Sources/DialAgent`](../Sources/DialAgent) | MCP tools, ACP server, and the explicit edit command |
+| [`Resources`](../Resources) | App and driver bundle metadata, localizations, icons, and bundled skills |
+| [`Tests`](../Tests) | Regression suites, fixtures, and the assistant comparison harness |
+| [`docs`](.) and [`site`](../site) | Documentation and project website |
+| [`scripts`](../scripts) | Build, packaging, localization, and screenshot tools |
+
+[Build, package, localize, and test](Build.md)

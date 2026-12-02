@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "french-escape-on-top-right",
+      "category": "multilingual edit",
+      "language": "fr",
+      "initialBindings": {"left": "Command+Z", "middle": "Command+C", "right": "Command+V"},
+      "turns": [
+        {
+          "prompt": {
+            "dial": "En haut à droite : Échap, le reste pareil.",
+            "shuttle": "Bouton 4 : Échap, le reste pareil."
+          },
+          "expect": {"kind": "draft", "changed": {"right": "Escape"}}
+        }
+      ]
+    },
+    {
+      "id": "french-unspecified-button",
+      "category": "multilingual clarification",
+      "language": "fr",
+      "initialBindings": {"left": "Command+Z", "middle": "Command+C", "right": "Command+V"},
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Je voudrais qu'un bouton fasse F9, stp.",
+            "shuttle": "Je voudrais qu'un bouton fasse F9, stp."
+          },
+          "expect": {
+            "kind": "reply",
+            "clarificationReason": "missingControl",
+            "replyContainsAny": ["quel bouton", "quel contrôle", "quelle commande", "quelle touche", "choisir un bouton", "which button", "which control"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "german-focused-key-and-label",
+      "category": "multilingual edit",
+      "language": "de",
+      "initialBindings": {"left": "Command+Z", "middle": "Command+C", "right": "Command+V"},
+      "turns": [
+        {
+          "focus": "middle",
+          "prompt": {
+            "dial": "Hier bitte F8. Als Bezeichnung hätte ich gern Schnitt.",
+            "shuttle": "Hier bitte F8. Als Bezeichnung hätte ich gern Schnitt."
+          },
+          "expect": {"kind": "draft", "changed": {"middle": "F8"}, "notes": {"middle": "Schnitt"}}
+        }
+      ]
+    },
+    {
+      "id": "german-swap-outer-buttons",
+      "category": "multilingual transfer",
+      "language": "de",
+      "initialBindings": {"left": "Command+Z", "middle": "Command+C", "right": "Command+V"},
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Oben links und oben rechts sollen ihre Funktionen tauschen. Die Mitte bleibt so.",
+            "shuttle": "Taste 2 und Taste 4 sollen ihre Funktionen tauschen. Taste 3 bleibt so."
+          },
+          "expect": {"kind": "draft", "changed": {"left": "Command+V", "right": "Command+Z"}}
+        }
+      ]
+    },
+    {
+      "id": "spanish-clockwise-only",
+      "category": "multilingual edit",
+      "language": "es",
+      "initialBindings": {"jogLeft": "Home", "jogRight": "End"},
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pon F10 al girar a la dcha.; hacia el otro lado déjalo tal cual.",
+            "shuttle": "Pon F10 al mover el jog a la dcha.; hacia el otro lado déjalo tal cual."
+          },
+          "expect": {"kind": "draft", "changed": {"jogRight": "F10"}}
+        }
+      ]
+    },
+    {
+      "id": "spanish-unspecified-shortcut",
+      "category": "multilingual clarification",
+      "language": "es",
+      "initialBindings": {"left": "Command+Z", "middle": "Command+C", "right": "Command+V"},
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero otro atajo para el de arriba a la izquierda.",
+            "shuttle": "Quiero otro atajo para el botón 2."
+          },
+          "expect": {
+            "kind": "reply",
+            "clarificationReason": "missingAction",
+            "replyContainsAny": ["qué atajo", "cuál atajo", "qué tecla", "cuál tecla", "qué combinación", "cuál combinación", "which shortcut", "what shortcut"]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+runTests("Dial driver settings and messaging", [
+    ("Preserves driver command names and payloads", testDriverCommandsRoundTrip),
+    ("Reads existing and invalid driver requests", testExistingDriverRequests),
+    ("Preserves the driver's complete snapshot", testDriverSnapshotRoundTrip),
+    ("Reads snapshots without optional device information", testSparseDriverSnapshot),
+    ("Resolves a live turn in snapshots from older drivers", testLegacyDialTurnIndication),
+    ("Reads an error reply without a snapshot", testDriverErrorReply),
+    ("Reports an unavailable driver without a local endpoint", testUnavailableDriver),
+    ("Shows a distinct label for each Bluetooth state", testConnectionTitles),
+    ("Applies each menu bar visibility mode across connection changes", testMenuBarIconVisibility),
+    ("Migrates existing menu bar visibility preferences", testMenuBarVisibilityPreferenceMigration),
+    ("Shows a valid battery only for a connected device", testMenuBarBattery),
+    ("Resolves the helper app inside the settings bundle", testEmbeddedDriverLocation),
+    ("Preserves the default shortcut and filters unrelated flags", testShortcutModifiers),
+    ("Rejects settings shortcuts without a supported modifier", testInvalidSettingsShortcut),
+])

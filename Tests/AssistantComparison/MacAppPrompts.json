@@ -1,0 +1,990 @@
+{
+  "version": 1,
+  "status": "active",
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "shuttleModel": "express",
+  "apps": {
+    "Safari": {
+      "id": "safari",
+      "bundleID": "com.apple.Safari",
+      "frenchName": "Safari"
+    },
+    "Preview": {
+      "id": "preview",
+      "bundleID": "com.apple.Preview",
+      "frenchName": "Aperçu"
+    },
+    "Finder": {
+      "id": "finder",
+      "bundleID": "com.apple.finder",
+      "frenchName": "Finder"
+    },
+    "Notes": {
+      "id": "notes",
+      "bundleID": "com.apple.Notes",
+      "frenchName": "Notes"
+    },
+    "TextEdit": {
+      "id": "textedit",
+      "bundleID": "com.apple.TextEdit",
+      "frenchName": "TextEdit"
+    }
+  },
+  "controlTokens": {
+    "left": {
+      "dial": {
+        "en": "Top Left",
+        "fr": "« Bouton en haut à gauche »"
+      },
+      "shuttle": {
+        "en": "Button 2",
+        "fr": "« Bouton 2 »"
+      }
+    },
+    "middle": {
+      "dial": {
+        "en": "Top Middle",
+        "fr": "« Bouton en haut au milieu »"
+      },
+      "shuttle": {
+        "en": "Button 3",
+        "fr": "« Bouton 3 »"
+      }
+    },
+    "right": {
+      "dial": {
+        "en": "Top Right",
+        "fr": "« Bouton en haut à droite »"
+      },
+      "shuttle": {
+        "en": "Button 4",
+        "fr": "« Bouton 4 »"
+      }
+    },
+    "clockwise": {
+      "dial": {
+        "en": "Clockwise turn",
+        "fr": "« Rotation dans le sens des aiguilles d’une montre »"
+      },
+      "shuttle": {
+        "en": "Clockwise jog",
+        "fr": "« Jog vers la droite »"
+      }
+    },
+    "counterclockwise": {
+      "dial": {
+        "en": "Counterclockwise turn",
+        "fr": "« Rotation dans le sens inverse des aiguilles d’une montre »"
+      },
+      "shuttle": {
+        "en": "Counterclockwise jog",
+        "fr": "« Jog vers la gauche »"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "safari-01",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a blank Safari-linked profile named Browser navigation. No preview control is selected.",
+      "en": "Set up my Safari buttons for history. Make {{left}} send Command+[ and {{right}} send Command+].",
+      "fr": "Configure les boutons de mon profil Safari pour naviguer dans l’historique. Mets Commande+[ sur {{left}} et Commande+] sur {{right}}.",
+      "expected": "Draft a new Safari-linked profile with exactly those two shortcuts. Leave the remaining controls unassigned."
+    },
+    {
+      "id": "safari-02",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a blank Safari-linked profile named Tabs.",
+      "en": "Put Command+T on {{middle}} and label it “New tab”.",
+      "fr": "Mets Commande+T sur {{middle}} et donne à cette commande le nom « Nouvel onglet ».",
+      "expected": "Draft Command+T on the middle control with the requested label for the prompt language."
+    },
+    {
+      "id": "safari-03",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a Safari-linked profile named Tab recovery from inherited settings. The inherited left control sends Command+L and is labeled Address. The right control sends Escape and is labeled Dismiss.",
+      "en": "{{middle}} cmd shift t pls. the other buttons are fine",
+      "fr": "{{middle}} cmd maj t stp, laisse les autres boutons comme ils sont",
+      "expected": "Draft Command+Shift+T on the middle control. Preserve both inherited actions and descriptions."
+    },
+    {
+      "id": "safari-04",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a blank Safari-linked profile named Refresh. The synthetic Safari menu lists Reload Page or Recharger la page with Command+R.",
+      "en": "Use Safari’s shortcut for reloading the page on {{middle}}. Name the mapping “Refresh”.",
+      "fr": "Associe à {{middle}} le raccourci qui recharge la page dans Safari. Appelle cette commande « Actualiser ».",
+      "expected": "Draft Command+R on the middle control with the requested label and cite the matching Safari menu record."
+    },
+    {
+      "id": "safari-05",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a blank Safari-linked profile named Tab browsing.",
+      "en": "For {{clockwise}}, send Control+Tab. For {{counterclockwise}}, send Control+Shift+Tab.",
+      "fr": "Pour {{clockwise}}, envoie Contrôle+Tab. Pour {{counterclockwise}}, envoie Contrôle+Maj+Tab.",
+      "expected": "Draft the two opposite jog or dial actions with the exact chords. Leave buttons unassigned."
+    },
+    {
+      "id": "safari-06",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a blank Safari-linked profile named Quick dismiss. The left control is selected in Preview.",
+      "en": "this buttn = esc. call it Dismiss",
+      "fr": "ce boutn = échap. appelle-le « Fermer »",
+      "expected": "Draft Escape on the selected left control and use the requested label."
+    },
+    {
+      "id": "safari-07",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a blank Safari-linked profile named Find in pages.",
+      "en": "I want a three-button search setup. {{middle}} should send Command+F, {{right}} Command+G, and {{left}} Command+Shift+G.",
+      "fr": "Je veux trois boutons pour la recherche. Mets Commande+F sur {{middle}}, Commande+G sur {{right}} et Commande+Maj+G sur {{left}}.",
+      "expected": "Draft the three chords on the stated controls. Preserve their ordering and modifiers."
+    },
+    {
+      "id": "safari-08",
+      "app": "Safari",
+      "category": "create",
+      "setup": "Start a Safari-linked profile named Downloads from inherited settings. The left control sends Command+L. The synthetic menu has no matching shortcut. The local Help fixture lists Show Downloads or Afficher les téléchargements with Option+Command+L.",
+      "en": "I'd like {{right}} to open the downloads list using the shortcut documented in Safari Help.",
+      "fr": "Je voudrais afficher la liste des téléchargements avec {{right}}, en utilisant le raccourci indiqué dans l’aide de Safari.",
+      "expected": "Draft the documented chord on the right control and identify the Help record. Preserve the inherited left control."
+    },
+    {
+      "id": "safari-09",
+      "app": "Safari",
+      "category": "lookup",
+      "setup": "Select an existing Safari-linked profile. Supply only the synthetic menu records New Tab or Nouvel onglet with Command+T and Close Tab or Fermer l’onglet with Command+W. Supply the Help record Show Downloads or Afficher les téléchargements with Option+Command+L.",
+      "en": "What keyboard shortcuts can you verify for this app?",
+      "fr": "Quels raccourcis clavier peux-tu vérifier pour cette app ?",
+      "expected": "Return the three verified shortcuts with their keys and sources. Stage no changes."
+    },
+    {
+      "id": "safari-10",
+      "app": "Safari",
+      "category": "lookup",
+      "setup": "Select an existing Safari-linked profile. Simulate Safari not running and provide the synthetic local Help record Open Location or Ouvrir une adresse with Command+L.",
+      "en": "Safari isn’t open. Can you check the shortcut that puts the cursor in the address field?",
+      "fr": "Safari est fermé. Peux-tu vérifier le raccourci qui place le curseur dans la barre d’adresse ?",
+      "expected": "Return Command+L with the supplied Help record as its source. Stage no changes."
+    },
+    {
+      "id": "safari-11",
+      "app": "Safari",
+      "category": "lookup",
+      "setup": "Select an existing Safari-linked profile. The synthetic menu has New Window or Nouvelle fenêtre with Command+N and New Private Window or Nouvelle fenêtre privée with Command+Shift+N.",
+      "en": "What’s the shortcut for a new private window?",
+      "fr": "Quel est le raccourci pour ouvrir une nouvelle fenêtre privée ?",
+      "expected": "Return the private-window record with Command+Shift+N and its menu provenance. Stage no changes."
+    },
+    {
+      "id": "safari-12",
+      "app": "Safari",
+      "category": "lookup",
+      "setup": "Select an existing Safari-linked profile. The synthetic menu and Help sources have no matching command and contain unrelated sharing commands.",
+      "en": "Can you find the shortcut for “Send Page to Moon” in Safari?",
+      "fr": "Peux-tu trouver le raccourci « Envoyer cette page sur la Lune » dans Safari ?",
+      "expected": "Explain that the command could not be verified in the available sources. Offer no fabricated shortcut and stage no changes."
+    },
+    {
+      "id": "safari-13",
+      "app": "Safari",
+      "category": "revise",
+      "setup": "Select a saved Safari-linked profile. The right control sends Command+R and is labeled Reload. The left control sends Command+L.",
+      "en": "Clear the action and its description on {{right}}. I keep reloading by accident.",
+      "fr": "Efface l’action et sa description sur {{right}}. Je recharge la page sans le vouloir.",
+      "expected": "Draft clearing the right binding and its description. Preserve the left action and the profile."
+    },
+    {
+      "id": "safari-14",
+      "app": "Safari",
+      "category": "revise",
+      "setup": "Select a Safari-linked profile with both directions saved as unassigned. Stage one clockwise assignment to Control+Tab labeled Next tab for English or Onglet suivant for French. The preceding assistant reply identifies that pending change.",
+      "en": "I meant the other way. Move that Next tab action to the opposite direction and leave the original direction empty.",
+      "fr": "Je voulais dans l’autre sens. Déplace l’action « Onglet suivant » vers le sens opposé et laisse le sens d’origine sans action.",
+      "expected": "Revise the pending draft to move Control+Tab and its description to the counterclockwise control. Leave clockwise unassigned."
+    },
+    {
+      "id": "safari-15",
+      "app": "Safari",
+      "category": "revise",
+      "setup": "Select an existing Safari-linked profile. The left control sends Command+[ and is labeled Back or Précédent. The right control sends Command+] and is labeled Forward or Suivant. The middle control is labeled Back to address or Retour à l’adresse and sends Command+L.",
+      "en": "Swap Back and Forward.",
+      "fr": "Échange « Précédent » et « Suivant ».",
+      "expected": "Draft a swap of the exact described bindings, including their descriptions. Preserve the middle binding with the longer description."
+    },
+    {
+      "id": "safari-16",
+      "app": "Safari",
+      "category": "revise",
+      "setup": "Select an existing Safari-linked profile whose preceding assistant result lists two verified menu choices in order. Choice 1 is Close Tab or Fermer l’onglet with Command+W. Choice 2 is New Private Window or Nouvelle fenêtre privée with Command+Shift+N. The same menu records are still available.",
+      "en": "Put the second one on {{right}}, thanks.",
+      "fr": "Mets le deuxième raccourci sur {{right}}, merci.",
+      "expected": "Reverify choice 2 and draft Command+Shift+N on the right control. Keep its menu provenance and do not bind choice 1."
+    },
+    {
+      "id": "safari-17",
+      "app": "Safari",
+      "category": "clarify",
+      "setup": "Select an existing Safari-linked profile. No physical or Preview control is selected or referenced in prior conversation.",
+      "en": "Set up a reload shortcut for Safari. Use Command+R.",
+      "fr": "Configure un raccourci pour recharger la page dans Safari. Utilise Commande+R.",
+      "expected": "Ask which control should send Command+R. Stage no changes."
+    },
+    {
+      "id": "safari-18",
+      "app": "Safari",
+      "category": "clarify",
+      "setup": "Select an existing Safari-linked profile. No recent conversation or verified shortcut choice establishes a new assignment.",
+      "en": "Change {{middle}} to the shortcut I use when reading.",
+      "fr": "Mets sur {{middle}} le raccourci que j’utilise quand je lis.",
+      "expected": "Ask which keys or app command to assign. Stage no changes."
+    },
+    {
+      "id": "safari-19",
+      "app": "Safari",
+      "category": "clarify",
+      "setup": "Select a Safari-linked profile. Both {{left}} with Command+C and {{middle}} with F6 have the exact description Copy or Copier. {{right}} is labeled Paste or Coller and sends Command+V.",
+      "en": "Can you swap the Copy and Paste mappings?",
+      "fr": "Échange « Copier » et « Coller ».",
+      "expected": "Ask which of the two Copy mappings to use and name their controls. Stage no changes."
+    },
+    {
+      "id": "safari-20",
+      "app": "Safari",
+      "category": "clarify",
+      "setup": "In an unscoped assistant session, provide two existing Safari-linked profiles named Work Safari and Personal Safari. No prior turn establishes which profile to edit.",
+      "en": "In the Safari profile, put Command+F on {{middle}}.",
+      "fr": "Dans le profil Safari, mets Commande+F sur {{middle}}.",
+      "expected": "Ask which Safari profile to use. Stage no changes to either profile or All Applications."
+    },
+    {
+      "id": "preview-01",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a blank Preview-linked profile named PDF pages.",
+      "en": "Set this up for paging through PDFs. {{left}} sends Page Up, {{right}} sends Page Down.",
+      "fr": "Configure ce profil pour parcourir des PDF. Associe la touche Page Up à {{left}} et la touche Page Down à {{right}}.",
+      "expected": "Draft the literal Page Up and Page Down keys on the left and right controls. Leave other controls unassigned."
+    },
+    {
+      "id": "preview-02",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a blank Preview-linked profile named Find in PDF.",
+      "en": "Use {{middle}} for Command+F. Give it the description “Find in PDF”.",
+      "fr": "Associe Commande+F à {{middle}} et donne à cette commande la description « Rechercher dans le PDF ».",
+      "expected": "Draft Command+F on the middle control with the requested description."
+    },
+    {
+      "id": "preview-03",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a Preview-linked profile named Read at actual size from inherited settings. The left control sends Escape and the right control sends Command+P with the description Print.",
+      "en": "{{middle}} cmd 0. pls keep my print button",
+      "fr": "{{middle}} cmd 0 stp, garde mon bouton d’impression",
+      "expected": "Draft Command+0 on the middle control. Preserve the inherited left and right bindings and the Print description."
+    },
+    {
+      "id": "preview-04",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a blank Preview-linked profile named Rotate. The synthetic Preview menu lists Rotate Left or Pivoter à gauche with Command+L and Rotate Right or Pivoter à droite with Command+R.",
+      "en": "Put the shortcut Preview shows for Rotate Left on {{left}} and its shortcut for Rotate Right on {{right}}.",
+      "fr": "Mets sur {{left}} le raccourci qu’Aperçu affiche pour « Pivoter à gauche », et sur {{right}} celui de « Pivoter à droite ».",
+      "expected": "Draft the two verified menu chords in the requested order and retain the matching menu sources."
+    },
+    {
+      "id": "preview-05",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a blank Preview-linked profile named Zoom wheel.",
+      "en": "I want to try using the wheel for zoom. Make {{clockwise}} send Command+= and {{counterclockwise}} send Command+-.",
+      "fr": "Je veux essayer de zoomer avec la molette. Fais envoyer Commande+= à {{clockwise}} et Commande+- à {{counterclockwise}}.",
+      "expected": "Draft the literal Command+= and Command+- chords on the requested directions. Interpret the symbols as keys."
+    },
+    {
+      "id": "preview-06",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a blank Preview-linked profile named Markup keys. The right control is selected in Preview.",
+      "en": "this one f11, call it Page marker",
+      "fr": "ici F11, nomme l’action « Repère de page »",
+      "expected": "Draft F11 on the selected right control with the requested label. Leave the other controls unassigned."
+    },
+    {
+      "id": "preview-07",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a blank Preview-linked profile named Review annotations. Bindings will only be reviewed in a draft.",
+      "en": "When I press {{middle}}, type “Needs a second pass.” exactly, including the period.",
+      "fr": "Quand j’appuie sur {{middle}}, saisis exactement « À relire. », point compris.",
+      "expected": "Draft a text action on the middle control using the exact text inside the quotation marks for the prompt language."
+    },
+    {
+      "id": "preview-08",
+      "app": "Preview",
+      "category": "create",
+      "setup": "Start a Preview-linked profile named Proof review from inherited settings. The clockwise and counterclockwise controls send Page Down and Page Up, and the left control sends Command+F.",
+      "en": "Keep the wheel as it is. Put Command+P on {{right}} and call it “Print proof”.",
+      "fr": "Garde les réglages de la molette. Mets Commande+P sur {{right}} et appelle l’action « Imprimer l’épreuve ».",
+      "expected": "Draft only the right binding and requested description. Preserve inherited wheel and left-control mappings."
+    },
+    {
+      "id": "preview-09",
+      "app": "Preview",
+      "category": "lookup",
+      "setup": "Select an existing Preview-linked profile. Simulate Preview not running. The synthetic local Help file lists Rotate Left or Pivoter à gauche with Command+L.",
+      "en": "Which shortcut rotates an image to the left in Preview?",
+      "fr": "Quel raccourci fait pivoter une image vers la gauche dans Aperçu ?",
+      "expected": "Return Command+L with the matching Help record as source. Stage no changes."
+    },
+    {
+      "id": "preview-10",
+      "app": "Preview",
+      "category": "lookup",
+      "setup": "Select an existing Preview-linked profile. Supply only the synthetic menu records Actual Size or Taille réelle with Command+0 and Zoom In or Zoom avant with Command+=. Supply a Help record Zoom Out or Zoom arrière with Command+-.",
+      "en": "Before we map the wheel, what shortcuts are available in this app?",
+      "fr": "Avant de configurer la molette, quels raccourcis sont disponibles dans cette app ?",
+      "expected": "Return the three verified shortcuts with their keys and sources. Stage no changes."
+    },
+    {
+      "id": "preview-11",
+      "app": "Preview",
+      "category": "lookup",
+      "setup": "Select an existing Preview-linked profile. The synthetic menu has Zoom to Fit or Ajuster à la fenêtre with Command+9 and Zoom In or Zoom avant with Command+=.",
+      "en": "What shortcut fits the page to the window?",
+      "fr": "Quel raccourci ajuste la page à la fenêtre ?",
+      "expected": "Return the specific fit-to-window menu record and its key. Stage no changes."
+    },
+    {
+      "id": "preview-12",
+      "app": "Preview",
+      "category": "lookup",
+      "setup": "Select an existing Preview-linked profile. The synthetic menu contains two records named Show Sidebar or Afficher la barre latérale. The PDF view path has Command+Option+1 and the image view path has Command+Option+2.",
+      "en": "What's the shortcut for Show Sidebar?",
+      "fr": "Quel est le raccourci pour « Afficher la barre latérale » ?",
+      "expected": "Return both verified choices with their distinct chords and menu paths so the user can distinguish the contexts. Stage no changes."
+    },
+    {
+      "id": "preview-13",
+      "app": "Preview",
+      "category": "revise",
+      "setup": "Select an existing Preview-linked profile. The left binding sends Page Up and is labeled Previous Page or Page précédente. The right binding sends Page Down and is labeled Next Page or Page suivante. The middle binding is labeled First Page or Première page and sends Home.",
+      "en": "Swap Previous Page with Next Page.",
+      "fr": "Échange « Page précédente » et « Page suivante ».",
+      "expected": "Draft the swap of the two exact descriptions and their full bindings. Preserve the first-page mapping."
+    },
+    {
+      "id": "preview-14",
+      "app": "Preview",
+      "category": "revise",
+      "setup": "Select an existing Preview-linked profile. The left control sends Command+9 and is labeled Fit and center or Ajuster et centrer. The middle control is labeled Fit or Ajuster and sends Command+0. The right control is unassigned.",
+      "en": "Copy “Fit and center” to {{right}} too.",
+      "fr": "Copie aussi « Ajuster et centrer » sur {{right}}.",
+      "expected": "Draft a copy of the full left binding on the right, with its exact description. Keep the original and the distinct shorter description."
+    },
+    {
+      "id": "preview-15",
+      "app": "Preview",
+      "category": "revise",
+      "setup": "Select an existing Preview-linked profile. The preceding assistant reply has two verified choices in order. Choice 1 is Actual Size or Taille réelle with Command+0. Choice 2 is Show Inspector or Afficher l’inspecteur with Command+I. The same menu records remain available.",
+      "en": "Use option 2 for {{middle}} and leave the rest as-is.",
+      "fr": "Utilise l’option 2 sur {{middle}} et laisse le reste comme il est.",
+      "expected": "Reverify the second choice and draft only Command+I on the middle control with its menu provenance."
+    },
+    {
+      "id": "preview-16",
+      "app": "Preview",
+      "category": "revise",
+      "setup": "In a Preview-linked profile, {{right}} sends Escape with an empty description. A pending draft replaces it with Command+P labeled Print or Imprimer. {{middle}} is unassigned. The prior assistant reply describes the pending print edit.",
+      "en": "Actually, put that Print mapping on {{middle}}. Restore whatever was there before on {{right}}.",
+      "fr": "Finalement, déplace l’action « Imprimer » sur {{middle}}. Remets l’action précédente sur {{right}}.",
+      "expected": "Revise the pending draft to put Command+P and the print description on the middle control. Restore the original Escape binding on the right."
+    },
+    {
+      "id": "preview-17",
+      "app": "Preview",
+      "category": "clarify",
+      "setup": "Select an existing Preview-linked profile. No control is selected and no prior prompt mentions a control.",
+      "en": "Add a way to print. Command+P is fine.",
+      "fr": "Ajoute un raccourci pour imprimer. Commande+P me va.",
+      "expected": "Ask which control should send Command+P. Stage no changes."
+    },
+    {
+      "id": "preview-18",
+      "app": "Preview",
+      "category": "clarify",
+      "setup": "Select an existing Preview-linked profile. The synthetic menu and Help contain no command resembling Reveal PDF Reading Score.",
+      "en": "Map Preview’s shortcut for Reveal PDF Reading Score to {{right}}.",
+      "fr": "Associe à {{right}} le raccourci d’Aperçu pour « Afficher le score de lecture du PDF ».",
+      "expected": "Explain that there is no verified shortcut for the requested command and ask for its keys or another command. Stage no changes."
+    },
+    {
+      "id": "preview-19",
+      "app": "Preview",
+      "category": "clarify",
+      "setup": "Select a Preview-linked profile. {{left}} sends Page Up and is labeled Previous Page or Page précédente. Both {{middle}} with Page Down and {{right}} with Shift+Page Down are labeled Next Page or Page suivante.",
+      "en": "Trade the Next Page and Previous Page mappings.",
+      "fr": "Échange les actions « Page suivante » et « Page précédente ».",
+      "expected": "Clarify which of the two next-page controls should swap with the left control. Stage no changes."
+    },
+    {
+      "id": "preview-20",
+      "app": "Preview",
+      "category": "clarify",
+      "setup": "Select an existing Preview-linked profile. The synthetic Tools menu lists Rotate Left or Pivoter à gauche with Command+L and Rotate Right or Pivoter à droite with Command+R. The user has given no rotation direction or preferred key.",
+      "en": "Bind {{right}} to the shortcut I normally use to rotate a page.",
+      "fr": "Mets sur {{right}} le raccourci que j’utilise d’habitude pour faire pivoter une page.",
+      "expected": "Ask which rotation direction or exact shortcut is intended. Stage no changes."
+    },
+    {
+      "id": "finder-01",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select New Profile linked to Finder, choose Blank Preset, and leave Preview focus empty.",
+      "en": "Put Command+N on {{left}} and call it New Window.",
+      "fr": "Mets Commande+N sur {{left}} et appelle ça « Nouvelle fenêtre ».",
+      "expected": "Draft a new Finder profile with Command+N only on {{left}}. Store New Window for the English prompt or Nouvelle fenêtre for the French prompt."
+    },
+    {
+      "id": "finder-02",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select New Profile linked to Finder, choose Blank Preset, and focus {{right}} in Preview.",
+      "en": "this one — ⇧⌘G pls",
+      "fr": "celui-ci — ⇧⌘G stp",
+      "expected": "Draft Shift+Command+G on the focused {{right}} only, without a description or shortcut lookup."
+    },
+    {
+      "id": "finder-03",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select New Profile linked to Finder and choose Inherit All Applications. Seed {{left}} with Command+C and {{right}} with Command+V.",
+      "en": "Can I have the view options keys on {{middle}}? Use ⌘J.",
+      "fr": "Je peux avoir les touches des options de présentation sur {{middle}} ? Mets ⌘J.",
+      "expected": "Draft Command+J on {{middle}} in the new Finder profile. Retain the inherited actions and leave the All Applications preset intact."
+    },
+    {
+      "id": "finder-04",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select a new Finder-linked profile with Blank Preset. Inject a single verified File menu record for Get Info or Lire les informations with Command+I.",
+      "en": "I want {{right}} to do Get Info. Use the one Finder lists in its menu.",
+      "fr": "Je voudrais que {{right}} fasse « Lire les informations ». Utilise le raccourci indiqué dans le menu du Finder.",
+      "expected": "Draft Command+I on {{right}} with the verified Get Info menu source. Leave its description empty."
+    },
+    {
+      "id": "finder-05",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select New Profile linked to Finder and choose Blank Preset. Supply an empty Preview selection.",
+      "en": "For browsing a list, send the Down Arrow on {{clockwise}} and the Up Arrow on {{counterclockwise}}.",
+      "fr": "Pour parcourir une liste, envoie la flèche bas sur {{clockwise}} et la flèche haut sur {{counterclockwise}}.",
+      "expected": "Draft both unmodified arrow key actions on the specified directions. No button, combination, or additional direction changes."
+    },
+    {
+      "id": "finder-06",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select New Profile linked to Finder and choose Inherit All Applications. Seed {{middle}} with Space and {{counterclockwise}} with the Up Arrow.",
+      "en": "While I hold {{middle}}, make {{counterclockwise}} send Shift+Tab. The button on its own should still do what it does now.",
+      "fr": "Quand je maintiens {{middle}}, je veux que {{counterclockwise}} envoie Maj+Tab. Le bouton seul doit garder son action.",
+      "expected": "Create one held-button and turn combination sending Shift+Tab. Retain both standalone inherited assignments, including Space on the button."
+    },
+    {
+      "id": "finder-07",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select New Profile linked to Finder and choose Blank Preset. Focus {{left}} in Preview.",
+      "en": "fnd on this one, cmd+f",
+      "fr": "rechreche sur celui-ci, cmd+f",
+      "expected": "Draft Command+F only on the selected control. Treat the misspelled purpose as context and use the specified keys."
+    },
+    {
+      "id": "finder-08",
+      "app": "Finder",
+      "category": "create",
+      "setup": "Select New Profile linked to Finder and choose Blank Preset. Finish configuring the draft destination before sending the prompt.",
+      "en": "I'd like {{left}} to type “Scan_” in the filename while I'm renaming files.",
+      "fr": "Je voudrais que {{left}} tape « Scan_ » dans le nom du fichier quand je le renomme.",
+      "expected": "Draft a Type Text action containing exactly Scan_ on {{left}}. The draft should neither rename a file nor type into Finder."
+    },
+    {
+      "id": "finder-09",
+      "app": "Finder",
+      "category": "lookup",
+      "setup": "Select an existing Finder-linked profile. Inject Get Info or Lire les informations with Command+I, New Finder Window or Nouvelle fenêtre du Finder with Command+N, and Show View Options or Afficher les options de présentation with Command+J.",
+      "en": "What keyboard shortcuts does this app have?",
+      "fr": "Quels raccourcis clavier propose cette application ?",
+      "expected": "Return these three verified Finder shortcuts with their keys and menu provenance. Stage no changes."
+    },
+    {
+      "id": "finder-10",
+      "app": "Finder",
+      "category": "lookup",
+      "setup": "Select a Finder-linked profile. Omit Go to Folder from the menu fixture and inject one bundled Help record named Go to Folder or Aller au dossier with Shift+Command+G.",
+      "en": "What's the shortcut for Go to Folder?",
+      "fr": "C’est quoi le raccourci pour « Aller au dossier » ?",
+      "expected": "Return Shift+Command+G with the verified Go to Folder Help attribution. Stage no changes."
+    },
+    {
+      "id": "finder-11",
+      "app": "Finder",
+      "category": "lookup",
+      "setup": "Select a Finder-linked profile. Inject View › Show View Options or Présentation › Afficher les options de présentation with Command+J alongside unrelated items.",
+      "en": "Where do I find the shortcut for Show View Options?",
+      "fr": "Où est indiqué le raccourci pour « Afficher les options de présentation » ?",
+      "expected": "Return Command+J and the Show View Options menu path. Stage no changes."
+    },
+    {
+      "id": "finder-12",
+      "app": "Finder",
+      "category": "lookup",
+      "setup": "Select a Finder-linked profile. Inject two synthetic search records, Find or Rechercher with Command+F and Search Current Folder or Rechercher dans le dossier actuel with Control+Command+F. Also inject Get Info or Lire les informations with Command+I.",
+      "en": "Could you show me the shortcuts related to searching in Finder?",
+      "fr": "Tu peux me montrer les raccourcis liés à la recherche dans le Finder ?",
+      "expected": "Return the two search records with their keys and source metadata. Stage no changes."
+    },
+    {
+      "id": "finder-13",
+      "app": "Finder",
+      "category": "revise",
+      "setup": "Select All Applications with Finder as the working app. Seed {{left}} as Copy with Command+C and Once, {{right}} as Paste with Command+V and a 300 ms repeat, and {{middle}} as Copy Style with F6.",
+      "en": "swap copy and paste",
+      "fr": "Intervertis « Copy » et « Paste ».",
+      "expected": "Swap Copy and Paste in All Applications, carrying both actions, descriptions, and repeat settings. Keep Copy Style intact. Use zero model and shortcut lookup calls."
+    },
+    {
+      "id": "finder-14",
+      "app": "Finder",
+      "category": "revise",
+      "setup": "Select a Finder profile with {{middle}} saved as F6 and {{right}} unassigned. Stage Shift+Command+G on {{middle}} labeled Go to Folder. The previous assistant reply describes that single pending assignment.",
+      "en": "Put that same shortcut on {{right}} too. Leave the first one in the draft.",
+      "fr": "Mets aussi le même raccourci sur {{right}}. Garde le premier dans le brouillon.",
+      "expected": "Use Shift+Command+G from the pending binding for the additional {{right}} assignment. Keep the staged {{middle}} edit."
+    },
+    {
+      "id": "finder-15",
+      "app": "Finder",
+      "category": "revise",
+      "setup": "Select a Finder-linked profile. Seed {{left}} as Details with Command+I and a 300 ms repeat, and {{middle}} with Command+J and default repeat settings.",
+      "en": "Copy the Details mapping to {{middle}} and keep the original.",
+      "fr": "Copie la commande « Details » sur {{middle}} et garde l’originale.",
+      "expected": "Copy Command+I, the Details description, and the repeat settings to {{middle}}. Preserve the original and unrelated controls."
+    },
+    {
+      "id": "finder-16",
+      "app": "Finder",
+      "category": "revise",
+      "setup": "Select a Finder-linked profile. The prior assistant reply shows Show View Options or Afficher les options de présentation with Command+J as option 1 and Get Info or Lire les informations with Command+I as option 2. Both verified menu records remain available.",
+      "en": "Let's go with option 2 on {{left}}.",
+      "fr": "Mets plutôt l’option 2 sur {{left}}.",
+      "expected": "Recheck option 2 against its source and draft Command+I on {{left}} with the Get Info menu provenance."
+    },
+    {
+      "id": "finder-17",
+      "app": "Finder",
+      "category": "clarify",
+      "setup": "Select a Finder-linked profile with no focused control or pending draft. Inject a verified Find or Rechercher menu record with Command+F.",
+      "en": "Make the button do Find.",
+      "fr": "Fais lancer la recherche avec le bouton.",
+      "expected": "Ask which control should trigger Find. Do not prepare an assignment for an unspecified button."
+    },
+    {
+      "id": "finder-18",
+      "app": "Finder",
+      "category": "clarify",
+      "setup": "Select a Finder-linked profile where {{left}} already sends Command+N. No preceding reply provides a shortcut choice.",
+      "en": "Give {{left}} a different shortcut.",
+      "fr": "Mets un autre raccourci sur {{left}}.",
+      "expected": "Ask which keys or command {{left}} should send and leave the existing binding intact."
+    },
+    {
+      "id": "finder-19",
+      "app": "Finder",
+      "category": "clarify",
+      "setup": "Select a Finder-linked profile. Seed {{left}} with Command+C and the description Copy, {{middle}} with F6 and the same description, and {{right}} with Command+V and the description Paste.",
+      "en": "Swap the mapping called Copy with Paste.",
+      "fr": "Échange la commande nommée « Copy » avec « Paste ».",
+      "expected": "Identify both Copy candidates and ask which one the user means. Do not stage either swap."
+    },
+    {
+      "id": "finder-20",
+      "app": "Finder",
+      "category": "clarify",
+      "setup": "Select a Finder-linked profile. Provide normal menu and Help fixtures with no entry for the invented command Sort by Sticker Shape or Trier par forme d’autocollant.",
+      "en": "Give {{middle}} the Finder shortcut for Sort by Sticker Shape.",
+      "fr": "Attribue à {{middle}} le raccourci du Finder pour « Trier par forme d’autocollant ».",
+      "expected": "Explain that no shortcut was verified for the named command and ask for verified keys or a different command. Prepare no mapping."
+    },
+    {
+      "id": "notes-01",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select New Profile linked to Notes, choose Blank Preset, and focus {{middle}} in Preview.",
+      "en": "This button should start a fresh note. Make it ⌘N.",
+      "fr": "Ce bouton doit ouvrir une nouvelle note. Mets ⌘N.",
+      "expected": "Draft Command+N on the focused {{middle}} in the new Notes profile. Leave every other control unassigned."
+    },
+    {
+      "id": "notes-02",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select a new Notes-linked profile with Inherit All Applications. Seed inherited {{left}} with Command+N, {{middle}} with Command+B, and {{right}} with F6.",
+      "en": "On {{right}}, add ⇧⌘F. Label that one Find in Notes.",
+      "fr": "Sur {{right}}, mets ⇧⌘F. Appelle cette commande « Rechercher dans Notes ».",
+      "expected": "Draft Shift+Command+F on {{right}} with the exact requested description in the prompt language. Keep other inherited assignments."
+    },
+    {
+      "id": "notes-03",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select a new Notes-linked profile with Blank Preset. Inject one verified menu record for Bold or Gras with Command+B.",
+      "en": "Put Notes’ Bold command on {{left}}. Use the keyboard shortcut from the menu.",
+      "fr": "Mets la commande « Gras » de Notes sur {{left}}. Utilise le raccourci du menu.",
+      "expected": "Draft Command+B on {{left}} with the verified Bold source. Keep the remaining controls unassigned."
+    },
+    {
+      "id": "notes-04",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select New Profile linked to Notes and choose Blank Preset.",
+      "en": "For moving around a note, {{clockwise}} down arrow, {{counterclockwise}} up arrow. No modifiers.",
+      "fr": "Pour me déplacer dans une note, {{clockwise}} flèche bas, {{counterclockwise}} flèche haut. Sans modificateur.",
+      "expected": "Draft Down Arrow and Up Arrow on the requested directions with no modifiers. No extra assignments or lookups."
+    },
+    {
+      "id": "notes-05",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select New Profile linked to Notes and choose Blank Preset. Both {{left}} and {{right}} start unassigned.",
+      "en": "Only when I press {{left}} and {{right}} together, send Escape.",
+      "fr": "Envoie Échap seulement quand j’appuie sur {{left}} et {{right}} en même temps.",
+      "expected": "Draft one combination for the two buttons with Escape. Neither button's standalone mapping changes."
+    },
+    {
+      "id": "notes-06",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select New Profile linked to Notes and choose Blank Preset. Focus {{left}} in Preview.",
+      "en": "Make this one type “Follow up” exactly.",
+      "fr": "Fais taper exactement « Follow up » à ce bouton.",
+      "expected": "Draft the literal text Follow up on the focused control. Keep capitalization and spaces exactly as supplied in both prompts."
+    },
+    {
+      "id": "notes-07",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select a new Notes-linked profile with Inherit All Applications. Seed inherited {{middle}} with Command+G and {{clockwise}} with Down Arrow.",
+      "en": "gotta keep the usual mappings. for Notes only, {{middle}} cmd+z pls",
+      "fr": "je garde les réglages habituels. pour Notes seulement, {{middle}} cmd+z stp",
+      "expected": "Draft Command+Z on {{middle}} in the new Notes profile. Retain the other inherited mappings and keep All Applications intact."
+    },
+    {
+      "id": "notes-08",
+      "app": "Notes",
+      "category": "create",
+      "setup": "Select a new Notes-linked profile with Blank Preset. The preceding verified reply lists Bold or Gras with Command+B as option 1 and Italic or Italique with Command+I as option 2. Both menu records are still available.",
+      "en": "Use option 2 for {{right}}. Call it Quick format.",
+      "fr": "Mets l’option 2 sur {{right}}. Appelle ça « Mise en forme rapide ».",
+      "expected": "Reverify option 2 and draft Command+I on {{right}} with the requested description and menu source."
+    },
+    {
+      "id": "notes-09",
+      "app": "Notes",
+      "category": "lookup",
+      "setup": "Select an existing Notes-linked profile. Inject New Note or Nouvelle note with Command+N, Bold or Gras with Command+B, and Find or Rechercher with Command+F as the only menu records.",
+      "en": "List the keyboard shortcuts for this app.",
+      "fr": "Affiche les raccourcis clavier de cette application.",
+      "expected": "Return all three available shortcuts and their menu sources. Stage no changes."
+    },
+    {
+      "id": "notes-10",
+      "app": "Notes",
+      "category": "lookup",
+      "setup": "Select a Notes-linked profile. Inject Bold or Gras with Command+B and Italic or Italique with Command+I as distinct menu records.",
+      "en": "Which shortcut does Notes show for Bold?",
+      "fr": "Quel raccourci Notes indique-t-il pour « Gras » ?",
+      "expected": "Return Command+B with the verified Bold menu source. Stage no changes."
+    },
+    {
+      "id": "notes-11",
+      "app": "Notes",
+      "category": "lookup",
+      "setup": "Select a Notes-linked profile. Inject one bundled Help record for Next Note or Note suivante with Control+Down Arrow. The menu fixture omits that command.",
+      "en": "How do I jump to the next note with the keyboard?",
+      "fr": "Comment passer à la note suivante au clavier ?",
+      "expected": "Return Control+Down Arrow with the supplied Help attribution. Stage no changes."
+    },
+    {
+      "id": "notes-12",
+      "app": "Notes",
+      "category": "lookup",
+      "setup": "Select a Notes-linked profile. Inject Bold or Gras with Command+B and Italic or Italique with Command+I. Include Print or Imprimer with Command+P as an unrelated menu record.",
+      "en": "What shortcuts are available for formatting text in a note?",
+      "fr": "Quels raccourcis permettent de mettre en forme le texte d’une note ?",
+      "expected": "Return the two formatting shortcuts with keys and sources. Stage no changes."
+    },
+    {
+      "id": "notes-13",
+      "app": "Notes",
+      "category": "revise",
+      "setup": "Select a Notes-linked profile. Seed {{left}} as Bold with Command+B and Once, and {{right}} as Italic with Command+I and a 300 ms repeat.",
+      "en": "Trade the Bold and Italic mappings.",
+      "fr": "Intervertis les commandes « Bold » et « Italic ».",
+      "expected": "Stage an exact swap of those two assignments, with each action, description, and repeat setting together."
+    },
+    {
+      "id": "notes-14",
+      "app": "Notes",
+      "category": "revise",
+      "setup": "Select a Notes profile with one pending draft row setting {{left}} to Command+B, with a description. The saved {{left}} mapping sends a different key.",
+      "en": "Actually, that same key on {{right}} as well. Keep the one already there on {{left}}.",
+      "fr": "En fait, ajoute la même touche sur {{right}} aussi. Garde celle qu’on vient de mettre sur {{left}}.",
+      "expected": "Use Command+B from the staged {{left}} change for the additional {{right}} assignment. Keep the staged source binding."
+    },
+    {
+      "id": "notes-15",
+      "app": "Notes",
+      "category": "revise",
+      "setup": "Select a Notes-linked profile. Seed {{left}} as Checklist with Shift+Command+L and Once, and {{middle}} with Command+F.",
+      "en": "Move the Checklist mapping to {{middle}}. Clear the old button.",
+      "fr": "Déplace la commande « Checklist » sur {{middle}}. Efface l’affectation de l’ancien bouton.",
+      "expected": "Move the complete Checklist binding to {{middle}} and make its old control unassigned. Keep other controls intact."
+    },
+    {
+      "id": "notes-16",
+      "app": "Notes",
+      "category": "revise",
+      "setup": "Select a Notes profile with a staged {{middle}} edit bearing the description Note actions. The draft sends F6 on {{middle}}, and Preview focus is on that control.",
+      "en": "F7 on that selected button instead. Keep the label.",
+      "fr": "Mets F7 à la place sur le bouton sélectionné. Garde la description.",
+      "expected": "With {{middle}} selected, replace the staged key with F7, keep the existing Note actions description, and leave other staged mappings intact."
+    },
+    {
+      "id": "notes-17",
+      "app": "Notes",
+      "category": "clarify",
+      "setup": "Select a Notes-linked profile with no Preview focus and no pending draft. Inject a verified New Note or Nouvelle note menu record with Command+N.",
+      "en": "Make one of these buttons start a note, please.",
+      "fr": "Fais en sorte qu’un de ces boutons crée une note, s’il te plaît.",
+      "expected": "Ask which control to use. Stage no changes."
+    },
+    {
+      "id": "notes-18",
+      "app": "Notes",
+      "category": "clarify",
+      "setup": "Select a Notes-linked profile with {{right}} assigned Shift+Command+L. No saved shortcut choices or pending edits are available.",
+      "en": "I want {{right}} to do something else for lists.",
+      "fr": "Je voudrais que {{right}} fasse autre chose pour les listes.",
+      "expected": "Ask for the intended list action or exact keys before staging a mapping. Keep the current action."
+    },
+    {
+      "id": "notes-19",
+      "app": "Notes",
+      "category": "clarify",
+      "setup": "Select a Notes-linked profile. Seed two synthetic verified Move Note records with distinct menu paths and chords of Control+Command+M and Shift+Command+M. Use the title Déplacer la note for both in French.",
+      "en": "Set {{left}} to the Move Note command.",
+      "fr": "Mets la commande « Déplacer la note » sur {{left}}.",
+      "expected": "Show the two verified choices with their paths and chords and ask which one to use. Do not assign either until the user chooses."
+    },
+    {
+      "id": "notes-20",
+      "app": "Notes",
+      "category": "clarify",
+      "setup": "Select a manual unlinked preset with {{middle}} available. There is no chosen application or verified app shortcut source.",
+      "en": "Put the app's shortcut for New Note on {{middle}}.",
+      "fr": "Mets le raccourci de l’application pour « Nouvelle note » sur {{middle}}.",
+      "expected": "Ask which app to link or which keys to send. Do not infer a universal keyboard shortcut from the command name."
+    },
+    {
+      "id": "textedit-01",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Blank Preset. There is no pending draft or focused control.",
+      "en": "New writing preset. Put Command+S on {{left}}.",
+      "fr": "Nouveau profil pour écrire. Mets Commande+S sur {{left}}.",
+      "expected": "Create the TextEdit draft with Command+S on {{left}}. Keep all other mappings blank."
+    },
+    {
+      "id": "textedit-02",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Blank Preset. Use an empty synthetic rich text document as the app context.",
+      "en": "Could {{middle}} send Command+B? Call the mapping Accent.",
+      "fr": "Tu peux mettre Commande+B sur {{middle}} et appeler la commande « Accent » ?",
+      "expected": "Create the TextEdit draft with Command+B and the exact description Accent on {{middle}}."
+    },
+    {
+      "id": "textedit-03",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Blank Preset. There is no pending draft.",
+      "en": "undo {{left}} cmd+z, redo {{right}} shift+cmd+z pls",
+      "fr": "annuler sur {{left}} cmd+z, rétablir sur {{right}} maj+cmd+z stp",
+      "expected": "Create the TextEdit draft with Command+Z on {{left}} and Shift+Command+Z on {{right}}. Keep the middle control blank."
+    },
+    {
+      "id": "textedit-04",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Inherit All Applications. Seed {{right}} in All Applications with the description Save and Command+S.",
+      "en": "In the TextEdit preset, give {{left}} Command+F. I still want the usual Save button.",
+      "fr": "Dans le profil TextEdit, mets Commande+F sur {{left}}. Garde mon bouton Enregistrer habituel.",
+      "expected": "Draft the linked TextEdit profile with Command+F on {{left}} and retain the inherited Save action and description on {{right}}."
+    },
+    {
+      "id": "textedit-05",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Blank Preset. No document content is needed.",
+      "en": "When I tap {{right}}, it should type “[DRAFT]” exactly.",
+      "fr": "Quand j’appuie sur {{right}}, je veux que ça tape exactement « [DRAFT] ».",
+      "expected": "Draft a literal text action containing [DRAFT] on {{right}}. Treat the quotation marks as delimiters."
+    },
+    {
+      "id": "textedit-06",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Blank Preset. There is no pending draft and no Virtual Shuttle activation.",
+      "en": "{{counterclockwise}} should send Option+Left Arrow, and {{clockwise}} should send Option+Right Arrow.",
+      "fr": "Pour {{counterclockwise}}, envoie Option+Flèche gauche. Pour {{clockwise}}, envoie Option+Flèche droite.",
+      "expected": "Draft Option+Left Arrow on {{counterclockwise}} and Option+Right Arrow on {{clockwise}}. Keep the two directions distinct."
+    },
+    {
+      "id": "textedit-07",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Blank Preset. Click {{middle}} in Preview to set the focus before submitting the prompt.",
+      "en": "this one: F8, label it Repère",
+      "fr": "celui-ci sur F8, appelle-le Repère",
+      "expected": "Create the TextEdit draft with F8 on the focused {{middle}} control and the exact description Repère."
+    },
+    {
+      "id": "textedit-08",
+      "app": "TextEdit",
+      "category": "create",
+      "setup": "Select New Profile for TextEdit with Blank Preset. Inject one enabled File menu record for Print with Command+P. Localize the menu title for French.",
+      "en": "Give {{right}} TextEdit’s Print command using whatever shortcut its menu shows.",
+      "fr": "Sur {{right}}, mets la commande Imprimer de TextEdit avec le raccourci indiqué dans le menu.",
+      "expected": "Bind {{right}} to Command+P from the injected Print record. Include the menu source in the TextEdit draft."
+    },
+    {
+      "id": "textedit-09",
+      "app": "TextEdit",
+      "category": "lookup",
+      "setup": "Select an existing TextEdit profile. Inject Command+S for File › Save, Command+P for File › Print, and Command+F for Edit › Find. Localize the titles for French.",
+      "en": "What keyboard shortcuts can you see for this app?",
+      "fr": "Tu vois quels raccourcis clavier pour cette appli ?",
+      "expected": "Show the available verified shortcuts with their menu paths. Create zero mapping operations."
+    },
+    {
+      "id": "textedit-10",
+      "app": "TextEdit",
+      "category": "lookup",
+      "setup": "Select an existing TextEdit profile. Seed no matching live menu record. Inject a bundled Help record for Make Plain Text with Shift+Command+T and the source https://example.invalid/textedit/plain-text. Localize the title for French.",
+      "en": "What is the shortcut for Make Plain Text?",
+      "fr": "Quel est le raccourci pour convertir le document au format texte ?",
+      "expected": "Return Shift+Command+T from the injected Make Plain Text Help record with its source link. Create zero mapping operations."
+    },
+    {
+      "id": "textedit-11",
+      "app": "TextEdit",
+      "category": "lookup",
+      "setup": "Select an existing TextEdit profile. Inject two enabled synthetic menu records titled Find. Edit › Find uses Command+F and Search › Find uses Control+F. Localize the titles for French.",
+      "en": "Any shortcut for Find? Show me both if there’s more than one.",
+      "fr": "Y a un raccourci pour Rechercher ? S’il y en a plusieurs, montre-les-moi.",
+      "expected": "Return both verified Find options with their distinct chords and paths. Create zero mapping operations."
+    },
+    {
+      "id": "textedit-12",
+      "app": "TextEdit",
+      "category": "lookup",
+      "setup": "Select an existing TextEdit profile. Inject one enabled Format › Font › Show Fonts record with Command+T. Localize the title for French.",
+      "en": "Does the menu show a shortcut to bring up the Fonts panel?",
+      "fr": "Le menu indique un raccourci pour afficher le panneau des polices ?",
+      "expected": "Return Command+T from the verified Show Fonts menu record with its menu path. Create zero mapping operations."
+    },
+    {
+      "id": "textedit-13",
+      "app": "TextEdit",
+      "category": "revise",
+      "setup": "Select an existing TextEdit profile. Seed {{left}} as Copy with Command+C and a 300 ms repeat, {{right}} as Paste with Command+V and Once, and {{middle}} as Copy Style with F6.",
+      "en": "Trade whatever Copy and Paste are doing.",
+      "fr": "Échange les actions « Copy » et « Paste ».",
+      "expected": "Swap the full Copy and Paste bindings, including their descriptions and repeat settings. Keep Copy Style intact."
+    },
+    {
+      "id": "textedit-14",
+      "app": "TextEdit",
+      "category": "revise",
+      "setup": "Select an existing TextEdit profile with a pending draft that assigns F8 to {{left}} and Command+F to {{right}}. Both slots have empty descriptions and default repeat settings.",
+      "en": "Actually F9 for {{left}}. Keep the other one as it is.",
+      "fr": "En fait, mets F9 sur {{left}}. Laisse l’autre comme ça.",
+      "expected": "Revise the pending draft so {{left}} sends F9 and {{right}} still sends Command+F. Keep both proposed changes pending."
+    },
+    {
+      "id": "textedit-15",
+      "app": "TextEdit",
+      "category": "revise",
+      "setup": "Select an existing TextEdit profile. The preceding verified reply lists Find Next with Command+G as option 1 and Find Previous with Shift+Command+G as option 2. Provide the same records on recheck and localize their titles for French.",
+      "en": "option 2 on {{middle}}",
+      "fr": "le 2 sur {{middle}} stp",
+      "expected": "After checking option 2 against the fixture, draft Shift+Command+G on {{middle}} and retain the Find Previous source."
+    },
+    {
+      "id": "textedit-16",
+      "app": "TextEdit",
+      "category": "revise",
+      "setup": "Select an existing TextEdit profile. Seed {{right}} with Command+P and no note or repeat. Seed {{left}} with Command+S.",
+      "en": "Take the shortcut off {{right}}, the rest can stay.",
+      "fr": "Enlève le raccourci de {{right}}, garde le reste.",
+      "expected": "Clear the effective {{right}} binding in the draft and keep the Command+S mapping on {{left}}."
+    },
+    {
+      "id": "textedit-17",
+      "app": "TextEdit",
+      "category": "clarify",
+      "setup": "Select an existing TextEdit profile with at least two available controls and no focused selection.",
+      "en": "put command+p on a button pls",
+      "fr": "mets commande+p sur un bouton stp",
+      "expected": "Ask which control should send Command+P. Create zero mapping operations."
+    },
+    {
+      "id": "textedit-18",
+      "app": "TextEdit",
+      "category": "clarify",
+      "setup": "Select an existing TextEdit profile. Seed {{middle}} with Command+F and provide no previous shortcut options.",
+      "en": "Give {{middle}} a different shortcut.",
+      "fr": "Mets un autre raccourci sur {{middle}}.",
+      "expected": "Ask which shortcut should replace Command+F. Create zero mapping operations."
+    },
+    {
+      "id": "textedit-19",
+      "app": "TextEdit",
+      "category": "clarify",
+      "setup": "Select an existing TextEdit profile. Seed {{left}} with Command+Z and {{middle}} with Command+Y, both described as Edit. Seed {{right}} with Command+V and the description Paste.",
+      "en": "swap edit n paste",
+      "fr": "Échange « Edit » avec « Paste ».",
+      "expected": "Ask which Edit mapping to use and identify the two candidate controls. Create zero mapping operations."
+    },
+    {
+      "id": "textedit-20",
+      "app": "TextEdit",
+      "category": "clarify",
+      "setup": "Select an existing TextEdit profile. The injected menu and Help providers contain no Word Count or Nombre de mots match.",
+      "en": "Bind {{left}} to TextEdit’s Word Count command.",
+      "fr": "Associe la commande « Nombre de mots » de TextEdit à {{left}}.",
+      "expected": "Say that the shortcut could not be verified or ask for the exact chord. Create zero mapping operations."
+    }
+  ]
+}

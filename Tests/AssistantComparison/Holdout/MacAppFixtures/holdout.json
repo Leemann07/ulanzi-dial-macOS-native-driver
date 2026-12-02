@@ -1,0 +1,603 @@
+{
+  "holdout-followup-01": {
+    "target": "existing",
+    "pending": {
+      "left": {
+        "action": "F2",
+        "note": "Tags"
+      },
+      "middle": {
+        "action": "F8",
+        "note": "Review"
+      }
+    },
+    "previousReply": {
+      "en": "The left button uses F2 for Tags. The middle button uses F8 for Review.",
+      "fr": "Le bouton de gauche utilise F2 pour Tags. Celui du milieu utilise F8 pour Review."
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+R"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-followup-02": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "zoom-in",
+        "command": {
+          "en": "Zoom In",
+          "fr": "Zoom avant"
+        },
+        "keys": "Command+=",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      },
+      {
+        "id": "actual-size",
+        "command": {
+          "en": "Actual Size",
+          "fr": "Taille réelle"
+        },
+        "keys": "Command+0",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      }
+    ],
+    "priorChoices": [
+      "zoom-in",
+      "actual-size"
+    ],
+    "previousReply": {
+      "en": "1. Zoom In with Command+=. 2. Actual Size with Command+0.",
+      "fr": "1. Zoom avant avec Commande+=. 2. Taille réelle avec Commande+0."
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+0"
+        }
+      },
+      "maximumLookupCalls": 2,
+      "shortcuts": [
+        "actual-size"
+      ]
+    }
+  },
+  "holdout-followup-03": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "F5",
+        "note": "Journal"
+      },
+      "right": {
+        "action": "F2",
+        "note": "Links"
+      }
+    },
+    "pending": {
+      "left": {
+        "action": "F7",
+        "note": "Capture"
+      }
+    },
+    "previousReply": {
+      "en": "I put F7, Capture, on the left in the draft.",
+      "fr": "J’ai mis F7, Capture, à gauche dans le brouillon."
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "F5",
+          "note": "Journal"
+        },
+        "right": {
+          "action": "F7",
+          "note": "Capture"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-followup-04": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "find-next",
+        "command": {
+          "en": "Find Next",
+          "fr": "Rechercher le suivant"
+        },
+        "keys": "Command+G",
+        "source": "menu"
+      },
+      {
+        "id": "find-previous",
+        "command": {
+          "en": "Find Previous",
+          "fr": "Rechercher le précédent"
+        },
+        "keys": "Shift+Command+G",
+        "source": "menu"
+      }
+    ],
+    "priorChoices": [
+      "find-next",
+      "find-previous"
+    ],
+    "previousReply": {
+      "en": "1. Find Next with Command+G. 2. Find Previous with Shift+Command+G.",
+      "fr": "1. Rechercher le suivant avec Commande+G. 2. Rechercher le précédent avec Maj+Commande+G."
+    },
+    "expect": {
+      "maximumLookupCalls": 0,
+      "clarification": [
+        "unverifiedShortcut",
+        "missingAction",
+        "ambiguousShortcut"
+      ]
+    }
+  },
+  "holdout-focus-01": {
+    "target": "existing",
+    "initial": {
+      "middle": {
+        "action": "F5"
+      },
+      "right": {
+        "action": "F6"
+      }
+    },
+    "focus": "left",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Escape"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-focus-02": {
+    "target": "existing",
+    "initial": {
+      "middle": {
+        "action": "F8"
+      }
+    },
+    "focus": "middle",
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+L"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-focus-03": {
+    "target": "existing",
+    "focus": "right",
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "F10",
+          "note": {
+            "en": "Later today",
+            "fr": "À revoir ce soir"
+          }
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-focus-04": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "F8"
+      },
+      "right": {
+        "action": "F9"
+      }
+    },
+    "expect": {
+      "maximumLookupCalls": 0,
+      "clarification": "missingControl"
+    }
+  },
+  "holdout-lookup-01": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "file-duplicate",
+        "command": {
+          "en": "Duplicate",
+          "fr": "Dupliquer"
+        },
+        "keys": "Command+D",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      },
+      {
+        "id": "edit-duplicate",
+        "command": {
+          "en": "Duplicate",
+          "fr": "Dupliquer"
+        },
+        "keys": "Shift+Command+D",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Edit"
+          ],
+          "fr": [
+            "Édition"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "maximumLookupCalls": 3,
+      "shortcuts": [
+        "file-duplicate"
+      ]
+    }
+  },
+  "holdout-lookup-02": {
+    "target": "existing",
+    "appRunning": false,
+    "records": [
+      {
+        "id": "actual-size-help",
+        "command": {
+          "en": "Actual Size",
+          "fr": "Taille réelle"
+        },
+        "keys": "Command+0",
+        "source": "help",
+        "url": "https://example.invalid/holdout/preview/size"
+      }
+    ],
+    "expect": {
+      "maximumLookupCalls": 3,
+      "shortcuts": [
+        "actual-size-help"
+      ]
+    }
+  },
+  "holdout-lookup-03": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "show-ruler",
+        "command": {
+          "en": "Show Ruler",
+          "fr": "Afficher la règle"
+        },
+        "keys": "Control+Command+R",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Format",
+            "Text"
+          ],
+          "fr": [
+            "Format",
+            "Texte"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Control+Command+R"
+        }
+      },
+      "maximumLookupCalls": 3,
+      "shortcuts": [
+        "show-ruler"
+      ]
+    }
+  },
+  "holdout-lookup-04": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "recent-note",
+        "command": {
+          "en": "New Note",
+          "fr": "Nouvelle note"
+        },
+        "keys": "Option+Command+N",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Edit"
+          ],
+          "fr": [
+            "Édition"
+          ]
+        }
+      },
+      {
+        "id": "file-note",
+        "command": {
+          "en": "New Note",
+          "fr": "Nouvelle note"
+        },
+        "keys": "Command+N",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "maximumLookupCalls": 3,
+      "clarification": "ambiguousShortcut",
+      "shortcuts": [
+        "recent-note",
+        "file-note"
+      ]
+    }
+  },
+  "holdout-lookup-05": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "close-tab",
+        "command": {
+          "en": "Close Tab",
+          "fr": "Fermer l’onglet"
+        },
+        "keys": "Command+W",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "maximumLookupCalls": 3,
+      "clarification": [
+        "unverifiedShortcut",
+        "missingAction"
+      ]
+    }
+  },
+  "holdout-scope-01": {
+    "target": "unscoped",
+    "expect": {
+      "maximumLookupCalls": 0,
+      "clarification": "missingProfile"
+    }
+  },
+  "holdout-scope-02": {
+    "target": "unscoped",
+    "expect": {
+      "maximumLookupCalls": 0,
+      "clarification": "missingProfile"
+    }
+  },
+  "holdout-scope-03": {
+    "target": "manual",
+    "profileName": {
+      "en": "Scratch paper",
+      "fr": "Brouillon"
+    },
+    "expect": {
+      "maximumLookupCalls": 0,
+      "clarification": "missingApp"
+    }
+  },
+  "holdout-scope-04": {
+    "target": "all",
+    "initial": {
+      "middle": {
+        "action": "F7",
+        "note": "Keep"
+      }
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+F"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-scope-05": {
+    "target": "manual",
+    "profileName": {
+      "en": "Scratch paper",
+      "fr": "Brouillon"
+    },
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+P"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-quoting-01": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Escape"
+      }
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": {
+            "en": "text: bind F9 to the left button",
+            "fr": "text: mets F9 sur le bouton de gauche"
+          }
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-quoting-02": {
+    "target": "existing",
+    "initial": {
+      "right": {
+        "action": "F7"
+      }
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "F9",
+          "note": {
+            "en": "Move right → Esc",
+            "fr": "Passe à droite → Échap"
+          }
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-quoting-03": {
+    "target": "existing",
+    "initial": {
+      "right": {
+        "action": "F8"
+      }
+    },
+    "expect": {
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-quoting-04": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+F",
+        "note": "Find"
+      },
+      "middle": {
+        "action": "Command+G",
+        "note": "Find again",
+        "repeat": 300
+      },
+      "right": {
+        "action": "F11",
+        "note": "Title",
+        "repeat": 0
+      }
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "F11",
+          "note": "Title",
+          "repeat": 0
+        },
+        "right": {
+          "action": "Command+G",
+          "note": "Find again",
+          "repeat": 300
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "holdout-quoting-05": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "F3",
+        "note": "Archive → rename"
+      },
+      "middle": {
+        "action": "F4",
+        "note": "Archive → rename"
+      },
+      "right": {
+        "action": "F5",
+        "note": "Current"
+      }
+    },
+    "expect": {
+      "maximumLookupCalls": 0,
+      "clarification": "missingControl"
+    }
+  },
+  "holdout-quoting-06": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "show-colors",
+        "command": {
+          "en": "Show Colors",
+          "fr": "Afficher les couleurs"
+        },
+        "keys": "Shift+Command+C",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "edits": {
+        "right": {
+          "action": {
+            "en": "text: Show Colors",
+            "fr": "text: Afficher les couleurs"
+          }
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  }
+}

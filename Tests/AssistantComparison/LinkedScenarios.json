@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "linked-literal-shortcut",
+      "category": "linked literal edit",
+      "language": "en",
+      "appLinked": true,
+      "initialBindings": {"left": "Command+Z"},
+      "turns": [
+        {
+          "prompt": {"dial": "Map Top Left to Command+B."},
+          "expect": {"kind": "draft", "changed": {"left": "Command+B"}, "maximumModelCalls": 0, "maximumLookupCalls": 0}
+        }
+      ]
+    },
+    {
+      "id": "linked-help-lookup",
+      "category": "linked shortcut lookup",
+      "language": "en",
+      "appLinked": true,
+      "initialBindings": {},
+      "turns": [
+        {
+          "prompt": {"dial": "What is the shortcut for Reveal Frame?"},
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {"command": "Reveal Frame", "keys": "F8", "menuPath": ["Timeline"], "source": "bundledHelp", "sourceTitle": "Preview Editor Help", "url": "https://example.invalid/editor#reveal-frame"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "linked-named-command",
+      "category": "linked named command",
+      "language": "en",
+      "appLinked": true,
+      "initialBindings": {"left": "Command+Z"},
+      "turns": [
+        {
+          "prompt": {"dial": "Map Top Left to the Ripple Delete command."},
+          "expect": {
+            "kind": "draft",
+            "changed": {"left": "Command+X"},
+            "shortcuts": [
+              {"command": "Ripple Delete", "keys": "Command+X", "menuPath": ["Clip"], "source": "liveMenu", "sourceTitle": "Preview Editor"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "linked-ambiguous-command",
+      "category": "linked numbered follow-up",
+      "language": "en",
+      "appLinked": true,
+      "initialBindings": {"right": "Command+V"},
+      "turns": [
+        {
+          "prompt": {"dial": "Map Top Right to Trim Clip."},
+          "expect": {
+            "kind": "reply",
+            "clarificationReason": "ambiguousShortcut",
+            "shortcuts": [
+              {"command": "Trim Clip", "keys": "Command+T", "menuPath": ["Clip"], "source": "liveMenu", "sourceTitle": "Preview Editor"},
+              {"command": "Trim Clip", "keys": "Shift+T", "menuPath": ["Edit"], "source": "liveMenu", "sourceTitle": "Preview Editor"}
+            ]
+          }
+        },
+        {
+          "prompt": {"dial": "Map option 2 to Top Right."},
+          "expect": {
+            "kind": "draft",
+            "changed": {"right": "Shift+T"},
+            "shortcuts": [
+              {"command": "Trim Clip", "keys": "Shift+T", "menuPath": ["Edit"], "source": "liveMenu", "sourceTitle": "Preview Editor"}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "linked-unverified-command",
+      "category": "linked unverified command",
+      "language": "en",
+      "appLinked": true,
+      "initialBindings": {"left": "Command+Z"},
+      "turns": [
+        {
+          "prompt": {"dial": "Map Top Left to the Fold Audio command."},
+          "expect": {"kind": "reply", "clarificationReason": "unverifiedShortcut"}
+        }
+      ]
+    }
+  ]
+}

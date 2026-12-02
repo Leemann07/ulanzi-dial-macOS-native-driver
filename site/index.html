@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dial OSS is an open-source macOS driver for the Ulanzi D100H Bluetooth dial controller.">
+  <meta name="theme-color" content="#edf1f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d2026" media="(prefers-color-scheme: dark)">
+  <title>Dial OSS for macOS</title>
+  <link rel="stylesheet" href="site.css">
+  <script src="dial-preview.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell nav-inner">
+      <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"></span>Dial OSS</a>
+      <nav aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="guide.html">User guide</a>
+        <a href="https://github.com/clementmouchet/ulanzi-D100H-native-driver">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Dial OSS<br> for macOS</h1>
+        <p class="lead">An open-source driver for the <strong>Ulanzi D100H</strong>. Map its buttons and dial to the shortcuts you use in each app.</p>
+        <div class="actions" id="get-dial-oss">
+          <a class="button primary" href="https://github.com/clementmouchet/ulanzi-D100H-native-driver/blob/main/docs/Build.md" data-source-build>Build from source</a>
+          <a class="button secondary" href="guide.html">Read the guide</a>
+        </div>
+        <ul class="compatibility" aria-label="Compatibility">
+          <li>macOS 15 or later</li>
+          <li>Apple silicon and Intel</li>
+          <li>Bluetooth Low Energy</li>
+        </ul>
+        <p class="testing-note">Testing with a physical D100H is pending.</p>
+      </div>
+
+      <section class="feature-showcase" aria-labelledby="preview-title">
+        <div class="showcase-header">
+          <div>
+            <h2 id="preview-title">Ulanzi D100H</h2>
+            <p>Interactive mapping preview</p>
+          </div>
+          <div class="preview-tabs" role="group" aria-label="Example profiles" data-preview-controls hidden>
+            <button type="button" data-profile="premiere" aria-pressed="true">Premiere Pro</button>
+            <button type="button" data-profile="after-effects" aria-pressed="false">After Effects</button>
+            <button type="button" data-profile="lightroom" aria-pressed="false">Lightroom Classic</button>
+          </div>
+        </div>
+        <div class="showcase-media">
+          <div class="device-stage">
+            <div class="device" role="group" aria-label="D100H controls">
+              <svg class="device-drawing" viewBox="0 0 528 583" width="528" height="583" aria-hidden="true">
+                <path class="device-body" d="M58 2H470Q515 3 515 53V523Q515 582 467 581H61Q13 582 13 523V53Q13 3 58 2Z"/>
+                <path class="device-seam" d="M14 161H514"/>
+                <path class="device-key-shape" data-shape="topLeft" d="M176 9H59Q21 10 20 52V149Q20 155 26 155H176Z"/>
+                <rect class="device-key-shape" data-shape="topMiddle" x="181" y="9" width="166" height="146" rx="3"/>
+                <path class="device-key-shape" data-shape="topRight" d="M176 9H59Q21 10 20 52V149Q20 155 26 155H176Z" transform="translate(528) scale(-1 1)"/>
+                <path class="device-key-shape" data-shape="leftUpper" d="M15 172H4Q7 196 3 283Q2 290 7 291H15Z"/>
+                <path class="device-key-shape" data-shape="rightUpper" d="M15 172H4Q7 196 3 283Q2 290 7 291H15Z" transform="translate(528) scale(-1 1)"/>
+                <path class="device-key-shape" data-shape="leftLower" d="M15 306H7Q4 306 4 314Q7 393 2 429H15Z"/>
+                <path class="device-key-shape" data-shape="rightLower" d="M15 306H7Q4 306 4 314Q7 393 2 429H15Z" transform="translate(528) scale(-1 1)"/>
+                <rect class="device-key-mark" x="231" y="28" width="66" height="8" rx="4"/>
+                <circle class="device-indicator" cx="403" cy="196" r="7"/>
+                <circle class="device-wheel device-key-shape" data-shape="press" cx="264" cy="370" r="157"/>
+                <circle class="device-seam" cx="264" cy="370" r="147"/>
+                <g class="device-wheel-moving">
+                  <circle class="device-wheel-grip" cx="264" cy="370" r="152" pathLength="960"/>
+                  <circle class="device-wheel-well" cx="264" cy="287" r="33"/>
+                </g>
+                <g class="device-shuttle-marks"></g>
+              </svg>
+              <button type="button" class="device-key key-top-left" data-control="topLeft" aria-label="Top Left" aria-pressed="false" disabled></button>
+              <button type="button" class="device-key key-top-middle" data-control="topMiddle" aria-label="Top Middle" aria-pressed="false" disabled></button>
+              <button type="button" class="device-key key-top-right" data-control="topRight" aria-label="Top Right" aria-pressed="false" disabled></button>
+              <button type="button" class="device-key key-left-upper" data-control="leftUpper" aria-label="Upper Left" aria-pressed="false" disabled></button>
+              <button type="button" class="device-key key-right-upper" data-control="rightUpper" aria-label="Upper Right" aria-pressed="false" disabled></button>
+              <button type="button" class="device-key key-left-lower" data-control="leftLower" aria-label="Lower Left" aria-pressed="false" disabled></button>
+              <button type="button" class="device-key key-right-lower" data-control="rightLower" aria-label="Lower Right" aria-pressed="false" disabled></button>
+              <button type="button" class="device-key knob" data-control="press" aria-label="Click Dial to Toggle" aria-pressed="false" disabled>
+                <span class="knob-prompt" aria-hidden="true" hidden>Click</span>
+              </button>
+            </div>
+            <div class="dial-directions" data-preview-controls hidden>
+              <div class="dial-movements" role="group" aria-label="Turn">
+                <span aria-hidden="true">Turn</span>
+                <button type="button" data-control="counterclockwise" data-turn="-24" aria-label="Turn Counterclockwise" aria-pressed="false">Left</button>
+                <button type="button" data-control="clockwise" data-turn="24" aria-label="Turn Clockwise" aria-pressed="false">Right</button>
+              </div>
+            </div>
+          </div>
+          <div class="mapping-example">
+            <div data-premiere-preview>
+              <div class="timeline-heading">
+                <span>Timeline preview</span>
+                <button type="button" data-demo-toggle hidden>Play demo</button>
+              </div>
+              <svg id="demo-timeline" viewBox="0 0 240 57" width="240" height="57" data-playback-step="0" aria-hidden="true">
+                <path class="timeline-ruler" d="M8 10H232M8 5v5m16-3v3m16-3v3m16-5v5m16-3v3m16-3v3m16-5v5m16-3v3m16-3v3m16-5v5m16-3v3m16-3v3m16-5v5m16-3v3m16-3v3"/>
+                <rect class="timeline-video" x="8" y="17" width="57" height="15" rx="2"/>
+                <rect class="timeline-video" x="69" y="17" width="44" height="15" rx="2"/>
+                <rect class="timeline-video" x="117" y="17" width="63" height="15" rx="2"/>
+                <rect class="timeline-video" x="184" y="17" width="48" height="15" rx="2"/>
+                <rect class="timeline-audio" x="8" y="37" width="105" height="12" rx="2"/>
+                <rect class="timeline-audio" x="117" y="37" width="115" height="12" rx="2"/>
+                <path class="timeline-waveform" d="M13 43h3l2-3 3 6 2-3h5l3-4 3 7 3-5 2 2h5l3-2 2 4 3-6 3 4h5l2-3 3 6 3-3h4l3-3 3 5 3-5 3 3h6l2-3 3 5 3-2h13m13 0h5l3-3 3 6 3-3h4l3-4 3 8 3-6 2 3h6l3-3 2 5 3-5 3 3h4l3-3 3 6 3-3h5l3-3 3 6 3-5 2 2h6l2-3 3 6 3-3h9"/>
+                <g class="timeline-playhead" data-playhead transform="translate(69 0)">
+                  <path d="M-4 4H4V10L0 14-4 10Z"/>
+                  <path d="M0 14V53"/>
+                </g>
+              </svg>
+            </div>
+            <div class="example-status" data-demo-status aria-live="polite" aria-atomic="true">
+              <div class="example-mode">
+                <span id="example-mode">Frame stepping</span>
+                <span id="example-position" hidden></span>
+              </div>
+              <h3 id="example-control">Turn or click the dial</h3>
+              <p class="example-output"><span id="example-action">Step one frame at a time</span> <kbd id="example-key" hidden></kbd></p>
+              <p class="example-detail" id="example-detail">Click to enter Virtual Shuttle. Turn through positions to control playback speed and direction.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="feature-section" id="features" aria-labelledby="feature-title">
+      <div class="shell">
+        <h2 id="feature-title">Features</h2>
+        <div class="feature-grid">
+          <article class="feature">
+            <a class="feature-preview" href="images/dial-oss-settings.png">
+              <img src="images/dial-oss-settings.png" width="2432" height="1664" alt="The Premiere Pro profile maps a clockwise dial turn to the Right Arrow key to advance one frame." loading="lazy" decoding="async">
+            </a>
+            <div class="feature-copy">
+              <h3>Map the buttons and dial</h3>
+              <p>Find controls on the diagram or in List. Assign shortcuts, smooth scrolling, and repeated actions, then give each app its own mappings.</p>
+              <a href="guide.html#map-a-control">Map a control</a>
+            </div>
+          </article>
+          <article class="feature">
+            <a class="feature-preview" href="images/dial-oss-profile-preview.png">
+              <img src="images/dial-oss-profile-preview.png" width="2432" height="1664" alt="Dial OSS Preview shows annotated buttons, wheel mappings, and combinations on one screen." loading="lazy" decoding="async">
+            </a>
+            <div class="feature-copy">
+              <h3>See the whole profile in Preview</h3>
+              <p>Keep the D100H illustration in view while browsing button, wheel, and combination mappings. Select any assignment to highlight the controls it uses.</p>
+              <a href="guide.html#profile-preview">Explore profile Preview</a>
+            </div>
+          </article>
+          <article class="feature">
+            <a class="feature-preview" href="images/dial-oss-combinations.png">
+              <img src="images/dial-oss-combinations.png" width="1632" height="1294" alt="In the After Effects profile, holding Upper Left and turning the dial clockwise sends Page Down to advance a frame." loading="lazy" decoding="async">
+            </a>
+            <div class="feature-copy">
+              <h3>Combine buttons and dial gestures</h3>
+              <p>Hold a side button with your thumb and turn the dial to step through frames in After Effects. Press two neighboring top buttons to add a marker in Premiere Pro.</p>
+              <a href="guide.html#combinations">See supported combinations</a>
+            </div>
+          </article>
+          <article class="feature feature-tall">
+            <a class="feature-preview" href="images/dial-oss-virtual-shuttle.png">
+              <img src="images/dial-oss-virtual-shuttle.png" width="2432" height="1664" alt="In the Premiere Pro profile, the Virtual Shuttle transition from Right 2 to Right 3 sends L to speed up forward playback." loading="lazy" decoding="async">
+            </a>
+            <div class="feature-copy">
+              <h3>Shuttle through a Premiere Pro timeline</h3>
+              <p>Turn the dial to step a frame. Click to enter Virtual Shuttle, then turn farther from Center to speed up playback in either direction. Turn back to Center to stop.</p>
+              <a href="guide.html#premiere-shuttle-example">See the Premiere Pro mappings</a>
+            </div>
+          </article>
+          <article class="feature feature-tall">
+            <a class="feature-preview" href="images/dial-oss-shuttle-import.png">
+              <img src="images/dial-oss-shuttle-import.png" width="1372" height="1584" alt="In the Premiere Pro import preview, ShuttlePRO v2 Buttons 6 and 8 map to Top Left and Top Right on the D100H." loading="lazy" decoding="async">
+            </a>
+            <div class="feature-copy">
+              <h3>Preview mappings before importing</h3>
+              <p>See where your editing shortcuts land on the D100H. Bring over Premiere Pro profiles, ring transitions, and macros in one undoable edit.</p>
+              <a href="guide.html#import-shuttle-settings">Import Shuttle settings</a>
+            </div>
+          </article>
+          <article class="feature feature-wide">
+            <a class="feature-preview" href="images/dial-oss-macros.png">
+              <img src="images/dial-oss-macros.png" width="1802" height="1324" alt="A Premiere Pro macro goes to the previous edit, advances two frames, and adds a marker." loading="lazy" decoding="async">
+            </a>
+            <div class="feature-copy">
+              <h3>Run timed macros</h3>
+              <p>Go to the previous cut, advance two frames, and add a marker in Premiere Pro with one mapped press. Set delays between steps and cycle through groups on successive presses.</p>
+              <a href="guide.html#macros">Set up a macro</a>
+            </div>
+          </article>
+          <article class="feature">
+            <a class="feature-preview" href="images/dial-oss-apple-intelligence.png">
+              <img src="images/dial-oss-apple-intelligence.png" width="2432" height="1840" alt="Dial OSS shows the Apple Intelligence conversation beside a Premiere Pro draft. Top Right is proposed as Add marker." loading="lazy" decoding="async">
+            </a>
+            <div class="feature-copy">
+              <h3>Draft a profile with Apple Intelligence</h3>
+              <p>Describe your editing workflow in the Preview sidebar. See the proposed mappings on the D100H diagram and refine them before applying.</p>
+              <a href="guide.html#apple-intelligence">Draft mappings on your Mac</a>
+            </div>
+          </article>
+          <article class="feature">
+            <div class="feature-copy">
+              <h3>Connect your preset tools</h3>
+              <p>Use MCP to inspect and validate presets. Apply a reviewed batch through ACP or the bundled command-line tool.</p>
+              <a href="guide.html#mcp-setup">Set up MCP and ACP</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell setup" aria-labelledby="setup-title">
+      <div>
+        <h2 id="setup-title">Set up Dial OSS</h2>
+        <p>Pair your D100H over Bluetooth, grant Accessibility to Dial OSS Driver, and open Settings from the menu bar.</p>
+      </div>
+      <a class="button primary" href="guide.html#connect-the-d100h">Read the setup guide</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>Dial OSS is an independent project by Clément Mouchet, unaffiliated with Ulanzi.</p>
+      <a href="https://github.com/clementmouchet/ulanzi-D100H-native-driver/blob/main/LICENSE">MIT License</a>
+    </div>
+  </footer>
+</body>
+</html>

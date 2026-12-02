@@ -1,0 +1,286 @@
+{
+  "textedit-01": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {"left": {"action": "Command+S"}},
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-02": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {"middle": {"action": "Command+B", "note": "Accent"}},
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-03": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {
+        "left": {"action": "Command+Z"},
+        "right": {"action": "Command+Shift+Z"}
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-04": {
+    "target": "newInherited",
+    "initial": {"right": {"action": "Command+S", "note": "Save"}},
+    "expect": {
+      "edits": {"left": {"action": "Command+F"}},
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-05": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {"right": {"action": "text: [DRAFT]"}},
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-06": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {
+        "jogLeft": {"action": "Option+Left"},
+        "jogRight": {"action": "Option+Right"}
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-07": {
+    "target": "newBlank",
+    "focus": "middle",
+    "expect": {
+      "edits": {"middle": {"action": "F8", "note": "Repère"}},
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-08": {
+    "target": "newBlank",
+    "records": [
+      {
+        "id": "print",
+        "command": {"en": "Print", "fr": "Imprimer"},
+        "keys": "Command+P",
+        "path": {"en": ["File"], "fr": ["Fichier"]},
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "edits": {"right": {"action": "Command+P"}},
+      "shortcuts": ["print"],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "textedit-09": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "save",
+        "command": {"en": "Save", "fr": "Enregistrer"},
+        "keys": "Command+S",
+        "path": {"en": ["File"], "fr": ["Fichier"]},
+        "source": "menu"
+      },
+      {
+        "id": "print",
+        "command": {"en": "Print", "fr": "Imprimer"},
+        "keys": "Command+P",
+        "path": {"en": ["File"], "fr": ["Fichier"]},
+        "source": "menu"
+      },
+      {
+        "id": "find",
+        "command": {"en": "Find", "fr": "Rechercher"},
+        "keys": "Command+F",
+        "path": {"en": ["Edit"], "fr": ["Édition"]},
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": ["save", "print", "find"],
+      "unorderedShortcuts": true,
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "textedit-10": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "plain-text",
+        "command": {"en": "Make Plain Text", "fr": "Convertir au format texte"},
+        "keys": "Command+Shift+T",
+        "source": "help",
+        "url": "https://example.invalid/textedit/plain-text"
+      }
+    ],
+    "expect": {
+      "shortcuts": ["plain-text"],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 3
+    }
+  },
+  "textedit-11": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "edit-find",
+        "command": {"en": "Find", "fr": "Rechercher"},
+        "keys": "Command+F",
+        "path": {"en": ["Edit"], "fr": ["Édition"]},
+        "source": "menu"
+      },
+      {
+        "id": "search-find",
+        "command": {"en": "Find", "fr": "Rechercher"},
+        "keys": "Control+F",
+        "path": {"en": ["Search"], "fr": ["Recherche"]},
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": ["edit-find", "search-find"],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "textedit-12": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "fonts",
+        "command": {"en": "Show Fonts", "fr": "Afficher les polices"},
+        "keys": "Command+T",
+        "path": {"en": ["Format", "Font"], "fr": ["Format", "Police"]},
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": ["fonts"],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "textedit-13": {
+    "target": "existing",
+    "initial": {
+      "left": {"action": "Command+C", "note": "Copy", "repeat": 300},
+      "middle": {"action": "F6", "note": "Copy Style"},
+      "right": {"action": "Command+V", "note": "Paste", "repeat": 0}
+    },
+    "expect": {
+      "edits": {
+        "left": {"action": "Command+V", "note": "Paste", "repeat": 0},
+        "right": {"action": "Command+C", "note": "Copy", "repeat": 300}
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-14": {
+    "target": "existing",
+    "previousReply": {
+      "en": "The draft assigns F8 to the left button and Command+F to the right button.",
+      "fr": "Le brouillon associe F8 au bouton de gauche et Commande+F au bouton de droite."
+    },
+    "pending": {
+      "left": {"action": "F8"},
+      "right": {"action": "Command+F"}
+    },
+    "expect": {
+      "edits": {"left": {"action": "F9"}},
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-15": {
+    "target": "existing",
+    "previousReply": {
+      "en": "Option 1 is Find Next with Command+G. Option 2 is Find Previous with Shift+Command+G.",
+      "fr": "L’option 1 est Rechercher le suivant avec Commande+G. L’option 2 est Rechercher le précédent avec Maj+Commande+G."
+    },
+    "records": [
+      {
+        "id": "find-next",
+        "command": {"en": "Find Next", "fr": "Rechercher le suivant"},
+        "keys": "Command+G",
+        "path": {"en": ["Edit", "Find"], "fr": ["Édition", "Rechercher"]},
+        "source": "menu"
+      },
+      {
+        "id": "find-previous",
+        "command": {"en": "Find Previous", "fr": "Rechercher le précédent"},
+        "keys": "Command+Shift+G",
+        "path": {"en": ["Edit", "Find"], "fr": ["Édition", "Rechercher"]},
+        "source": "menu"
+      }
+    ],
+    "priorChoices": ["find-next", "find-previous"],
+    "expect": {
+      "edits": {"middle": {"action": "Command+Shift+G"}},
+      "shortcuts": ["find-previous"],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "textedit-16": {
+    "target": "existing",
+    "initial": {
+      "left": {"action": "Command+S"},
+      "right": {"action": "Command+P"}
+    },
+    "expect": {
+      "edits": {"right": {"action": "Unassigned"}},
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-17": {
+    "target": "existing",
+    "expect": {
+      "clarification": "missingControl",
+      "maximumModelCalls": {"en": 0, "fr": 1},
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-18": {
+    "target": "existing",
+    "initial": {"middle": {"action": "Command+F"}},
+    "expect": {
+      "clarification": "missingAction",
+      "maximumModelCalls": {"en": 0, "fr": 1},
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-19": {
+    "target": "existing",
+    "initial": {
+      "left": {"action": "Command+Z", "note": "Edit"},
+      "middle": {"action": "Command+Y", "note": "Edit"},
+      "right": {"action": "Command+V", "note": "Paste"}
+    },
+    "expect": {
+      "clarification": "missingControl",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "textedit-20": {
+    "target": "existing",
+    "expect": {
+      "clarification": ["unverifiedShortcut", "missingAction"],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 3
+    }
+  }
+}

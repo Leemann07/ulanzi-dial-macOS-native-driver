@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "swap-copy-paste",
+      "category": "description transfer",
+      "language": "en",
+      "allApplications": true,
+      "initialBindings": {"left": "Command+C", "middle": "Shift+Command+C", "right": "Command+V"},
+      "initialNotes": {"left": "Copy", "middle": "Copy Style", "right": "Paste"},
+      "turns": [
+        {
+          "prompt": {"dial": "swap copy and paste", "shuttle": "swap copy and paste"},
+          "expect": {
+            "kind": "draft",
+            "changed": {"left": "Command+V", "right": "Command+C"},
+            "notes": {"left": "Paste", "right": "Copy"},
+            "maximumModelCalls": 0,
+            "maximumLookupCalls": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "duplicate-copy-description",
+      "category": "description ambiguity",
+      "language": "en",
+      "allApplications": true,
+      "initialBindings": {"left": "Command+C", "middle": "Shift+Command+C", "right": "Command+V"},
+      "initialNotes": {"left": "Copy", "middle": "COPY", "right": "Paste"},
+      "turns": [
+        {
+          "prompt": {"dial": "swap copy and paste", "shuttle": "swap copy and paste"},
+          "expect": {
+            "kind": "reply",
+            "clarificationReason": "missingControl",
+            "replyContainsAny": ["Copy"],
+            "maximumModelCalls": 0,
+            "maximumLookupCalls": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "description-with-and",
+      "category": "description and control transfer",
+      "language": "en",
+      "allApplications": true,
+      "initialBindings": {"left": "Option+Command+F", "middle": "Command+F", "right": "Command+V"},
+      "initialNotes": {"left": "Find and Replace", "middle": "Find", "right": "Paste"},
+      "turns": [
+        {
+          "prompt": {"dial": "Swap Find and Replace and Top Right", "shuttle": "Swap Find and Replace and Button 4"},
+          "expect": {
+            "kind": "draft",
+            "changed": {"left": "Command+V", "right": "Option+Command+F"},
+            "notes": {"left": "Paste", "right": "Find and Replace"},
+            "maximumModelCalls": 0,
+            "maximumLookupCalls": 0
+          }
+        }
+      ]
+    }
+  ]
+}

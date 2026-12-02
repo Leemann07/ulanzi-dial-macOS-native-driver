@@ -1,0 +1,270 @@
+{
+  "mappings" : {
+    "defaults" : {
+      "express" : {
+        "actions" : {
+          "button-2" : {
+            "kind" : "system",
+            "repeatsWhileHeld" : true,
+            "scrollDirection" : "down",
+            "scrollLines" : 3,
+            "systemAction" : "brightnessUp"
+          }
+        }
+      }
+    },
+    "macros" : [
+      {
+        "groups" : [
+          [
+            {
+              "action" : {
+                "kind" : "typeText",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "text" : "Sample tool"
+              },
+              "delayMilliseconds" : 30
+            },
+            {
+              "action" : {
+                "kind" : "shortcut",
+                "legacyRepeatCount" : 3,
+                "legacyRepeatDelay" : 120,
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 124,
+                  "keyLabel" : "→",
+                  "modifiers" : 0
+                }
+              },
+              "delayMilliseconds" : 55
+            }
+          ],
+          [
+            {
+              "action" : {
+                "kind" : "shortcut",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 123,
+                  "keyLabel" : "←",
+                  "modifiers" : 0
+                }
+              }
+            }
+          ]
+        ],
+        "id" : "fixture-macro",
+        "name" : "Cycle Fixture Tools"
+      }
+    ],
+    "profiles" : [
+      {
+        "devices" : {
+          "express" : {
+            "actions" : {
+              "button-1" : {
+                "kind" : "shortcut",
+                "note" : "Select all",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 0,
+                  "keyLabel" : "A",
+                  "modifiers" : 1048576
+                }
+              },
+              "button-5" : {
+                "kind" : "system",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "systemAction" : "mute"
+              },
+              "jog-left" : {
+                "kind" : "scroll",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "up",
+                "scrollLines" : 1
+              },
+              "jog-right" : {
+                "kind" : "shortcut",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 124,
+                  "keyLabel" : "→",
+                  "modifiers" : 0
+                }
+              },
+              "shuttle-0" : {
+                "kind" : "shortcut",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 53,
+                  "keyLabel" : "Esc",
+                  "modifiers" : 0
+                }
+              },
+              "shuttle-transition:0:-1" : {
+                "kind" : "system",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "systemAction" : "volumeDown"
+              },
+              "shuttle-transition:0:1" : {
+                "kind" : "macro",
+                "macroID" : "fixture-macro",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3
+              }
+            }
+          },
+          "proV1" : {
+            "actions" : {
+              "button-10" : {
+                "kind" : "typeText",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "text" : "Original Pro"
+              },
+              "button-11" : {
+                "kind" : "macro",
+                "macroID" : "fixture-macro",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3
+              },
+              "button-5" : {
+                "kind" : "shortcut",
+                "repeatIntervalMilliseconds" : 90,
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 123,
+                  "keyLabel" : "←",
+                  "modifiers" : 0
+                }
+              },
+              "button-6" : {
+                "kind" : "openWebsite",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "websiteAddress" : "https:\/\/example.com\/shuttle-fixture"
+              },
+              "button-9" : {
+                "kind" : "system",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "systemAction" : "playPause"
+              }
+            }
+          },
+          "proV2" : {
+            "actions" : {
+              "button-14" : {
+                "kind" : "modifier",
+                "modifierFlags" : 524288,
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3
+              },
+              "button-15" : {
+                "kind" : "switchProfile",
+                "profileTarget" : "fixture-finder",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3
+              },
+              "button-5" : {
+                "kind" : "shortcut",
+                "legacyRepeatCount" : -1,
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 123,
+                  "keyLabel" : "←",
+                  "modifiers" : 0
+                }
+              },
+              "button-6" : {
+                "kind" : "system",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "systemAction" : "mute"
+              },
+              "button-9" : {
+                "kind" : "mouse",
+                "modifierFlags" : 131072,
+                "mouseAction" : "rightClick",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3
+              }
+            }
+          }
+        },
+        "id" : "fixture-manual",
+        "name" : "Bench Controls",
+        "targetBundleID" : ""
+      },
+      {
+        "devices" : {
+          "express" : {
+            "actions" : {
+              "button-3" : {
+                "kind" : "shortcut",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 0,
+                  "keyLabel" : "A",
+                  "modifiers" : 1048576
+                }
+              }
+            }
+          },
+          "proV2" : {
+            "actions" : {
+              "button-7" : {
+                "kind" : "shortcut",
+                "repeatsWhileHeld" : true,
+                "scrollDirection" : "down",
+                "scrollLines" : 3,
+                "shortcut" : {
+                  "keyCode" : 0,
+                  "keyLabel" : "A",
+                  "modifiers" : 1048576
+                }
+              }
+            }
+          }
+        },
+        "id" : "fixture-finder",
+        "isAutomaticDefault" : true,
+        "name" : "Finder Editing",
+        "targetBundleID" : "com.apple.finder"
+      }
+    ]
+  },
+  "version" : 1
+}

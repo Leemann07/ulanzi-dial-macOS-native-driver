@@ -1,0 +1,148 @@
+name: Build macOS
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      publish_pages:
+        description: Publish the site to GitHub Pages
+        type: boolean
+        default: false
+      refresh_screenshots:
+        description: Capture Settings screenshot previews
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Build and package (${{ matrix.label }})
+    runs-on: macos-26
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - variant: apple-silicon
+            label: Apple silicon
+            artifact: Dial-OSS-Apple-silicon
+          - variant: intel
+            label: Intel
+            artifact: Dial-OSS-Intel
+    env:
+      DIAL_BUILD_VARIANT: ${{ matrix.variant }}
+      DIAL_DISK_IMAGE: build/distribution/Dial OSS (${{ matrix.label }}).dmg
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Run tests
+        if: matrix.variant == 'apple-silicon'
+        run: ./scripts/build.sh test --coverage
+
+      - name: Upload test coverage
+        if: matrix.variant == 'apple-silicon'
+        uses: actions/upload-artifact@v7
+        with:
+          name: Dial-OSS-Test-Coverage
+          path: build/coverage/
+          if-no-files-found: error
+
+      - name: Build app
+        run: ./scripts/build.sh app "$DIAL_BUILD_VARIANT"
+
+      - name: Create disk image
+        run: ./scripts/package-dmg.sh "build/$DIAL_BUILD_VARIANT/Dial OSS.app" "$DIAL_DISK_IMAGE"
+
+      - name: Upload disk image
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ env.DIAL_DISK_IMAGE }}
+          if-no-files-found: error
+          compression-level: 0
+
+  screenshots:
+    name: Capture Settings screenshots
+    if: github.event_name == 'workflow_dispatch' && inputs.refresh_screenshots
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Capture Settings screenshots
+        run: ./scripts/capture-screenshots.sh --all build/screenshot-preview
+
+      - name: Upload screenshot previews
+        uses: actions/upload-artifact@v7
+        with:
+          name: Dial-OSS-Screenshots
+          path: build/screenshot-preview/*.png
+          if-no-files-found: error
+
+  site:
+    name: Build project website
+    needs: package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download Apple silicon disk image
+        uses: actions/download-artifact@v8
+        with:
+          name: Dial-OSS-Apple-silicon
+          path: build/distribution
+
+      - name: Download Intel disk image
+        uses: actions/download-artifact@v8
+        with:
+          name: Dial-OSS-Intel
+          path: build/distribution
+
+      - name: Build project website
+        run: |
+          ./scripts/build-site.sh build/site build/distribution
+          cmp 'build/distribution/Dial OSS (Apple silicon).dmg' build/site/downloads/dial-oss-apple-silicon.dmg
+          cmp 'build/distribution/Dial OSS (Intel).dmg' build/site/downloads/dial-oss-intel.dmg
+
+      - name: Upload website preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: Dial-OSS-Website
+          path: build/site
+          if-no-files-found: error
+
+      - name: Upload GitHub Pages site
+        if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.repository == 'clementmouchet/ulanzi-D100H-native-driver' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: build/site
+
+  deploy:
+    name: Publish GitHub Pages
+    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.repository == 'clementmouchet/ulanzi-D100H-native-driver' && github.ref == 'refs/heads/main'
+    needs: site
+    runs-on: ubuntu-latest
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4

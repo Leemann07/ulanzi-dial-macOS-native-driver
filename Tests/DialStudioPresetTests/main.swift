@@ -1,0 +1,16 @@
+runTests("Ulanzi Studio preset import", [
+    ("Reads all physical mappings from the stock D100H preset", testStockPreset),
+    ("Translates keyboard, text, media, safe websites and app launches", testMixedStudioActions),
+    ("Freezes unassigned controls and gestures in a new profile", testImportedStudioProfile),
+    ("Translates inline text and ignores invalid action payloads", testInlineStudioActions),
+    ("Maps nested button, knob and encoder gestures", testStudioGestures),
+    ("Preserves complete nested sequences and flags unsupported steps", testStudioSequences),
+    ("Rejects other controllers before assigning D100H coordinates", testUnsupportedStudioDevices),
+    ("Rejects invalid explicit pages", testInvalidStudioPage),
+    ("Rejects unsupported Studio manifest versions", testUnsupportedStudioVersion),
+    ("Reads both Studio-framed and plain ZIP presets", testFramedAndPlainArchives),
+    ("Rejects truncated preset archives", testTruncatedArchive),
+    ("Rejects multipage preset layouts", testMultipageArchive),
+    ("Rejects parent-relative archive members", testArchiveTraversal),
+    ("Bounds manifest size after decompression", testOversizedManifest),
+])

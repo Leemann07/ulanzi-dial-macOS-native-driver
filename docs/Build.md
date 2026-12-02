@@ -1,0 +1,81 @@
+# Build and test Dial OSS
+
+## Build and run locally
+
+Install the Xcode Command Line Tools on macOS. Run the following command from the repository root to build separate native apps for Apple silicon and Intel Macs. Both target macOS 15 or later.
+
+```sh
+./scripts/build.sh
+```
+
+| Mac | App | Build only this variant |
+| --- | --- | --- |
+| Apple silicon | `build/apple-silicon/Dial OSS.app` | `./scripts/build.sh app apple-silicon` |
+| Intel | `build/intel/Dial OSS.app` | `./scripts/build.sh app intel` |
+
+Open the app for your Mac. Settings starts the driver at `Contents/Library/LoginItems/Dial OSS Driver.app` inside the app bundle. To use launch at login, move the app to Applications before opening it. [Pairing and permissions](UserGuide.md#pair-and-grant-access)
+
+The build uses ad hoc signing by default. To sign with a Developer ID Application identity from your keychain, set `SIGN_IDENTITY` to that identity when running `build.sh`. Replacing an ad hoc build can require a fresh Accessibility grant. Builds with the macOS 26 SDK or newer can use Liquid Glass controls on macOS 26 and later.
+
+### Try Settings with sample mappings
+
+Preview uses a simulated connection and keeps mapping edits in memory. This command opens the Apple silicon build. Use `intel` in the path on an Intel Mac.
+
+```sh
+open -n "build/apple-silicon/Dial OSS.app" --args --preview
+```
+
+## Build disk images and the website
+
+Build both apps, package them with the included `hdiutil` script, then stage the website.
+
+```sh
+./scripts/build.sh
+./scripts/package-dmg.sh "build/apple-silicon/Dial OSS.app" "build/distribution/Dial OSS (Apple silicon).dmg"
+./scripts/package-dmg.sh "build/intel/Dial OSS.app" "build/distribution/Dial OSS (Intel).dmg"
+./scripts/build-site.sh
+```
+
+The website builds to `build/site/` and links to the architecture-specific disk images it finds in `build/distribution/`. You can pass different output and distribution directories to `build-site.sh` in that order.
+
+GitHub Actions uploads **Dial-OSS-Apple-silicon**, **Dial-OSS-Intel**, and **Dial-OSS-Website** as artifacts. To deploy GitHub Pages from `main` in the project repository, run **Build macOS** manually with `publish_pages` enabled. [Build workflow](../.github/workflows/build-macos.yml)
+
+## Refresh screenshots and bundled Help
+
+Run `./scripts/capture-screenshots.sh` on macOS to refresh the seven PNGs in `site/images/` used by the website and bundled Help. To save a separate preview, pass an output directory such as `./scripts/capture-screenshots.sh --all build/screenshot-preview`.
+
+The default renderer uses standard macOS controls and runs in CI. Pass `--native` to capture sample windows with system Liquid Glass on macOS 26 or later with the macOS 26 SDK or newer. Native capture requires a desktop session on a Retina display and Screen Recording access for the terminal.
+
+To preview the seven PNGs through GitHub Actions, run **Build macOS** with `refresh_screenshots` enabled and download **Dial-OSS-Screenshots**. Website and app builds use the committed images.
+
+The website guide and bundled English Help share an HTML source. Build the site to review the HTML and rebuild the app to package and index the offline Help book. [Guide source](../site/guide.html)
+
+## Localize Dial OSS
+
+Copy `Resources/Localizations/en.lproj` to a directory for the new language, such as `Resources/Localizations/fr.lproj`. Translate the values in `Localizable.strings`, `InfoPlist.strings`, and `DriverInfoPlist.strings`, and adapt the plural forms in `Localizable.stringsdict`. Keep the keys and placeholder types such as `%@` and `%lld`. Positional placeholders such as `%2$@` can change the order. [English localization](../Resources/Localizations/en.lproj)
+
+The build includes these translations in Settings and the background driver. To translate offline Help, copy `site/guide.html` into your language’s localization directory as `guide.html`, then update its `lang` attribute and content. The build indexes the translated guide and shares the English guide’s stylesheet and images.
+
+Use localizable SwiftUI labels or `String(localized:)` for new interface text. Run `./scripts/update-localizations.sh` on macOS with the Xcode Command Line Tools and Python 3 to regenerate the English string table. Pass `--check` to compare the table with the Swift sources.
+
+## Run automated tests
+
+Run `./scripts/build.sh test` on macOS. The suites group named cases by feature and keep import fixtures alongside their suites. They use sample reports and callback-based output checks that require no connected device or system input. [Test suites](../Tests/)
+
+Run `./scripts/build.sh test --coverage` to write `summary.txt` and `coverage.lcov` under `build/coverage/`. The reports cover production sources linked into the test executables. GitHub Actions collects them as **Dial-OSS-Test-Coverage** on its Apple silicon build.
+
+On a supported Mac, use `./scripts/compare-assistants.sh` to compare Dial OSS and Shuttle OSS on the same synthetic Apple Intelligence scenarios. [Assistant comparison setup](../Tests/AssistantComparison/README.md)
+
+## Test connected devices
+
+Use a physical D100H to check Bluetooth, the controls, and output in other apps. [Pair the dial and grant access](UserGuide.md#pair-and-grant-access)
+
+1. Check the connection and battery display. Try all seven buttons, **Dial Click**, **Turn Counterclockwise**, **Turn Clockwise**, **Press and Turn Counterclockwise**, and **Press and Turn Clockwise**. Confirm that each input highlights the corresponding control.
+2. Focus a scrollable document. Verify that ordinary rotation scrolls as assigned. Assign a shortcut to one button and confirm it fires once and suppresses the button’s factory action.
+3. Assign a different shortcut in an application profile. Switch between that application and another to verify the override and fallback.
+4. Let the device sleep and wake it. Switch away from the Mac’s pairing slot and back. Confirm the driver reconnects and resumes mappings.
+5. Set both turn directions to **Smooth Scroll** and check that motion stops after the last detent. Hold a button assigned to repeat or send modifiers, then release it and confirm output stops.
+6. Assign a two-group macro, run it twice, and confirm one group runs each time. Switch apps during a delayed macro and check that pending steps stop.
+7. Record a combination of two buttons and a combination of a held button and a dial turn. Assign different actions and test them in another app. Check that the individual button mappings run only when those controls are used alone.
+8. Close Settings and repeat a mapping in another app. Choose **Quit Driver** and check that the dial returns to its factory behavior. Reopen Dial OSS to restart the driver.
+9. In Driver Settings, turn **Haptic feedback** off and on. Turn the dial after each change and check that the built-in tactile detents follow the displayed setting. With Virtual Shuttle active, drag the overlay and check that it reopens in the saved location.

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld lines</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@lines@</string>
+		<key>lines</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld line</string>
+			<key>other</key>
+			<string>%lld lines</string>
+		</dict>
+	</dict>
+	<key>%lld lines per step</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@lines@</string>
+		<key>lines</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld line per step</string>
+			<key>other</key>
+			<string>%lld lines per step</string>
+		</dict>
+	</dict>
+	<key>%lld macros</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@macros@</string>
+		<key>macros</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld macro</string>
+			<key>other</key>
+			<string>%lld macros</string>
+		</dict>
+	</dict>
+	<key>%lld pixels per step</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@pixels@</string>
+		<key>pixels</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld pixel per step</string>
+			<key>other</key>
+			<string>%lld pixels per step</string>
+		</dict>
+	</dict>
+	<key>%lld points</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@points@</string>
+		<key>points</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld point</string>
+			<key>other</key>
+			<string>%lld points</string>
+		</dict>
+	</dict>
+	<key>%lld profiles</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@profiles@</string>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld profile</string>
+			<key>other</key>
+			<string>%lld profiles</string>
+		</dict>
+	</dict>
+	<key>%lld repetitions</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@repetitions@</string>
+		<key>repetitions</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld repetition</string>
+			<key>other</key>
+			<string>%lld repetitions</string>
+		</dict>
+	</dict>
+	<key>Every %lld seconds</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@interval@</string>
+		<key>interval</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Every second</string>
+			<key>other</key>
+			<string>Every %lld seconds</string>
+		</dict>
+	</dict>
+	<key>Imported %lld Shuttle profiles.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@profiles@</string>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Imported %lld Shuttle profile.</string>
+			<key>other</key>
+			<string>Imported %lld Shuttle profiles.</string>
+		</dict>
+	</dict>
+	<key>Merging adds copies for %lld matching profiles and %lld matching macros.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>Merging adds copies for %#@profiles@ and %#@macros@.</string>
+		<key>macros</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld matching macro</string>
+			<key>other</key>
+			<string>%lld matching macros</string>
+		</dict>
+		<key>profiles</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%lld matching profile</string>
+			<key>other</key>
+			<string>%lld matching profiles</string>
+		</dict>
+	</dict>
+	<key>The file has %lld missing profile or macro references. Import clears these assignments.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@references@</string>
+		<key>references</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>The file has %lld missing profile or macro reference. Import clears this assignment.</string>
+			<key>other</key>
+			<string>The file has %lld missing profile or macro references. Import clears these assignments.</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Dial OSS</string>
+	<key>CFBundleExecutable</key>
+	<string>DialOSS</string>
+	<key>CFBundleHelpBookFolder</key>
+	<string>DialOSS.help</string>
+	<key>CFBundleHelpBookName</key>
+	<string>Dial OSS Help</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.clementmouchet.dial-oss</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Dial OSS</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.6.2</string>
+	<key>CFBundleVersion</key>
+	<string>22</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Dial OSS sends Apple events to run your assigned system controls.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Dial OSS uses Bluetooth to receive dial and button events from your Ulanzi D100H.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>Dial OSS uses Bluetooth to receive dial and button events from your Ulanzi D100H.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Dial OSS Settings</string>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.clementmouchet.dial-oss.settings</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>dialoss</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.json</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Shuttle OSS Backup</string>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.clementmouchet.shuttle-oss.backup</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<string>contourshuttle</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.archive</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Ulanzi Studio Preset</string>
+			<key>UTTypeIdentifier</key>
+			<string>io.github.clementmouchet.dial-oss.ulanzi-studio-preset</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<string>ulanziDeckProfile</string>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

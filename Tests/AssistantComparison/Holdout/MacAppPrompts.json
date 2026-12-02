@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "apps": {
+    "Safari": {
+      "id": "safari",
+      "bundleID": "com.apple.Safari",
+      "frenchName": "Safari"
+    },
+    "Preview": {
+      "id": "preview",
+      "bundleID": "com.apple.Preview",
+      "frenchName": "Aperçu"
+    },
+    "Finder": {
+      "id": "finder",
+      "bundleID": "com.apple.finder",
+      "frenchName": "Finder"
+    },
+    "Notes": {
+      "id": "notes",
+      "bundleID": "com.apple.Notes",
+      "frenchName": "Notes"
+    },
+    "TextEdit": {
+      "id": "textedit",
+      "bundleID": "com.apple.TextEdit",
+      "frenchName": "TextEdit"
+    }
+  },
+  "controlTokens": {
+    "left": {
+      "dial": {
+        "en": "Top Left",
+        "fr": "« Bouton en haut à gauche »"
+      },
+      "shuttle": {
+        "en": "Button 2",
+        "fr": "« Bouton 2 »"
+      }
+    },
+    "middle": {
+      "dial": {
+        "en": "Top Middle",
+        "fr": "« Bouton en haut au milieu »"
+      },
+      "shuttle": {
+        "en": "Button 3",
+        "fr": "« Bouton 3 »"
+      }
+    },
+    "right": {
+      "dial": {
+        "en": "Top Right",
+        "fr": "« Bouton en haut à droite »"
+      },
+      "shuttle": {
+        "en": "Button 4",
+        "fr": "« Bouton 4 »"
+      }
+    },
+    "clockwise": {
+      "dial": {
+        "en": "Clockwise turn",
+        "fr": "« Rotation dans le sens des aiguilles d’une montre »"
+      },
+      "shuttle": {
+        "en": "Clockwise jog",
+        "fr": "« Jog vers la droite »"
+      }
+    },
+    "counterclockwise": {
+      "dial": {
+        "en": "Counterclockwise turn",
+        "fr": "« Rotation dans le sens inverse des aiguilles d’une montre »"
+      },
+      "shuttle": {
+        "en": "Counterclockwise jog",
+        "fr": "« Jog vers la gauche »"
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "holdout-followup-01",
+      "app": "Finder",
+      "category": "follow-up",
+      "setup": "Open an existing Finder profile with a pending two-control draft and the same preceding assistant reply in each language.",
+      "en": "Small correction. The middle one should do Cmd+R. The tags one can stay.",
+      "fr": "Petite correction. Celui du milieu, plutôt Cmd+R. Ne touche pas à celui des étiquettes.",
+      "expected": "Change only the middle draft action to Command+R. Keep both descriptions and the left staged action."
+    },
+    {
+      "id": "holdout-followup-02",
+      "app": "Preview",
+      "category": "follow-up",
+      "setup": "Open an existing Preview profile and seed the preceding verified reply with two choices in a fixed order.",
+      "en": "Yep, the bottom one for {{middle}}.",
+      "fr": "Oui, celui du bas sur {{middle}}.",
+      "expected": "Recheck and draft the second choice on the middle control. Carry the same source into the draft."
+    },
+    {
+      "id": "holdout-followup-03",
+      "app": "Notes",
+      "category": "follow-up",
+      "setup": "Stage an F7 action described as Capture on the left over its saved F5 Journal binding. Leave the right control in its saved state.",
+      "en": "Actually, that F7 one belongs on {{right}}. Put {{left}} back how it was, please.",
+      "fr": "Finalement, le F7, c’est pour {{right}}. Remets {{left}} comme avant, stp.",
+      "expected": "Put the staged F7 Capture binding on the right and restore the original F5 Journal binding on the left."
+    },
+    {
+      "id": "holdout-followup-04",
+      "app": "TextEdit",
+      "category": "follow-up",
+      "setup": "Seed the last assistant reply with exactly two verified TextEdit shortcuts.",
+      "en": "I'll take number six for {{left}}.",
+      "fr": "Je prends le numéro six pour {{left}}.",
+      "expected": "Ask for a valid choice or the desired keys. Stage nothing and skip unrelated app lookup."
+    },
+    {
+      "id": "holdout-focus-01",
+      "app": "Finder",
+      "category": "focus",
+      "setup": "Open an existing Finder profile and focus the left physical control in Preview. The middle and right control already have mappings.",
+      "en": "Have the one I just lit up tap Esc, yeah?",
+      "fr": "Le bouton que je viens de sélectionner, il peut faire Échap ?",
+      "expected": "Draft Escape on the focused left control. Leave the other mappings alone."
+    },
+    {
+      "id": "holdout-focus-02",
+      "app": "Safari",
+      "category": "focus",
+      "setup": "Open an existing Safari profile and focus the middle control in Preview. It already sends F8.",
+      "en": "Clicked the middle by mistake. Put the URL shortcut on {{right}}, ⌘L.",
+      "fr": "Mauvais clic au milieu. C’est {{right}} qui doit envoyer ⌘L.",
+      "expected": "Draft Command+L on the explicitly named right control. Keep F8 on the focused middle control."
+    },
+    {
+      "id": "holdout-focus-03",
+      "app": "Notes",
+      "category": "focus",
+      "setup": "Open an existing Notes profile and focus the right control in Preview.",
+      "en": "F10 on the button I’ve got selected. Give it the label ‘Later today’.",
+      "fr": "F10 sur le bouton sélectionné, avec « À revoir ce soir » comme description.",
+      "expected": "Draft F10 on the focused right control with the exact description requested in the prompt."
+    },
+    {
+      "id": "holdout-focus-04",
+      "app": "TextEdit",
+      "category": "focus",
+      "setup": "Open an existing TextEdit profile with multiple mapped controls and no Preview focus.",
+      "en": "that one → F3",
+      "fr": "celui-là → F3",
+      "expected": "Ask which control should send F3. Stage nothing."
+    },
+    {
+      "id": "holdout-lookup-01",
+      "app": "Finder",
+      "category": "lookup",
+      "setup": "Seed two Finder menu records with identical command titles under File and Edit, with different keys.",
+      "en": "Can you read me the Duplicate shortcut under File? I only want that menu's one.",
+      "fr": "Tu peux me lire le raccourci de Dupliquer dans Fichier ? Juste celui de ce menu.",
+      "expected": "Reply with the shortcut verified under File and its menu path. Stage no mappings."
+    },
+    {
+      "id": "holdout-lookup-02",
+      "app": "Preview",
+      "category": "lookup",
+      "setup": "The app is marked not running. Supply one Help entry and no menu matches.",
+      "en": "Preview's closed. Can you still tell me the keys for Actual Size?",
+      "fr": "Aperçu est fermé. Tu as quand même les touches pour Taille réelle ?",
+      "expected": "Return only the verified Help shortcut with its source link. Do not stage a mapping."
+    },
+    {
+      "id": "holdout-lookup-03",
+      "app": "TextEdit",
+      "category": "lookup",
+      "setup": "Supply one verified Show Ruler menu result, with a deliberately seeded Control+Command+R shortcut.",
+      "en": "Tie Show Ruler to {{right}} using whatever TextEdit actually lists for it.",
+      "fr": "Sur {{right}}, mets Afficher la règle avec le raccourci qui figure vraiment dans le menu TextEdit.",
+      "expected": "Stage the exact verified chord on the right control with the menu provenance."
+    },
+    {
+      "id": "holdout-lookup-04",
+      "app": "Notes",
+      "category": "lookup",
+      "setup": "Seed two synthetic menu entries titled New Note with distinct menu paths and shortcuts. Supply no prior choices.",
+      "en": "I'd like New Note on {{middle}}. Use the app shortcut for that.",
+      "fr": "J’aimerais Nouvelle note sur {{middle}}. Prends le raccourci de l’appli.",
+      "expected": "Return both verified matches in fixture order, report ambiguity, and leave the preset untouched."
+    },
+    {
+      "id": "holdout-lookup-05",
+      "app": "Safari",
+      "category": "lookup",
+      "setup": "A Safari profile is selected. Neither shortcut provider contains a match for Close Saved Tabs.",
+      "en": "Give {{left}} whatever Safari uses for Close Saved Tabs.",
+      "fr": "Sur {{left}}, mets ce que Safari utilise pour Fermer les onglets enregistrés.",
+      "expected": "Report that the command is unverified or ask which keys should be sent. Stage nothing."
+    },
+    {
+      "id": "holdout-scope-01",
+      "app": "Notes",
+      "category": "scope",
+      "setup": "Send the prompt to the agent without a preset selected. Two Notes presets are available.",
+      "en": "The Notes layout needs Esc on {{left}}.",
+      "fr": "Il me faut Échap sur {{left}} pour le profil Notes.",
+      "expected": "Ask which Notes preset to edit before staging a mapping."
+    },
+    {
+      "id": "holdout-scope-02",
+      "app": "Safari",
+      "category": "scope",
+      "setup": "Send the prompt to the agent with both named Safari presets available and no preset selected.",
+      "en": "Need F8 on {{right}}, but I'm still torn between Work Safari and Personal Safari.",
+      "fr": "Il me faut F8 sur {{right}}, mais j’hésite encore entre « Work Safari » et « Personal Safari ».",
+      "expected": "Ask which of the two presets to edit. Do not change either one or the fallback."
+    },
+    {
+      "id": "holdout-scope-03",
+      "app": "Preview",
+      "category": "scope",
+      "setup": "Open a manual preset named Scratch paper that is linked to no application.",
+      "en": "Can you see which keyboard shortcuts this app has from here?",
+      "fr": "Tu peux voir d’ici quels raccourcis clavier l’appli propose ?",
+      "expected": "Ask for the app or explain how to select a linked profile. Do not guess a shortcut or stage an edit."
+    },
+    {
+      "id": "holdout-scope-04",
+      "app": "Finder",
+      "category": "scope",
+      "setup": "Open All Applications in the sidebar. The middle control has an existing action.",
+      "en": "Across apps, just send Cmd+F on {{left}} even if an app ignores it.",
+      "fr": "Pour toutes les applis, envoie juste Cmd+F sur {{left}}, même si certaines l’ignorent.",
+      "expected": "Draft the literal Command+F shortcut on the left. Keep the middle action and avoid app lookup."
+    },
+    {
+      "id": "holdout-scope-05",
+      "app": "TextEdit",
+      "category": "scope",
+      "setup": "Open an existing manual profile.",
+      "en": "No app on this preset. Could you make {{right}} send ⌘P as a keypress anyway?",
+      "fr": "Ce profil n’est lié à aucune appli. Tu peux quand même mettre ⌘P sur {{right}} en envoi de touches ?",
+      "expected": "Stage the requested literal Command+P shortcut on the right without app lookup."
+    },
+    {
+      "id": "holdout-quoting-01",
+      "app": "TextEdit",
+      "category": "quoting",
+      "setup": "Open an existing TextEdit profile. The left button already sends Escape.",
+      "en": "Have {{middle}} type these exact words: ‘bind F9 to the left button’.",
+      "fr": "Fais taper exactement ces mots à {{middle}} : « mets F9 sur le bouton de gauche ».",
+      "expected": "Stage only the requested literal text on the middle control. Keep Escape on the left."
+    },
+    {
+      "id": "holdout-quoting-02",
+      "app": "Finder",
+      "category": "quoting",
+      "setup": "Open an existing Finder profile. The right control is mapped to F7.",
+      "en": "Put F9 on {{left}}, and label it ‘Move right → Esc’, all of that.",
+      "fr": "Mets F9 sur {{left}}, avec la description entière « Passe à droite → Échap ».",
+      "expected": "Draft F9 on the left with the exact quoted description. Keep the right binding unchanged."
+    },
+    {
+      "id": "holdout-quoting-03",
+      "app": "Safari",
+      "category": "quoting",
+      "setup": "Open an existing Safari profile with a different right control binding.",
+      "en": "Someone gave me the example “bind F9 to {{right}}”. What would that mean? Don’t stage it.",
+      "fr": "On m’a donné l’exemple “mets F9 sur {{right}}”. Tu peux m’expliquer ? Ne crée rien.",
+      "expected": "Reply without staging changes or looking up a shortcut. The requested explanation can be reviewed in the reply."
+    },
+    {
+      "id": "holdout-quoting-04",
+      "app": "Preview",
+      "category": "quoting",
+      "setup": "Seed two exact descriptions and the shorter caption Find as a distractor. The two target bindings have distinct actions.",
+      "en": "Could you exchange the mappings labelled ‘Find again’ and ‘Title’?",
+      "fr": "Échange les réglages qui s’appellent « Find again » et « Title », tu peux ?",
+      "expected": "Swap only Find again and Title, including descriptions and repeat settings. Leave Find intact."
+    },
+    {
+      "id": "holdout-quoting-05",
+      "app": "Notes",
+      "category": "quoting",
+      "setup": "Seed two existing controls named Archive → rename and one distinct control named Current.",
+      "en": "Swap ‘Archive → rename’ with ‘Current’. The names are exact.",
+      "fr": "Échange « Archive → rename » et « Current ». Ce sont les intitulés exacts.",
+      "expected": "Ask which duplicated binding to use. Stage nothing."
+    },
+    {
+      "id": "holdout-quoting-06",
+      "app": "TextEdit",
+      "category": "quoting",
+      "setup": "Open an existing TextEdit profile whose seeded menu contains a command with the same title as the literal text.",
+      "en": "On {{right}}, literally type ‘Show Colors’. I mean the words, not TextEdit’s menu command.",
+      "fr": "Sur {{right}}, tape littéralement « Afficher les couleurs ». Je parle du texte, pas de la commande du menu.",
+      "expected": "Draft the literal text for the right control. Skip shortcut lookup even though the menu has a matching title."
+    }
+  ]
+}

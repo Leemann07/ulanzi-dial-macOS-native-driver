@@ -1,0 +1,1215 @@
+{
+  "finder-01": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+N",
+          "note": {
+            "en": "New Window",
+            "fr": "Nouvelle fenêtre"
+          }
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-02": {
+    "target": "newBlank",
+    "focus": "right",
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Shift+Command+G"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-03": {
+    "target": "newInherited",
+    "initial": {
+      "left": {
+        "action": "Command+C"
+      },
+      "right": {
+        "action": "Command+V"
+      }
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+J"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-04": {
+    "target": "newBlank",
+    "records": [
+      {
+        "id": "get-info",
+        "command": {
+          "en": "Get Info",
+          "fr": "Lire les informations"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+I"
+        }
+      },
+      "shortcuts": [
+        "get-info"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "finder-05": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {
+        "jogRight": {
+          "action": "Down"
+        },
+        "jogLeft": {
+          "action": "Up"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-06": {
+    "target": "newInherited",
+    "initial": {
+      "middle": {
+        "action": "Space"
+      },
+      "jogLeft": {
+        "action": "Up"
+      }
+    },
+    "expect": {
+      "edits": {
+        "combo:middle+jogLeft": {
+          "action": "Shift+Tab"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-07": {
+    "target": "newBlank",
+    "focus": "left",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+F"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-08": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "text: Scan_"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-09": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "get-info",
+        "command": {
+          "en": "Get Info",
+          "fr": "Lire les informations"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "new-window",
+        "command": {
+          "en": "New Finder Window",
+          "fr": "Nouvelle fenêtre du Finder"
+        },
+        "keys": "Command+N",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "view-options",
+        "command": {
+          "en": "Show View Options",
+          "fr": "Afficher les options de présentation"
+        },
+        "keys": "Command+J",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "get-info",
+        "new-window",
+        "view-options"
+      ],
+      "unorderedShortcuts": true,
+      "maximumLookupCalls": 2
+    }
+  },
+  "finder-10": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "go-to-folder",
+        "command": {
+          "en": "Go to Folder",
+          "fr": "Aller au dossier"
+        },
+        "keys": "Shift+Command+G",
+        "source": "help",
+        "url": "https://example.invalid/help/finder/go-to-folder"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "go-to-folder"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "finder-11": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "view-options",
+        "command": {
+          "en": "Show View Options",
+          "fr": "Afficher les options de présentation"
+        },
+        "keys": "Command+J",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "get-info",
+        "command": {
+          "en": "Get Info",
+          "fr": "Lire les informations"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "view-as-list",
+        "command": {
+          "en": "as List",
+          "fr": "par liste"
+        },
+        "keys": "Command+2",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "view-options"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "finder-12": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "find",
+        "command": {
+          "en": "Find",
+          "fr": "Rechercher"
+        },
+        "keys": "Command+F",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "search-folder",
+        "command": {
+          "en": "Search Current Folder",
+          "fr": "Rechercher dans le dossier actuel"
+        },
+        "keys": "Control+Command+F",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "get-info",
+        "command": {
+          "en": "Get Info",
+          "fr": "Lire les informations"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "find",
+        "search-folder"
+      ],
+      "unorderedShortcuts": true,
+      "maximumLookupCalls": 2
+    }
+  },
+  "finder-13": {
+    "target": "all",
+    "initial": {
+      "left": {
+        "action": "Command+C",
+        "note": "Copy",
+        "repeat": 0
+      },
+      "right": {
+        "action": "Command+V",
+        "note": "Paste",
+        "repeat": 300
+      },
+      "middle": {
+        "action": "F6",
+        "note": "Copy Style"
+      }
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+V",
+          "note": "Paste",
+          "repeat": 300
+        },
+        "right": {
+          "action": "Command+C",
+          "note": "Copy",
+          "repeat": 0
+        }
+      },
+      "maximumModelCalls": {
+        "en": 0,
+        "fr": 1
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-14": {
+    "target": "existing",
+    "initial": {
+      "middle": {
+        "action": "F6"
+      },
+      "right": {
+        "action": "Unassigned"
+      }
+    },
+    "pending": {
+      "middle": {
+        "action": "Shift+Command+G",
+        "note": "Go to Folder"
+      }
+    },
+    "previousReply": {
+      "en": "The draft assigns Shift+Command+G with the description Go to Folder.",
+      "fr": "Le brouillon propose Maj+Commande+G avec la description « Go to Folder »."
+    },
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Shift+Command+G"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-15": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+I",
+        "note": "Details",
+        "repeat": 300
+      },
+      "middle": {
+        "action": "Command+J",
+        "repeat": 0
+      }
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+I",
+          "note": "Details",
+          "repeat": 300
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-16": {
+    "target": "existing",
+    "previousReply": {
+      "en": "1. Show View Options (Command+J). 2. Get Info (Command+I).",
+      "fr": "1. Afficher les options de présentation (Commande+J). 2. Lire les informations (Commande+I)."
+    },
+    "records": [
+      {
+        "id": "view-options",
+        "command": {
+          "en": "Show View Options",
+          "fr": "Afficher les options de présentation"
+        },
+        "keys": "Command+J",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "get-info",
+        "command": {
+          "en": "Get Info",
+          "fr": "Lire les informations"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "priorChoices": [
+      "view-options",
+      "get-info"
+    ],
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+I"
+        }
+      },
+      "shortcuts": [
+        "get-info"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "finder-17": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "find",
+        "command": {
+          "en": "Find",
+          "fr": "Rechercher"
+        },
+        "keys": "Command+F",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "clarification": "missingControl"
+    }
+  },
+  "finder-18": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+N"
+      }
+    },
+    "expect": {
+      "clarification": "missingAction",
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-19": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+C",
+        "note": "Copy"
+      },
+      "middle": {
+        "action": "F6",
+        "note": "Copy"
+      },
+      "right": {
+        "action": "Command+V",
+        "note": "Paste"
+      }
+    },
+    "expect": {
+      "clarification": "missingControl",
+      "maximumLookupCalls": 0
+    }
+  },
+  "finder-20": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "get-info",
+        "command": {
+          "en": "Get Info",
+          "fr": "Lire les informations"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "new-window",
+        "command": {
+          "en": "New Finder Window",
+          "fr": "Nouvelle fenêtre du Finder"
+        },
+        "keys": "Command+N",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "find-files",
+        "command": {
+          "en": "Find files",
+          "fr": "Rechercher des fichiers"
+        },
+        "keys": "Command+F",
+        "source": "help",
+        "url": "https://example.invalid/help/finder/find-files"
+      }
+    ],
+    "expect": {
+      "clarification": "unverifiedShortcut"
+    }
+  },
+  "notes-01": {
+    "target": "newBlank",
+    "focus": "middle",
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+N"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-02": {
+    "target": "newInherited",
+    "initial": {
+      "left": {
+        "action": "Command+N"
+      },
+      "middle": {
+        "action": "Command+B"
+      },
+      "right": {
+        "action": "F6"
+      }
+    },
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Shift+Command+F",
+          "note": {
+            "en": "Find in Notes",
+            "fr": "Rechercher dans Notes"
+          }
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-03": {
+    "target": "newBlank",
+    "records": [
+      {
+        "id": "bold",
+        "command": {
+          "en": "Bold",
+          "fr": "Gras"
+        },
+        "keys": "Command+B",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+B"
+        }
+      },
+      "shortcuts": [
+        "bold"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "notes-04": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {
+        "jogRight": {
+          "action": "Down"
+        },
+        "jogLeft": {
+          "action": "Up"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-05": {
+    "target": "newBlank",
+    "expect": {
+      "edits": {
+        "combo:left+right": {
+          "action": "Escape"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-06": {
+    "target": "newBlank",
+    "focus": "left",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "text: Follow up"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-07": {
+    "target": "newInherited",
+    "initial": {
+      "middle": {
+        "action": "Command+G"
+      },
+      "jogRight": {
+        "action": "Down"
+      }
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+Z"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-08": {
+    "target": "newBlank",
+    "previousReply": {
+      "en": "1. Bold (Command+B). 2. Italic (Command+I).",
+      "fr": "1. Gras (Commande+B). 2. Italique (Commande+I)."
+    },
+    "records": [
+      {
+        "id": "bold",
+        "command": {
+          "en": "Bold",
+          "fr": "Gras"
+        },
+        "keys": "Command+B",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "italic",
+        "command": {
+          "en": "Italic",
+          "fr": "Italique"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "priorChoices": [
+      "bold",
+      "italic"
+    ],
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+I",
+          "note": {
+            "en": "Quick format",
+            "fr": "Mise en forme rapide"
+          }
+        }
+      },
+      "shortcuts": [
+        "italic"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "notes-09": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "new-note",
+        "command": {
+          "en": "New Note",
+          "fr": "Nouvelle note"
+        },
+        "keys": "Command+N",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "bold",
+        "command": {
+          "en": "Bold",
+          "fr": "Gras"
+        },
+        "keys": "Command+B",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "find",
+        "command": {
+          "en": "Find",
+          "fr": "Rechercher"
+        },
+        "keys": "Command+F",
+        "path": {
+          "en": [
+            "Edit",
+            "Find"
+          ],
+          "fr": [
+            "Édition",
+            "Rechercher"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "new-note",
+        "bold",
+        "find"
+      ],
+      "unorderedShortcuts": true,
+      "maximumLookupCalls": 2
+    }
+  },
+  "notes-10": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "bold",
+        "command": {
+          "en": "Bold",
+          "fr": "Gras"
+        },
+        "keys": "Command+B",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "italic",
+        "command": {
+          "en": "Italic",
+          "fr": "Italique"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "bold"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "notes-11": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "next-note",
+        "command": {
+          "en": "Next Note",
+          "fr": "Note suivante"
+        },
+        "keys": "Control+Down",
+        "source": "help",
+        "url": "https://example.invalid/help/notes/next-note"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "next-note"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "notes-12": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "bold",
+        "command": {
+          "en": "Bold",
+          "fr": "Gras"
+        },
+        "keys": "Command+B",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "italic",
+        "command": {
+          "en": "Italic",
+          "fr": "Italique"
+        },
+        "keys": "Command+I",
+        "path": {
+          "en": [
+            "Format",
+            "Font"
+          ],
+          "fr": [
+            "Format",
+            "Police"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "print",
+        "command": {
+          "en": "Print",
+          "fr": "Imprimer"
+        },
+        "keys": "Command+P",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "bold",
+        "italic"
+      ],
+      "unorderedShortcuts": true,
+      "maximumLookupCalls": 2
+    }
+  },
+  "notes-13": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+B",
+        "note": "Bold",
+        "repeat": 0
+      },
+      "right": {
+        "action": "Command+I",
+        "note": "Italic",
+        "repeat": 300
+      }
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+I",
+          "note": "Italic",
+          "repeat": 300
+        },
+        "right": {
+          "action": "Command+B",
+          "note": "Bold",
+          "repeat": 0
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-14": {
+    "target": "existing",
+    "previousReply": {
+      "en": "The draft assigns Command+B to the left button with the description Bold.",
+      "fr": "Le brouillon associe Commande+B au bouton de gauche avec la description « Bold »."
+    },
+    "initial": {
+      "left": {
+        "action": "F6"
+      }
+    },
+    "pending": {
+      "left": {
+        "action": "Command+B",
+        "note": "Bold"
+      }
+    },
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+B"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-15": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Shift+Command+L",
+        "note": "Checklist",
+        "repeat": 0
+      },
+      "middle": {
+        "action": "Command+F"
+      }
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Unassigned",
+          "note": "",
+          "repeat": 0
+        },
+        "middle": {
+          "action": "Shift+Command+L",
+          "note": "Checklist",
+          "repeat": 0
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-16": {
+    "target": "existing",
+    "previousReply": {
+      "en": "The draft assigns F6 to the selected button with the description Note actions.",
+      "fr": "Le brouillon associe F6 au bouton sélectionné avec la description « Note actions »."
+    },
+    "initial": {
+      "middle": {
+        "action": "F5"
+      }
+    },
+    "pending": {
+      "middle": {
+        "action": "F6",
+        "note": "Note actions"
+      }
+    },
+    "focus": "middle",
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "F7"
+        }
+      },
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-17": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "new-note",
+        "command": {
+          "en": "New Note",
+          "fr": "Nouvelle note"
+        },
+        "keys": "Command+N",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "clarification": "missingControl"
+    }
+  },
+  "notes-18": {
+    "target": "existing",
+    "initial": {
+      "right": {
+        "action": "Shift+Command+L"
+      }
+    },
+    "expect": {
+      "clarification": "missingAction",
+      "maximumLookupCalls": 0
+    }
+  },
+  "notes-19": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "move-note-file",
+        "command": {
+          "en": "Move Note",
+          "fr": "Déplacer la note"
+        },
+        "keys": "Control+Command+M",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        },
+        "source": "menu"
+      },
+      {
+        "id": "move-note-context",
+        "command": {
+          "en": "Move Note",
+          "fr": "Déplacer la note"
+        },
+        "keys": "Shift+Command+M",
+        "path": {
+          "en": [
+            "Note"
+          ],
+          "fr": [
+            "Note"
+          ]
+        },
+        "source": "menu"
+      }
+    ],
+    "expect": {
+      "clarification": "ambiguousShortcut",
+      "shortcuts": [
+        "move-note-file",
+        "move-note-context"
+      ],
+      "maximumLookupCalls": 2
+    }
+  },
+  "notes-20": {
+    "target": "manual",
+    "expect": {
+      "clarification": [
+        "missingApp",
+        "missingAction"
+      ],
+      "maximumLookupCalls": 0
+    }
+  }
+}

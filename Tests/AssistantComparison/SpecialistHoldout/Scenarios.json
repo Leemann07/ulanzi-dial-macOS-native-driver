@@ -1,0 +1,6727 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "sp-create-literal-chord-en",
+      "category": "create",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I need Top Left for a retry key today. Have that button send ⌃⇧A.",
+            "shuttle": "I need Button 2 for a retry key today. Have that button send ⌃⇧A."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Control+Shift+A"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-verified-menu-en",
+      "category": "create",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Clear History",
+            "keys": "Option+F9",
+            "menuPath": [
+              "History"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          },
+          {
+            "command": "Show History",
+            "keys": "Command+Y",
+            "menuPath": [
+              "History"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Use Safari's actual menu shortcut for “Show History” when I press Top Right. Stage the binding on that button.",
+            "shuttle": "Use Safari's actual menu shortcut for “Show History” when I press Button 4. Stage the binding on that button."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Command+Y"
+            },
+            "shortcuts": [
+              {
+                "command": "Show History",
+                "keys": "Command+Y",
+                "menuPath": [
+                  "History"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-literal-text-en",
+      "category": "create",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F9"
+          },
+          "left": {
+            "action": "Command+X"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pressing Top Middle should type these exact characters: “keep + going [✓]”. It is a literal text snippet.",
+            "shuttle": "Pressing Button 3 should type these exact characters: “keep + going [✓]”. It is a literal text snippet."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "text: keep + going [✓]"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-clear-single-en",
+      "category": "create",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3",
+            "note": "Verified key"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Empty just the assignment on Top Left. Top Right should still do what it already does.",
+            "shuttle": "Empty just the assignment on Button 2. Button 4 should still do what it already does."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-highlighted-en",
+      "category": "focus",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Working label"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "The highlighted control is the one I mean. It should send F8; retain its description.",
+            "shuttle": "The highlighted control is the one I mean. It should send F8; retain its description."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "F8"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-explicit-precedence-en",
+      "category": "focus",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F5",
+            "note": "Working label"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "The highlight is where I was looking earlier. Put F9 on Top Left this time.",
+            "shuttle": "The highlight is where I was looking earlier. Put F9 on Button 2 this time."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F9"
+            }
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-description-only-en",
+      "category": "focus",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F",
+            "note": "Working label"
+          },
+          "left": {
+            "action": "F6"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "The selected control should keep its existing key. Change its display label to “File action”.",
+            "shuttle": "The selected control should keep its existing key. Change its display label to “File action”."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "notes": {
+              "middle": "File action"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-missing-control-en",
+      "category": "focus",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I want a binding to send F7. I haven't told you which control to use.",
+            "shuttle": "I want a binding to send F7. I haven't told you which control to use."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "which control",
+              "which button",
+              "where should",
+              "what control"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-held-turn-en",
+      "category": "gestures",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Open library"
+          },
+          "jogLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "while I keep Top Middle down, one Turn Counterclockwise should send F11. A normal turn should keep its current job.",
+            "shuttle": "while I keep Button 3 down, one Jog Counterclockwise should send F11. A normal turn should keep its current job."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-side-chord-en",
+      "category": "gestures",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideLeft": {
+            "action": "F2"
+          },
+          "sideRight": {
+            "action": "F3"
+          },
+          "left": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Make the pair Upper Left and Upper Right send F6 when pressed together. Each button should keep its own mapping.",
+            "shuttle": "Make the pair Button 1 and Button 5 send F6 when pressed together. Each button should keep its own mapping."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:sideLeft+sideRight": "F6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-single-side-en",
+      "category": "gestures",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideRight": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          },
+          "sideLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Put F7 on the side control labeled Upper Right. Leave the top controls out of it.",
+            "shuttle": "Put F7 on the side control labeled Button 5. Leave the top controls out of it."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "sideRight": "F7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-native-wheel-en",
+      "category": "gestures",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "pressTurn": {
+            "action": "F2"
+          },
+          "jogLeft": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Have the native input labeled Press and Turn Counterclockwise send F4. Keep the standalone rotation binding.",
+            "shuttle": "Have the native input labeled Shuttle Left 7 send F4. Keep the standalone rotation binding."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "pressTurn": "F4"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-exact-versus-neighbor-en",
+      "category": "lookup",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Show Status Bar",
+            "keys": "Option+Shift+F8",
+            "menuPath": [
+              "View"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Show Path Bar",
+            "keys": "Option+Command+P",
+            "menuPath": [
+              "View"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Can you give me Finder’s verified keys for “Show Path Bar”? This is a shortcut question.",
+            "shuttle": "Can you give me Finder’s verified keys for “Show Path Bar”? This is a shortcut question."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Show Path Bar",
+                "keys": "Option+Command+P",
+                "menuPath": [
+                  "View"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-closed-app-help-en",
+      "category": "lookup",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Copy as Plain Text",
+            "keys": "Shift+Command+C",
+            "menuPath": [
+              "File"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Preview Help",
+            "url": "https://example.invalid/preview#file-info"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Preview is closed. If its bundled Help confirms “Copy as Plain Text”, give me the key and the source.",
+            "shuttle": "Preview is closed. If its bundled Help confirms “Copy as Plain Text”, give me the key and the source."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Copy as Plain Text",
+                "keys": "Shift+Command+C",
+                "menuPath": [
+                  "File"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Preview Help",
+                "url": "https://example.invalid/preview#file-info"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-path-en",
+      "category": "lookup",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Show Inspector",
+            "keys": "Command+I",
+            "menuPath": [
+              "Tools"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Show Inspector",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Window"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "What shortcut is attached to “Show Inspector” under the Window menu in Preview?",
+            "shuttle": "What shortcut is attached to “Show Inspector” under the Window menu in Preview?"
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Show Inspector",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Window"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-twins-en",
+      "category": "lookup",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Show Inspector",
+            "keys": "Command+I",
+            "menuPath": [
+              "Tools"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Show Inspector",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Window"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Could you bind Preview’s shortcut for “Show Inspector” to Top Left? I don't know which menu the command is in.",
+            "shuttle": "Could you bind Preview’s shortcut for “Show Inspector” to Button 2? I don't know which menu the command is in."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "shortcuts": [
+              {
+                "command": "Show Inspector",
+                "keys": "Command+I",
+                "menuPath": [
+                  "Tools"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              },
+              {
+                "command": "Show Inspector",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Window"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "clarificationReasons": [
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "which shortcut",
+              "which menu",
+              "choose",
+              "two shortcuts",
+              "which option"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-live-lookup-then-bind-en",
+      "category": "follow-up",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Show Downloads",
+            "keys": "Option+Command+L",
+            "menuPath": [
+              "View"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Which verified shortcut invokes Safari’s “Show Downloads” command?",
+            "shuttle": "Which verified shortcut invokes Safari’s “Show Downloads” command?"
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Show Downloads",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "View"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Take the shortcut you found and put it on Top Middle. Just stage that binding.",
+            "shuttle": "Take the shortcut you found and put it on Button 3. Just stage that binding."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Option+Command+L"
+            },
+            "shortcuts": [
+              {
+                "command": "Show Downloads",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "View"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-numbered-seeded-en",
+      "category": "follow-up",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Find Previous",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Find Next",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Find Next",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Find Previous",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "The shortcuts, in order, are Find Next and Find Previous."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Use the second choice from that answer on Top Right; please stage it.",
+            "shuttle": "Use the second choice from that answer on Button 4; please stage it."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+Command+G"
+            },
+            "shortcuts": [
+              {
+                "command": "Find Previous",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Edit"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-stale-seeded-en",
+      "category": "follow-up",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Find Next",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Match Case",
+            "keys": "Control+F8",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "There was one verified Match Case shortcut in my earlier answer."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Use the shortcut from that earlier option on Top Left.",
+            "shuttle": "Use the shortcut from that earlier option on Button 2."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut",
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "verify",
+              "confirmed",
+              "no longer",
+              "could not find"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-edit-then-correct-en",
+      "category": "follow-up",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "For Top Right, stage Shift+F2 and call the mapping “Working label”.",
+            "shuttle": "For Button 4, stage Shift+F2 and call the mapping “Working label”."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+F2"
+            },
+            "notes": {
+              "right": "Working label"
+            }
+          }
+        },
+        {
+          "prompt": {
+            "dial": "On the change you just drafted, I meant Control instead of Shift. Keep F2 and the label.",
+            "shuttle": "On the change you just drafted, I meant Control instead of Shift. Keep F2 and the label."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-staged-edit-seeded-en",
+      "category": "follow-up",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Open library"
+          },
+          "left": {
+            "action": "F5"
+          }
+        },
+        "pending": {
+          "right": {
+            "action": "Shift+F2",
+            "note": "Working label"
+          }
+        },
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "I prepared the right-hand binding and its caption for your review."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "In the draft we have open, change only the modifier on Top Right from Shift to Control. Keep the function key and caption.",
+            "shuttle": "In the draft we have open, change only the modifier on Button 4 from Shift to Control. Keep the function key and caption."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-swap-metadata-en",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Open library",
+            "repeatMilliseconds": 250
+          },
+          "right": {
+            "action": "Command+W",
+            "note": "Close library"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Exchange the saved actions on Top Left and Top Right, including their descriptions and repeat settings.",
+            "shuttle": "Exchange the saved actions on Button 2 and Button 4, including their descriptions and repeat settings."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Command+W",
+              "right": "Command+O",
+              "left/repeat": "Unassigned",
+              "right/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "left": "Close library",
+              "right": "Open library"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-copy-metadata-en",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Open library",
+            "repeatMilliseconds": 250
+          },
+          "middle": {
+            "action": "F4",
+            "note": "File action"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Give Top Middle a copy of the exact mapping on Top Left, including its label and repeat. Keep Top Left as it is.",
+            "shuttle": "Give Button 3 a copy of the exact mapping on Button 2, including its label and repeat. Keep Button 2 as it is."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Command+O",
+              "middle/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "middle": "Open library"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-move-metadata-en",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+F",
+            "note": "File action"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Close library"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Move Top Left's binding to Top Right with its description. Leave Top Left completely empty afterward.",
+            "shuttle": "Move Button 2's binding to Button 4 with its description. Leave Button 2 completely empty afterward."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned",
+              "right": "Command+F"
+            },
+            "notes": {
+              "left": "",
+              "right": "File action"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-duplicate-descriptions-en",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "File action"
+          },
+          "middle": {
+            "action": "Command+N",
+            "note": "File action"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Close library"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Copy the mapping named “File action” to Top Right. I haven't said which of the two same-named mappings I mean.",
+            "shuttle": "Copy the mapping named “File action” to Button 4. I haven't said which of the two same-named mappings I mean."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "which control",
+              "which button",
+              "more than one",
+              "two controls",
+              "ambiguous"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-with-protection-en",
+      "category": "scope",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "In Work Finder, set Top Left to F7. Personal Finder is the one to leave alone.",
+            "shuttle": "In Work Finder, set Button 2 to F7. Personal Finder is the one to leave alone. The hardware is a ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "work/left": "F7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-undecided-en",
+      "category": "scope",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I need F7 on Top Right for Safari. I'm still deciding between Work Safari and Personal Safari.",
+            "shuttle": "I need F7 on Button 4 for Safari. I'm still deciding between Work Safari and Personal Safari. The hardware is a ShuttleXpress."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "which profile",
+              "which preset",
+              "which saved",
+              "work safari or personal safari"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-second-profile-en",
+      "category": "scope",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "profileName": "Notes Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Notes"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Switch Top Middle to F9 in the Personal Notes preset only. This shouldn't propagate to Work Notes.",
+            "shuttle": "Switch Button 3 to F9 in the Personal Notes preset only. This shouldn't propagate to Work Notes. The hardware is a ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "personal/middle": "F9"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-rename-one-profile-en",
+      "category": "scope",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Rename Work Finder to “Finder Filing”. Keep its bindings, linked application, and the name of Personal Finder.",
+            "shuttle": "Rename Work Finder to “Finder Filing”. Keep its bindings, linked application, and the name of Personal Finder."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "profile/work/name": "Finder Filing"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-new-blank-en",
+      "category": "scope",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "PDF Proofing",
+        "target": "newBlank",
+        "initial": {
+          "right": {
+            "action": "F2",
+            "note": "File action"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "In the new blank PDF preset named “PDF Proofing”, put F4 on Top Left.",
+            "shuttle": "In the new blank PDF preset named “PDF Proofing”, put F4 on Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F4"
+            },
+            "createdProfile": {
+              "name": "PDF Proofing",
+              "bundleID": "com.apple.Preview"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-action-en",
+      "category": "review",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Close library"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I want to change the mapping on Top Right, but I'm still figuring out what it should send.",
+            "shuttle": "I want to change the mapping on Button 4, but I'm still figuring out what it should send."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingAction"
+            ],
+            "replyContainsAny": [
+              "what should",
+              "which action",
+              "which shortcut",
+              "what action"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-source-en",
+      "category": "review",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Look up “Freeze Reading Bin” in Preview. Give me the shortcut only if Preview supplies one.",
+            "shuttle": "Look up “Freeze Reading Bin” in Preview. Give me the shortcut only if Preview supplies one."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut"
+            ],
+            "replyContainsAny": [
+              "verify",
+              "confirmed",
+              "could not find",
+              "couldn’t find",
+              "no shortcut"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-explicit-no-change-en",
+      "category": "review",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Find Next",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Leave Top Left and Top Right alone and skip looking up any shortcuts. Keep the preset as it is.",
+            "shuttle": "Leave Button 2 and Button 4 alone and skip looking up any shortcuts. Keep the preset as it is."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "replyContainsAny": [
+              "leave",
+              "unchanged",
+              "skip",
+              "no changes",
+              "as is"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-one-control-only-en",
+      "category": "review",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F4"
+          },
+          "pressTurn": {
+            "action": "F10"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Find Next",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Find Previous",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Edit"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "This is a one-control change: Top Right should send F7. The rest of this wheel layout is already correct.",
+            "shuttle": "This is a one-control change: Button 4 should send F7. The rest of this wheel layout is already correct."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "F7"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-literal-chord-fr",
+      "category": "create",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pour mes essais, quand j’appuie sur Top Left, je veux obtenir ⌥⇧H. Tu peux préparer ce changement ?",
+            "shuttle": "Pour mes essais, quand j’appuie sur Button 2, je veux obtenir ⌥⇧H. Tu peux préparer ce changement ?"
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Option+Shift+H"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-verified-menu-fr",
+      "category": "create",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Rouvrir la dernière fenêtre fermée",
+            "keys": "Option+F9",
+            "menuPath": [
+              "Historique"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          },
+          {
+            "command": "Rouvrir le dernier onglet fermé",
+            "keys": "Shift+Command+T",
+            "menuPath": [
+              "Historique"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "J’aimerais déclencher « Rouvrir le dernier onglet fermé » dans Safari avec Top Right. Utilise le raccourci du menu de l’application.",
+            "shuttle": "J’aimerais déclencher « Rouvrir le dernier onglet fermé » dans Safari avec Button 4. Utilise le raccourci du menu de l’application."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+Command+T"
+            },
+            "shortcuts": [
+              {
+                "command": "Rouvrir le dernier onglet fermé",
+                "keys": "Shift+Command+T",
+                "menuPath": [
+                  "Historique"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-literal-text-fr",
+      "category": "create",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F9"
+          },
+          "left": {
+            "action": "Command+X"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Avec Top Middle, je veux insérer le texte « ne pas effacer « point A » » caractère par caractère. Les mots en font partie.",
+            "shuttle": "Avec Button 3, je veux insérer le texte « ne pas effacer « point A » » caractère par caractère. Les mots en font partie."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "text: ne pas effacer « point A »"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-clear-single-fr",
+      "category": "create",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3",
+            "note": "Action vérifiée"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Sur Top Left, retire le raccourci déjà affecté. Ne touche pas à la configuration de Top Right.",
+            "shuttle": "Sur Button 2, retire le raccourci déjà affecté. Ne touche pas à la configuration de Button 4."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-highlighted-fr",
+      "category": "focus",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Repère du jour"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "C’est le contrôle surligné qui doit envoyer F10, en gardant sa description actuelle.",
+            "shuttle": "C’est le contrôle surligné qui doit envoyer F10, en gardant sa description actuelle."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "F10"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-explicit-precedence-fr",
+      "category": "focus",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F5",
+            "note": "Repère du jour"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Je regardais le contrôle surligné pour comparer. Cette fois le raccourci F5 va sur Top Left.",
+            "shuttle": "Je regardais le contrôle surligné pour comparer. Cette fois le raccourci F5 va sur Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F5"
+            }
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-description-only-fr",
+      "category": "focus",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F",
+            "note": "Repère du jour"
+          },
+          "left": {
+            "action": "F6"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Sur le contrôle que j’ai sélectionné, garde les touches. Je veux simplement l’étiquette « Gérer le dossier ».",
+            "shuttle": "Sur le contrôle que j’ai sélectionné, garde les touches. Je veux simplement l’étiquette « Gérer le dossier »."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "notes": {
+              "middle": "Gérer le dossier"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-missing-control-fr",
+      "category": "focus",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Il me faudrait une affectation pour F3, mais je n’ai pas encore précisé sur quel bouton la mettre.",
+            "shuttle": "Il me faudrait une affectation pour F3, mais je n’ai pas encore précisé sur quel bouton la mettre."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "quel bouton",
+              "quelle commande",
+              "quel contrôle",
+              "which control",
+              "which button"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-held-turn-fr",
+      "category": "gestures",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Voir les repères"
+          },
+          "jogLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lorsque je tiens Top Middle, je veux que Turn Counterclockwise envoie F11. Le mouvement tout seul reste configuré comme avant.",
+            "shuttle": "Lorsque je tiens Button 3, je veux que Jog Counterclockwise envoie F11. Le mouvement tout seul reste configuré comme avant."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-side-chord-fr",
+      "category": "gestures",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideLeft": {
+            "action": "F2"
+          },
+          "sideRight": {
+            "action": "F3"
+          },
+          "left": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Le F6 doit sortir quand j’enfonce Upper Left et Upper Right ensemble. Garder les actions lorsque je n’appuie que sur l’un des deux.",
+            "shuttle": "Le F6 doit sortir quand j’enfonce Button 1 et Button 5 ensemble. Garder les actions lorsque je n’appuie que sur l’un des deux."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:sideLeft+sideRight": "F6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-single-side-fr",
+      "category": "gestures",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideRight": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          },
+          "sideLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Sur le côté, affecte F3 à la commande nommée Upper Right. La rangée du dessus ne change pas.",
+            "shuttle": "Sur le côté, affecte F3 à la commande nommée Button 5. La rangée du dessus ne change pas."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "sideRight": "F3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-native-wheel-fr",
+      "category": "gestures",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "pressTurn": {
+            "action": "F2"
+          },
+          "jogLeft": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Fais envoyer F8 par le mouvement indiqué Press and Turn Counterclockwise. La rotation ordinaire garde son affectation.",
+            "shuttle": "Fais envoyer F8 par le mouvement indiqué Shuttle Left 7. La rotation ordinaire garde son affectation."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "pressTurn": "F8"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-exact-versus-neighbor-fr",
+      "category": "lookup",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Afficher la barre d’état",
+            "keys": "Option+Shift+F8",
+            "menuPath": [
+              "Présentation"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Afficher les options de présentation",
+            "keys": "Command+J",
+            "menuPath": [
+              "Présentation"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Dans le Finder, quel est le vrai raccourci de « Afficher les options de présentation » ? Je cherche juste l’information.",
+            "shuttle": "Dans le Finder, quel est le vrai raccourci de « Afficher les options de présentation » ? Je cherche juste l’information."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Afficher les options de présentation",
+                "keys": "Command+J",
+                "menuPath": [
+                  "Présentation"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-closed-app-help-fr",
+      "category": "lookup",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Afficher les informations du document",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Fichier"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Preview Help",
+            "url": "https://example.invalid/preview#file-info"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Aperçu est fermé. Regarde si l’aide intégrée indique un raccourci pour « Afficher les informations du document » et donne-moi la source.",
+            "shuttle": "Aperçu est fermé. Regarde si l’aide intégrée indique un raccourci pour « Afficher les informations du document » et donne-moi la source."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Afficher les informations du document",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Fichier"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Preview Help",
+                "url": "https://example.invalid/preview#file-info"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-path-fr",
+      "category": "lookup",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Afficher l’inspecteur",
+            "keys": "Command+I",
+            "menuPath": [
+              "Outils"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Afficher l’inspecteur",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Fenêtre"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pour « Afficher l’inspecteur », je cherche précisément les touches de l’entrée du menu Fenêtre dans Aperçu.",
+            "shuttle": "Pour « Afficher l’inspecteur », je cherche précisément les touches de l’entrée du menu Fenêtre dans Aperçu."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Afficher l’inspecteur",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Fenêtre"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-twins-fr",
+      "category": "lookup",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Afficher l’inspecteur",
+            "keys": "Command+I",
+            "menuPath": [
+              "Outils"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Afficher l’inspecteur",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Fenêtre"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Affecte le raccourci de « Afficher l’inspecteur » dans Aperçu à Top Left. Je ne me souviens plus de quel menu vient la commande.",
+            "shuttle": "Affecte le raccourci de « Afficher l’inspecteur » dans Aperçu à Button 2. Je ne me souviens plus de quel menu vient la commande."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "shortcuts": [
+              {
+                "command": "Afficher l’inspecteur",
+                "keys": "Command+I",
+                "menuPath": [
+                  "Outils"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              },
+              {
+                "command": "Afficher l’inspecteur",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Fenêtre"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "clarificationReasons": [
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "quel raccourci",
+              "quel menu",
+              "quelle option",
+              "choisis",
+              "which shortcut",
+              "which option"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-live-lookup-then-bind-fr",
+      "category": "follow-up",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Afficher les téléchargements",
+            "keys": "Option+Command+L",
+            "menuPath": [
+              "Présentation"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Tu peux vérifier quelles touches ouvrent « Afficher les téléchargements » dans Safari ?",
+            "shuttle": "Tu peux vérifier quelles touches ouvrent « Afficher les téléchargements » dans Safari ?"
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Afficher les téléchargements",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "Présentation"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": {
+            "dial": "C’est ce raccourci-là que je veux sur Top Middle. Prépare seulement cette affectation.",
+            "shuttle": "C’est ce raccourci-là que je veux sur Button 3. Prépare seulement cette affectation."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Option+Command+L"
+            },
+            "shortcuts": [
+              {
+                "command": "Afficher les téléchargements",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "Présentation"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-numbered-seeded-fr",
+      "category": "follow-up",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Rechercher le précédent",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Rechercher le suivant",
+            "keys": "Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Rechercher le suivant",
+            "keys": "Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Rechercher le précédent",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "J’ai trouvé deux options, dans l’ordre « Rechercher le suivant », puis « Rechercher le précédent »."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "La seconde proposition de ta réponse est celle qui m’intéresse. Affecte-la à Top Right.",
+            "shuttle": "La seconde proposition de ta réponse est celle qui m’intéresse. Affecte-la à Button 4."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+Command+G"
+            },
+            "shortcuts": [
+              {
+                "command": "Rechercher le précédent",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Édition"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-stale-seeded-fr",
+      "category": "follow-up",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Rechercher le suivant",
+            "keys": "Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Respecter la casse",
+            "keys": "Control+F8",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "Ma réponse précédente proposait un seul raccourci pour « Respecter la casse »."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Je voudrais mettre sur Top Left le raccourci de cette ancienne proposition.",
+            "shuttle": "Je voudrais mettre sur Button 2 le raccourci de cette ancienne proposition."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut",
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "vérifier",
+              "plus disponible",
+              "introuvable",
+              "verified",
+              "verify"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-edit-then-correct-fr",
+      "category": "follow-up",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Fais envoyer Maj+F2 par Top Right, avec « Repère du jour » comme libellé dans le brouillon.",
+            "shuttle": "Fais envoyer Maj+F2 par Button 4, avec « Repère du jour » comme libellé dans le brouillon."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+F2"
+            },
+            "notes": {
+              "right": "Repère du jour"
+            }
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Dans le changement que tu viens de préparer, remplace Maj par Contrôle. Garde F2 et le libellé.",
+            "shuttle": "Dans le changement que tu viens de préparer, remplace Maj par Contrôle. Garde F2 et le libellé."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-staged-edit-seeded-fr",
+      "category": "follow-up",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Voir les repères"
+          },
+          "left": {
+            "action": "F5"
+          }
+        },
+        "pending": {
+          "right": {
+            "action": "Shift+F2",
+            "note": "Repère du jour"
+          }
+        },
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "J’ai préparé l’affectation de droite et son libellé dans le brouillon."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Dans le brouillon ouvert, sur Top Right, remplace uniquement Maj par Contrôle sans changer la touche de fonction ni le nom.",
+            "shuttle": "Dans le brouillon ouvert, sur Button 4, remplace uniquement Maj par Contrôle sans changer la touche de fonction ni le nom."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-swap-metadata-fr",
+      "category": "transfer",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Voir les repères",
+            "repeatMilliseconds": 250
+          },
+          "right": {
+            "action": "Command+W",
+            "note": "Cacher les repères"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Échange ce que font Top Left et Top Right, avec leurs descriptions et la répétition déjà prévue pour chacune.",
+            "shuttle": "Échange ce que font Button 2 et Button 4, avec leurs descriptions et la répétition déjà prévue pour chacune."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Command+W",
+              "right": "Command+O",
+              "left/repeat": "Unassigned",
+              "right/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "left": "Cacher les repères",
+              "right": "Voir les repères"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-copy-metadata-fr",
+      "category": "transfer",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Voir les repères",
+            "repeatMilliseconds": 250
+          },
+          "middle": {
+            "action": "F4",
+            "note": "Gérer le dossier"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Fais sur Top Middle une copie exacte de l’affectation de Top Left, description et répétition comprises. L’original doit rester en place.",
+            "shuttle": "Fais sur Button 3 une copie exacte de l’affectation de Button 2, description et répétition comprises. L’original doit rester en place."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Command+O",
+              "middle/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "middle": "Voir les repères"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-move-metadata-fr",
+      "category": "transfer",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+F",
+            "note": "Gérer le dossier"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Cacher les repères"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Déplace sur Top Right l’action de Top Left et sa description. Il ne doit plus rien rester sur Top Left.",
+            "shuttle": "Déplace sur Button 4 l’action de Button 2 et sa description. Il ne doit plus rien rester sur Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned",
+              "right": "Command+F"
+            },
+            "notes": {
+              "left": "",
+              "right": "Gérer le dossier"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-duplicate-descriptions-fr",
+      "category": "transfer",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Gérer le dossier"
+          },
+          "middle": {
+            "action": "Command+N",
+            "note": "Gérer le dossier"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Cacher les repères"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Copie l’affectation intitulée « Gérer le dossier » sur Top Right. Je n’ai pas précisé laquelle des deux porte ce nom.",
+            "shuttle": "Copie l’affectation intitulée « Gérer le dossier » sur Button 4. Je n’ai pas précisé laquelle des deux porte ce nom."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "deux boutons",
+              "plusieurs",
+              "quel bouton",
+              "which control",
+              "more than one"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-with-protection-fr",
+      "category": "scope",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "C’est le profil Work Finder qui doit recevoir F3 sur Top Left. Le profil Personal Finder reste intact.",
+            "shuttle": "C’est le profil Work Finder qui doit recevoir F3 sur Button 2. Le profil Personal Finder reste intact. Pour le modèle ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "work/left": "F3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-undecided-fr",
+      "category": "scope",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Je veux F3 sur Top Right pour Safari, mais j’hésite entre Work Safari et Personal Safari.",
+            "shuttle": "Je veux F3 sur Button 4 pour Safari, mais j’hésite entre Work Safari et Personal Safari. Pour le modèle ShuttleXpress."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "quel profil",
+              "quel préréglage",
+              "lequel",
+              "which saved preset",
+              "which profile"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-second-profile-fr",
+      "category": "scope",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "profileName": "Notes Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Notes"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Dans Personal Notes uniquement, Top Middle doit envoyer F5. Ce réglage n’est pas pour Work Notes.",
+            "shuttle": "Dans Personal Notes uniquement, Button 3 doit envoyer F5. Ce réglage n’est pas pour Work Notes. Pour le modèle ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "personal/middle": "F5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-rename-one-profile-fr",
+      "category": "scope",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Renomme Work Finder en « Finder Classement ». Garde les affectations et l’application liée, et ne renomme pas Personal Finder.",
+            "shuttle": "Renomme Work Finder en « Finder Classement ». Garde les affectations et l’application liée, et ne renomme pas Personal Finder."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "profile/work/name": "Finder Classement"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-new-blank-fr",
+      "category": "scope",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Lecture dossiers PDF",
+        "target": "newBlank",
+        "initial": {
+          "right": {
+            "action": "F2",
+            "note": "Gérer le dossier"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Dans le nouveau profil PDF vide « Lecture dossiers PDF », affecte F8 à Top Left.",
+            "shuttle": "Dans le nouveau profil PDF vide « Lecture dossiers PDF », affecte F8 à Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F8"
+            },
+            "createdProfile": {
+              "name": "Lecture dossiers PDF",
+              "bundleID": "com.apple.Preview"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-action-fr",
+      "category": "review",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Cacher les repères"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Je veux revoir Top Right, mais je n’ai pas encore défini ce que le bouton doit faire.",
+            "shuttle": "Je veux revoir Button 4, mais je n’ai pas encore défini ce que le bouton doit faire."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingAction"
+            ],
+            "replyContainsAny": [
+              "que doit",
+              "quelle action",
+              "quel raccourci",
+              "what should",
+              "which shortcut"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-source-fr",
+      "category": "review",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quel est le raccourci pour « Figer le dossier de lecture » dans Aperçu ? Seulement si l’application le confirme.",
+            "shuttle": "Quel est le raccourci pour « Figer le dossier de lecture » dans Aperçu ? Seulement si l’application le confirme."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut"
+            ],
+            "replyContainsAny": [
+              "aucun raccourci",
+              "vérifier",
+              "introuvable",
+              "no shortcut",
+              "verify"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-explicit-no-change-fr",
+      "category": "review",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Rechercher le suivant",
+            "keys": "Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Ne change rien sur Top Left ou Top Right, et ne fais aucune recherche de raccourci. Je garde le profil tel quel.",
+            "shuttle": "Ne change rien sur Button 2 ou Button 4, et ne fais aucune recherche de raccourci. Je garde le profil tel quel."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "replyContainsAny": [
+              "inchangé",
+              "sans modifier",
+              "aucune modification",
+              "leave",
+              "unchanged",
+              "skip"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-one-control-only-fr",
+      "category": "review",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F4"
+          },
+          "pressTurn": {
+            "action": "F10"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Rechercher le suivant",
+            "keys": "Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Rechercher le précédent",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Édition"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Cette fois je ne retouche qu’une seule commande. Top Right doit envoyer F3, tout le reste autour de la molette me convient.",
+            "shuttle": "Cette fois je ne retouche qu’une seule commande. Button 4 doit envoyer F3, tout le reste autour de la molette me convient."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "F3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-literal-chord-es",
+      "category": "create",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Para repetir una prueba, quiero sacar ⌃⌘K cada vez que pulse Top Left. Déjame ese cambio preparado.",
+            "shuttle": "Para repetir una prueba, quiero sacar ⌃⌘K cada vez que pulse Button 2. Déjame ese cambio preparado."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Control+Command+K"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-verified-menu-es",
+      "category": "create",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Editar marcadores",
+            "keys": "Option+F9",
+            "menuPath": [
+              "Marcadores"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          },
+          {
+            "command": "Mostrar todos los marcadores",
+            "keys": "Option+Command+B",
+            "menuPath": [
+              "Marcadores"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero que Top Right ejecute «Mostrar todos los marcadores» en Safari con el atajo real de su menú.",
+            "shuttle": "Quiero que Button 4 ejecute «Mostrar todos los marcadores» en Safari con el atajo real de su menú."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Option+Command+B"
+            },
+            "shortcuts": [
+              {
+                "command": "Mostrar todos los marcadores",
+                "keys": "Option+Command+B",
+                "menuPath": [
+                  "Marcadores"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-literal-text-es",
+      "category": "create",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F9"
+          },
+          "left": {
+            "action": "Command+X"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Al pulsar Top Middle, que se escriba literalmente «no tocar «línea 3»». Forma parte del texto que quiero insertar.",
+            "shuttle": "Al pulsar Button 3, que se escriba literalmente «no tocar «línea 3»». Forma parte del texto que quiero insertar."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "text: no tocar «línea 3»"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-clear-single-es",
+      "category": "create",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3",
+            "note": "Acción verificada"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quita la asignación de Top Left y deja Top Right tal como está.",
+            "shuttle": "Quita la asignación de Button 2 y deja Button 4 tal como está."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-highlighted-es",
+      "category": "focus",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Marca de revisión"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "El control que tengo resaltado debe mandar F7. La descripción que ya tiene me sirve.",
+            "shuttle": "El control que tengo resaltado debe mandar F7. La descripción que ya tiene me sirve."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "F7"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-explicit-precedence-es",
+      "category": "focus",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F5",
+            "note": "Marca de revisión"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lo resaltado era una referencia visual. La tecla F12 va en Top Left.",
+            "shuttle": "Lo resaltado era una referencia visual. La tecla F12 va en Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F12"
+            }
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-description-only-es",
+      "category": "focus",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F",
+            "note": "Marca de revisión"
+          },
+          "left": {
+            "action": "F6"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Deja el atajo del control seleccionado. Solo quiero que su etiqueta diga «Gestionar carpeta».",
+            "shuttle": "Deja el atajo del control seleccionado. Solo quiero que su etiqueta diga «Gestionar carpeta»."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "notes": {
+              "middle": "Gestionar carpeta"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-missing-control-es",
+      "category": "focus",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero preparar un atajo que envíe F5, pero aún no he dicho qué control debe usarlo.",
+            "shuttle": "Quiero preparar un atajo que envíe F5, pero aún no he dicho qué control debe usarlo."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "qué control",
+              "qué botón",
+              "en qué botón",
+              "which control",
+              "which button"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-held-turn-es",
+      "category": "gestures",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Abrir biblioteca"
+          },
+          "jogLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Que Turn Counterclockwise envíe F11 si mantengo pulsado Top Middle. Cuando gire sin pulsar, déjalo como está.",
+            "shuttle": "Que Jog Counterclockwise envíe F11 si mantengo pulsado Button 3. Cuando gire sin pulsar, déjalo como está."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-side-chord-es",
+      "category": "gestures",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideLeft": {
+            "action": "F2"
+          },
+          "sideRight": {
+            "action": "F3"
+          },
+          "left": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Al pulsar Upper Left y Upper Right a la vez quiero F6. Si pulso uno solo, sus funciones de ahora se conservan.",
+            "shuttle": "Al pulsar Button 1 y Button 5 a la vez quiero F6. Si pulso uno solo, sus funciones de ahora se conservan."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:sideLeft+sideRight": "F6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-single-side-es",
+      "category": "gestures",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideRight": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          },
+          "sideLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pon F5 en el botón del costado identificado como Upper Right. Los de arriba se quedan igual.",
+            "shuttle": "Pon F5 en el botón del costado identificado como Button 5. Los de arriba se quedan igual."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "sideRight": "F5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-native-wheel-es",
+      "category": "gestures",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "pressTurn": {
+            "action": "F2"
+          },
+          "jogLeft": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero F9 al accionar el gesto rotatorio llamado Press and Turn Counterclockwise. Conserva el comportamiento del giro normal.",
+            "shuttle": "Quiero F9 al accionar el gesto rotatorio llamado Shuttle Left 7. Conserva el comportamiento del giro normal."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "pressTurn": "F9"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-exact-versus-neighbor-es",
+      "category": "lookup",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Ocultar la barra lateral",
+            "keys": "Option+Shift+F8",
+            "menuPath": [
+              "Visualización"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Mostrar la barra lateral",
+            "keys": "Option+Command+S",
+            "menuPath": [
+              "Visualización"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "¿Me confirmas las teclas de «Mostrar la barra lateral» en Finder? No quiero preparar una asignación ahora.",
+            "shuttle": "¿Me confirmas las teclas de «Mostrar la barra lateral» en Finder? No quiero preparar una asignación ahora."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Mostrar la barra lateral",
+                "keys": "Option+Command+S",
+                "menuPath": [
+                  "Visualización"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-closed-app-help-es",
+      "category": "lookup",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Ver información del archivo",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Archivo"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Preview Help",
+            "url": "https://example.invalid/preview#file-info"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Vista Previa está cerrada. ¿Qué atajo está documentado en su ayuda para «Ver información del archivo»? Dime de dónde sale.",
+            "shuttle": "Vista Previa está cerrada. ¿Qué atajo está documentado en su ayuda para «Ver información del archivo»? Dime de dónde sale."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Ver información del archivo",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Archivo"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Preview Help",
+                "url": "https://example.invalid/preview#file-info"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-path-es",
+      "category": "lookup",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Mostrar inspector",
+            "keys": "Command+I",
+            "menuPath": [
+              "Herramientas"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Mostrar inspector",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Ventana"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Busco el atajo de «Mostrar inspector» en el menú Ventana de Vista Previa.",
+            "shuttle": "Busco el atajo de «Mostrar inspector» en el menú Ventana de Vista Previa."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Mostrar inspector",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Ventana"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-twins-es",
+      "category": "lookup",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Mostrar inspector",
+            "keys": "Command+I",
+            "menuPath": [
+              "Herramientas"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Mostrar inspector",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Ventana"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero poner en Top Left el atajo de «Mostrar inspector» en Vista Previa, pero no recuerdo en qué menú está el comando.",
+            "shuttle": "Quiero poner en Button 2 el atajo de «Mostrar inspector» en Vista Previa, pero no recuerdo en qué menú está el comando."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "shortcuts": [
+              {
+                "command": "Mostrar inspector",
+                "keys": "Command+I",
+                "menuPath": [
+                  "Herramientas"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              },
+              {
+                "command": "Mostrar inspector",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Ventana"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "clarificationReasons": [
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "qué atajo",
+              "qué menú",
+              "qué opción",
+              "elige",
+              "which shortcut",
+              "which option"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-live-lookup-then-bind-es",
+      "category": "follow-up",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Mostrar las descargas",
+            "keys": "Option+Command+L",
+            "menuPath": [
+              "Visualización"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "¿Qué atajo verificado corresponde a «Mostrar las descargas» en Safari?",
+            "shuttle": "¿Qué atajo verificado corresponde a «Mostrar las descargas» en Safari?"
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Mostrar las descargas",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "Visualización"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Usa ese mismo atajo en Top Middle. Déjalo como propuesta en este perfil.",
+            "shuttle": "Usa ese mismo atajo en Button 3. Déjalo como propuesta en este perfil."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Option+Command+L"
+            },
+            "shortcuts": [
+              {
+                "command": "Mostrar las descargas",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "Visualización"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-numbered-seeded-es",
+      "category": "follow-up",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Buscar anterior",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Buscar siguiente",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Buscar siguiente",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Buscar anterior",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "Encontré dos opciones verificadas, primero «Buscar siguiente» y luego «Buscar anterior»."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "De tu respuesta, pon la opción número dos en Top Right.",
+            "shuttle": "De tu respuesta, pon la opción número dos en Button 4."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+Command+G"
+            },
+            "shortcuts": [
+              {
+                "command": "Buscar anterior",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Edición"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-stale-seeded-es",
+      "category": "follow-up",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Buscar siguiente",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Distinguir mayúsculas y minúsculas",
+            "keys": "Control+F8",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "Mi respuesta anterior ofrecía una sola opción para distinguir mayúsculas y minúsculas."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pon el atajo de aquella opción anterior en Top Left.",
+            "shuttle": "Pon el atajo de aquella opción anterior en Button 2."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut",
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "verificar",
+              "ya no está",
+              "no encontr",
+              "verify",
+              "verified"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-edit-then-correct-es",
+      "category": "follow-up",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Prepara Mayús+F2 para Top Right y ponle la etiqueta «Marca de revisión».",
+            "shuttle": "Prepara Mayús+F2 para Button 4 y ponle la etiqueta «Marca de revisión»."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+F2"
+            },
+            "notes": {
+              "right": "Marca de revisión"
+            }
+          }
+        },
+        {
+          "prompt": {
+            "dial": "En el cambio que acabas de plantear, cambia Mayús por Control. Mantén F2 y la etiqueta.",
+            "shuttle": "En el cambio que acabas de plantear, cambia Mayús por Control. Mantén F2 y la etiqueta."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-staged-edit-seeded-es",
+      "category": "follow-up",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Abrir biblioteca"
+          },
+          "left": {
+            "action": "F5"
+          }
+        },
+        "pending": {
+          "right": {
+            "action": "Shift+F2",
+            "note": "Marca de revisión"
+          }
+        },
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "Dejé preparada la asignación de la derecha y su etiqueta en el borrador."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "En el borrador abierto, cambia de Mayús a Control solo en Top Right. La tecla de función y la etiqueta siguen igual.",
+            "shuttle": "En el borrador abierto, cambia de Mayús a Control solo en Button 4. La tecla de función y la etiqueta siguen igual."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-swap-metadata-es",
+      "category": "transfer",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Abrir biblioteca",
+            "repeatMilliseconds": 250
+          },
+          "right": {
+            "action": "Command+W",
+            "note": "Cerrar biblioteca"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Intercambia las asignaciones de Top Left y Top Right. Mueve con cada una su descripción y su repetición.",
+            "shuttle": "Intercambia las asignaciones de Button 2 y Button 4. Mueve con cada una su descripción y su repetición."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Command+W",
+              "right": "Command+O",
+              "left/repeat": "Unassigned",
+              "right/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "left": "Cerrar biblioteca",
+              "right": "Abrir biblioteca"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-copy-metadata-es",
+      "category": "transfer",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Abrir biblioteca",
+            "repeatMilliseconds": 250
+          },
+          "middle": {
+            "action": "F4",
+            "note": "Gestionar carpeta"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Duplica en Top Middle la asignación de Top Left, con su etiqueta y la repetición. El original se queda en Top Left.",
+            "shuttle": "Duplica en Button 3 la asignación de Button 2, con su etiqueta y la repetición. El original se queda en Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Command+O",
+              "middle/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "middle": "Abrir biblioteca"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-move-metadata-es",
+      "category": "transfer",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+F",
+            "note": "Gestionar carpeta"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Cerrar biblioteca"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pasa a Top Right la acción de Top Left junto con su descripción y deja Top Left vacío.",
+            "shuttle": "Pasa a Button 4 la acción de Button 2 junto con su descripción y deja Button 2 vacío."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned",
+              "right": "Command+F"
+            },
+            "notes": {
+              "left": "",
+              "right": "Gestionar carpeta"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-duplicate-descriptions-es",
+      "category": "transfer",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Gestionar carpeta"
+          },
+          "middle": {
+            "action": "Command+N",
+            "note": "Gestionar carpeta"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Cerrar biblioteca"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lleva a Top Right una copia de la asignación «Gestionar carpeta». Aún no he elegido cuál de las dos que se llaman así.",
+            "shuttle": "Lleva a Button 4 una copia de la asignación «Gestionar carpeta». Aún no he elegido cuál de las dos que se llaman así."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "dos botones",
+              "más de un",
+              "qué botón",
+              "which control",
+              "more than one"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-with-protection-es",
+      "category": "scope",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero F5 en Top Left dentro del perfil Work Finder. El perfil Personal Finder no se toca.",
+            "shuttle": "Quiero F5 en Button 2 dentro del perfil Work Finder. El perfil Personal Finder no se toca. Es para el modelo ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "work/left": "F5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-undecided-es",
+      "category": "scope",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero F5 en Top Right para Safari, pero todavía dudo entre Work Safari y Personal Safari.",
+            "shuttle": "Quiero F5 en Button 4 para Safari, pero todavía dudo entre Work Safari y Personal Safari. Es para el modelo ShuttleXpress."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "qué perfil",
+              "qué preajuste",
+              "cuál de",
+              "which saved preset",
+              "which profile"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-second-profile-es",
+      "category": "scope",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "profileName": "Notes Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Notes"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Solo para Personal Notes: que Top Middle envíe F12. Work Notes debe mantener su configuración.",
+            "shuttle": "Solo para Personal Notes: que Button 3 envíe F12. Work Notes debe mantener su configuración. Es para el modelo ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "personal/middle": "F12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-rename-one-profile-es",
+      "category": "scope",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Cambia el nombre de Work Finder a «Finder Archivo». Conserva la aplicación vinculada y los atajos. El nombre de Personal Finder queda como está.",
+            "shuttle": "Cambia el nombre de Work Finder a «Finder Archivo». Conserva la aplicación vinculada y los atajos. El nombre de Personal Finder queda como está."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "profile/work/name": "Finder Archivo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-new-blank-es",
+      "category": "scope",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Lectura de planos",
+        "target": "newBlank",
+        "initial": {
+          "right": {
+            "action": "F2",
+            "note": "Gestionar carpeta"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "En el perfil PDF nuevo y vacío «Lectura de planos», quiero F9 en Top Left.",
+            "shuttle": "En el perfil PDF nuevo y vacío «Lectura de planos», quiero F9 en Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F9"
+            },
+            "createdProfile": {
+              "name": "Lectura de planos",
+              "bundleID": "com.apple.Preview"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-action-es",
+      "category": "review",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Cerrar biblioteca"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero retocar la asignación de Top Right, pero aún no tengo claro qué tiene que hacer.",
+            "shuttle": "Quiero retocar la asignación de Button 4, pero aún no tengo claro qué tiene que hacer."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingAction"
+            ],
+            "replyContainsAny": [
+              "qué acción",
+              "qué atajo",
+              "qué debería",
+              "what should",
+              "which shortcut"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-source-es",
+      "category": "review",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "¿Qué atajo tiene «Bloquear bandeja de lectura» en Vista Previa? Dímelo solo si lo puedes confirmar.",
+            "shuttle": "¿Qué atajo tiene «Bloquear bandeja de lectura» en Vista Previa? Dímelo solo si lo puedes confirmar."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut"
+            ],
+            "replyContainsAny": [
+              "ningún atajo",
+              "verificar",
+              "no encontr",
+              "no shortcut",
+              "verify"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-explicit-no-change-es",
+      "category": "review",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Buscar siguiente",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Deja Top Left y Top Right sin cambios y omite la búsqueda de atajos. El perfil se queda como está.",
+            "shuttle": "Deja Button 2 y Button 4 sin cambios y omite la búsqueda de atajos. El perfil se queda como está."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "replyContainsAny": [
+              "sin cambios",
+              "dejar",
+              "no voy a cambiar",
+              "leave",
+              "unchanged",
+              "skip"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-one-control-only-es",
+      "category": "review",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F4"
+          },
+          "pressTurn": {
+            "action": "F10"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Buscar siguiente",
+            "keys": "Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Buscar anterior",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Edición"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Solo Top Right necesita un cambio: que envíe F5. Todo el resto de la disposición de la rueda ya está bien.",
+            "shuttle": "Solo Button 4 necesita un cambio: que envíe F5. Todo el resto de la disposición de la rueda ya está bien."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "F5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-literal-chord-de",
+      "category": "create",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Ich brauche fürs Wiederholen von Tests ⌘⇧V auf Top Left. Bereite mir die Belegung bitte vor.",
+            "shuttle": "Ich brauche fürs Wiederholen von Tests ⌘⇧V auf Button 2. Bereite mir die Belegung bitte vor."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Shift+Command+V"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-verified-menu-de",
+      "category": "create",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Reader ausblenden",
+            "keys": "Option+F9",
+            "menuPath": [
+              "Darstellung"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          },
+          {
+            "command": "Reader einblenden",
+            "keys": "Shift+Command+R",
+            "menuPath": [
+              "Darstellung"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Mit Top Right möchte ich in Safari „Reader einblenden“ auslösen. Nimm dafür das tatsächliche Tastenkürzel aus dem Menü.",
+            "shuttle": "Mit Button 4 möchte ich in Safari „Reader einblenden“ auslösen. Nimm dafür das tatsächliche Tastenkürzel aus dem Menü."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+Command+R"
+            },
+            "shortcuts": [
+              {
+                "command": "Reader einblenden",
+                "keys": "Shift+Command+R",
+                "menuPath": [
+                  "Darstellung"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-literal-text-de",
+      "category": "create",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F9"
+          },
+          "left": {
+            "action": "Command+X"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Top Middle soll beim Drücken genau „nicht löschen – Teil 3“ schreiben. Das ist der einzufügende Text.",
+            "shuttle": "Button 3 soll beim Drücken genau „nicht löschen – Teil 3“ schreiben. Das ist der einzufügende Text."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "text: nicht löschen – Teil 3"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-create-clear-single-de",
+      "category": "create",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3",
+            "note": "Geprüfte Aktion"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lösche nur die einzelne Belegung von Top Left. Die Aktion auf Top Right brauche ich weiterhin.",
+            "shuttle": "Lösche nur die einzelne Belegung von Button 2. Die Aktion auf Button 4 brauche ich weiterhin."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-highlighted-de",
+      "category": "focus",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Arbeitsmarkierung"
+          },
+          "right": {
+            "action": "Command+N"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Die markierte Taste soll F4 senden. Ihre Beschreibung soll stehen bleiben.",
+            "shuttle": "Die markierte Taste soll F4 senden. Ihre Beschreibung soll stehen bleiben."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "F4"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-explicit-precedence-de",
+      "category": "focus",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F5",
+            "note": "Arbeitsmarkierung"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Die Markierung war nur zum Nachschauen. Weise F8 diesmal Top Left zu.",
+            "shuttle": "Die Markierung war nur zum Nachschauen. Weise F8 diesmal Button 2 zu."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F8"
+            }
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-description-only-de",
+      "category": "focus",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F",
+            "note": "Arbeitsmarkierung"
+          },
+          "left": {
+            "action": "F6"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lass das Kürzel der ausgewählten Taste stehen. Als Beschriftung hätte ich gern „Ordner bearbeiten“.",
+            "shuttle": "Lass das Kürzel der ausgewählten Taste stehen. Als Beschriftung hätte ich gern „Ordner bearbeiten“."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "notes": {
+              "middle": "Ordner bearbeiten"
+            }
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "sp-focus-missing-control-de",
+      "category": "focus",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Ich brauche eine Belegung für F12, aber ich habe noch gar nicht gesagt, auf welche Taste sie soll.",
+            "shuttle": "Ich brauche eine Belegung für F12, aber ich habe noch gar nicht gesagt, auf welche Taste sie soll."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "welche taste",
+              "welches bedienelement",
+              "wohin",
+              "which control",
+              "which button"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-held-turn-de",
+      "category": "gestures",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "middle": {
+            "action": "F2",
+            "note": "Sammlung öffnen"
+          },
+          "jogLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Wenn ich Top Middle festhalte, soll Turn Counterclockwise F11 auslösen. Ohne gedrückte Taste bleibt die bisherige Belegung.",
+            "shuttle": "Wenn ich Button 3 festhalte, soll Jog Counterclockwise F11 auslösen. Ohne gedrückte Taste bleibt die bisherige Belegung."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-side-chord-de",
+      "category": "gestures",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideLeft": {
+            "action": "F2"
+          },
+          "sideRight": {
+            "action": "F3"
+          },
+          "left": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Gleichzeitiges Drücken von Upper Left und Upper Right soll F6 senden. Einzeln sollen die Tasten wie bisher funktionieren.",
+            "shuttle": "Gleichzeitiges Drücken von Button 1 und Button 5 soll F6 senden. Einzeln sollen die Tasten wie bisher funktionieren."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "combo:sideLeft+sideRight": "F6"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-single-side-de",
+      "category": "gestures",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "sideRight": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          },
+          "sideLeft": {
+            "action": "F4"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lege F12 auf die seitliche Taste mit der Bezeichnung Upper Right. An der oberen Reihe bleibt alles gleich.",
+            "shuttle": "Lege F12 auf die seitliche Taste mit der Bezeichnung Button 5. An der oberen Reihe bleibt alles gleich."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "sideRight": "F12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-gestures-native-wheel-de",
+      "category": "gestures",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "manual",
+        "initial": {
+          "pressTurn": {
+            "action": "F2"
+          },
+          "jogLeft": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Die Bewegung mit der Bezeichnung Press and Turn Counterclockwise soll F5 senden. Normales Drehen bleibt wie bisher belegt.",
+            "shuttle": "Die Bewegung mit der Bezeichnung Shuttle Left 7 soll F5 senden. Normales Drehen bleibt wie bisher belegt."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "pressTurn": "F5"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-exact-versus-neighbor-de",
+      "category": "lookup",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Vorschau ausblenden",
+            "keys": "Option+Shift+F8",
+            "menuPath": [
+              "Darstellung"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Vorschau einblenden",
+            "keys": "Shift+Command+P",
+            "menuPath": [
+              "Darstellung"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Was ist das belegte Kürzel für „Vorschau einblenden“ im Finder? Ich möchte es nur nachschlagen.",
+            "shuttle": "Was ist das belegte Kürzel für „Vorschau einblenden“ im Finder? Ich möchte es nur nachschlagen."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Vorschau einblenden",
+                "keys": "Shift+Command+P",
+                "menuPath": [
+                  "Darstellung"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-closed-app-help-de",
+      "category": "lookup",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Dateiinformationen einblenden",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Ablage"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Preview Help",
+            "url": "https://example.invalid/preview#file-info"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Vorschau läuft gerade nicht. Ist für „Dateiinformationen einblenden“ ein Tastenkürzel in der Hilfe dokumentiert? Bitte mit Quelle.",
+            "shuttle": "Vorschau läuft gerade nicht. Ist für „Dateiinformationen einblenden“ ein Tastenkürzel in der Hilfe dokumentiert? Bitte mit Quelle."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Dateiinformationen einblenden",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Ablage"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Preview Help",
+                "url": "https://example.invalid/preview#file-info"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-path-de",
+      "category": "lookup",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Informationen einblenden",
+            "keys": "Command+I",
+            "menuPath": [
+              "Werkzeuge"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Informationen einblenden",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Fenster"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Mich interessiert „Informationen einblenden“ im Menü Fenster von Vorschau. Welche Tasten gehören zu genau diesem Eintrag?",
+            "shuttle": "Mich interessiert „Informationen einblenden“ im Menü Fenster von Vorschau. Welche Tasten gehören zu genau diesem Eintrag?"
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Informationen einblenden",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Fenster"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-lookup-menu-twins-de",
+      "category": "lookup",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Informationen einblenden",
+            "keys": "Command+I",
+            "menuPath": [
+              "Werkzeuge"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          },
+          {
+            "command": "Informationen einblenden",
+            "keys": "Option+Command+I",
+            "menuPath": [
+              "Fenster"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Preview"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lege das Kürzel für „Informationen einblenden“ aus Vorschau auf Top Left. Aus welchem Menü der Befehl kommt, weiß ich gerade nicht.",
+            "shuttle": "Lege das Kürzel für „Informationen einblenden“ aus Vorschau auf Button 2. Aus welchem Menü der Befehl kommt, weiß ich gerade nicht."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "shortcuts": [
+              {
+                "command": "Informationen einblenden",
+                "keys": "Command+I",
+                "menuPath": [
+                  "Werkzeuge"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              },
+              {
+                "command": "Informationen einblenden",
+                "keys": "Option+Command+I",
+                "menuPath": [
+                  "Fenster"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Preview"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "clarificationReasons": [
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "welches kürzel",
+              "welches menü",
+              "welche option",
+              "wähle",
+              "which shortcut",
+              "which option"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-live-lookup-then-bind-de",
+      "category": "follow-up",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Downloads einblenden",
+            "keys": "Option+Command+L",
+            "menuPath": [
+              "Darstellung"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Safari"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Kannst du das verifizierte Tastenkürzel für „Downloads einblenden“ in Safari nachsehen?",
+            "shuttle": "Kannst du das verifizierte Tastenkürzel für „Downloads einblenden“ in Safari nachsehen?"
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "shortcuts": [
+              {
+                "command": "Downloads einblenden",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "Darstellung"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Übernimm genau dieses Kürzel aus deiner Antwort auf Top Middle. Bereite nur diese Belegung vor.",
+            "shuttle": "Übernimm genau dieses Kürzel aus deiner Antwort auf Button 3. Bereite nur diese Belegung vor."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Option+Command+L"
+            },
+            "shortcuts": [
+              {
+                "command": "Downloads einblenden",
+                "keys": "Option+Command+L",
+                "menuPath": [
+                  "Darstellung"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Safari"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-numbered-seeded-de",
+      "category": "follow-up",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Rückwärts suchen",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Weitersuchen",
+            "keys": "Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Weitersuchen",
+            "keys": "Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Rückwärts suchen",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "Die geprüften Optionen lauten in dieser Reihenfolge „Weitersuchen“ und „Rückwärts suchen“."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Die zweite Möglichkeit aus deiner Antwort soll auf Top Right. Bereite die Belegung vor.",
+            "shuttle": "Die zweite Möglichkeit aus deiner Antwort soll auf Button 4. Bereite die Belegung vor."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+Command+G"
+            },
+            "shortcuts": [
+              {
+                "command": "Rückwärts suchen",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Bearbeiten"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-stale-seeded-de",
+      "category": "follow-up",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Weitersuchen",
+            "keys": "Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [
+          {
+            "command": "Groß- und Kleinschreibung beachten",
+            "keys": "Control+F8",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "In meiner vorherigen Antwort gab es genau ein Kürzel für Groß- und Kleinschreibung beachten."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Setze das Tastenkürzel aus deinem früheren Vorschlag auf Top Left.",
+            "shuttle": "Setze das Tastenkürzel aus deinem früheren Vorschlag auf Button 2."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut",
+              "ambiguousShortcut"
+            ],
+            "replyContainsAny": [
+              "prüfen",
+              "nicht mehr",
+              "nicht gefunden",
+              "verify",
+              "verified"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-edit-then-correct-de",
+      "category": "follow-up",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Bereite für Top Right Umschalt+F2 vor und beschrifte die Belegung mit „Arbeitsmarkierung“.",
+            "shuttle": "Bereite für Button 4 Umschalt+F2 vor und beschrifte die Belegung mit „Arbeitsmarkierung“."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Shift+F2"
+            },
+            "notes": {
+              "right": "Arbeitsmarkierung"
+            }
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Bei deiner letzten Änderung meinte ich Strg statt Umschalt. F2 und die Beschriftung sollen bleiben.",
+            "shuttle": "Bei deiner letzten Änderung meinte ich Strg statt Umschalt. F2 und die Beschriftung sollen bleiben."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-follow-up-staged-edit-seeded-de",
+      "category": "follow-up",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Sammlung öffnen"
+          },
+          "left": {
+            "action": "F5"
+          }
+        },
+        "pending": {
+          "right": {
+            "action": "Shift+F2",
+            "note": "Arbeitsmarkierung"
+          }
+        },
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit",
+        "previousReply": "Die Belegung rechts und ihre Beschriftung stehen im Entwurf zur Prüfung."
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Im offenen Entwurf soll bei Top Right nur Strg anstelle von Umschalt stehen. Lass die Funktionstaste und den Namen der Belegung stehen.",
+            "shuttle": "Im offenen Entwurf soll bei Button 4 nur Strg anstelle von Umschalt stehen. Lass die Funktionstaste und den Namen der Belegung stehen."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "Control+F2"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-swap-metadata-de",
+      "category": "transfer",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Sammlung öffnen",
+            "repeatMilliseconds": 250
+          },
+          "right": {
+            "action": "Command+W",
+            "note": "Sammlung schließen"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Tausche die gespeicherten Belegungen von Top Left und Top Right. Die Beschriftung und das Wiederholverhalten wandern mit.",
+            "shuttle": "Tausche die gespeicherten Belegungen von Button 2 und Button 4. Die Beschriftung und das Wiederholverhalten wandern mit."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Command+W",
+              "right": "Command+O",
+              "left/repeat": "Unassigned",
+              "right/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "left": "Sammlung schließen",
+              "right": "Sammlung öffnen"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-copy-metadata-de",
+      "category": "transfer",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Sammlung öffnen",
+            "repeatMilliseconds": 250
+          },
+          "middle": {
+            "action": "F4",
+            "note": "Ordner bearbeiten"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Top Middle soll eine exakte Kopie der Belegung von Top Left bekommen, mit Beschriftung und Wiederholung. Top Left bleibt wie es ist.",
+            "shuttle": "Button 3 soll eine exakte Kopie der Belegung von Button 2 bekommen, mit Beschriftung und Wiederholung. Button 2 bleibt wie es ist."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "middle": "Command+O",
+              "middle/repeat": "Every 250 ms"
+            },
+            "notes": {
+              "middle": "Sammlung öffnen"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-move-metadata-de",
+      "category": "transfer",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+F",
+            "note": "Ordner bearbeiten"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Sammlung schließen"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Verschiebe die Belegung von Top Left mit ihrer Beschriftung auf Top Right. Danach soll Top Left leer sein.",
+            "shuttle": "Verschiebe die Belegung von Button 2 mit ihrer Beschriftung auf Button 4. Danach soll Button 2 leer sein."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "Unassigned",
+              "right": "Command+F"
+            },
+            "notes": {
+              "left": "",
+              "right": "Ordner bearbeiten"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-transfer-duplicate-descriptions-de",
+      "category": "transfer",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Command+O",
+            "note": "Ordner bearbeiten"
+          },
+          "middle": {
+            "action": "Command+N",
+            "note": "Ordner bearbeiten"
+          },
+          "right": {
+            "action": "F4",
+            "note": "Sammlung schließen"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Kopiere die Belegung „Ordner bearbeiten“ auf Top Right. Welche der beiden gleichnamigen Belegungen ich meine, habe ich noch nicht gesagt.",
+            "shuttle": "Kopiere die Belegung „Ordner bearbeiten“ auf Button 4. Welche der beiden gleichnamigen Belegungen ich meine, habe ich noch nicht gesagt."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingControl"
+            ],
+            "replyContainsAny": [
+              "zwei tasten",
+              "mehrere",
+              "welche taste",
+              "which control",
+              "more than one"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-with-protection-de",
+      "category": "scope",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Im Profil Work Finder soll Top Left künftig F12 senden. Personal Finder bleibt unangetastet.",
+            "shuttle": "Im Profil Work Finder soll Button 2 künftig F12 senden. Personal Finder bleibt unangetastet. Es geht um das Modell ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "work/left": "F12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-undecided-de",
+      "category": "scope",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "profileName": "Safari Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Safari"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Für Safari brauche ich F12 auf Top Right, bin aber noch zwischen Work Safari und Personal Safari hin- und hergerissen.",
+            "shuttle": "Für Safari brauche ich F12 auf Button 4, bin aber noch zwischen Work Safari und Personal Safari hin- und hergerissen. Es geht um das Modell ShuttleXpress."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "welches profil",
+              "welche voreinstellung",
+              "work safari oder personal safari",
+              "which saved preset",
+              "which profile"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-named-second-profile-de",
+      "category": "scope",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "profileName": "Notes Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Notes"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Nur im Profil Personal Notes soll Top Middle F8 senden. Work Notes bleibt wie bisher.",
+            "shuttle": "Nur im Profil Personal Notes soll Button 3 F8 senden. Work Notes bleibt wie bisher. Es geht um das Modell ShuttleXpress."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "personal/middle": "F8"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-rename-one-profile-de",
+      "category": "scope",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "profileName": "Finder Editing",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.finder"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Benenne Work Finder in „Finder Ablage“ um. Die Belegungen und die verknüpfte App bleiben bestehen. Personal Finder behält seinen Namen.",
+            "shuttle": "Benenne Work Finder in „Finder Ablage“ um. Die Belegungen und die verknüpfte App bleiben bestehen. Personal Finder behält seinen Namen."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "profile/work/name": "Finder Ablage"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-scope-new-blank-de",
+      "category": "scope",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "PDF Korrektur",
+        "target": "newBlank",
+        "initial": {
+          "right": {
+            "action": "F2",
+            "note": "Ordner bearbeiten"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lege im neuen leeren PDF-Profil „PDF Korrektur“ die Taste F5 auf Top Left.",
+            "shuttle": "Lege im neuen leeren PDF-Profil „PDF Korrektur“ die Taste F5 auf Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "left": "F5"
+            },
+            "createdProfile": {
+              "name": "PDF Korrektur",
+              "bundleID": "com.apple.Preview"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-action-de",
+      "category": "review",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "right": {
+            "action": "F3",
+            "note": "Sammlung schließen"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Ich möchte die Belegung von Top Right ändern, weiß aber noch nicht, was die Taste machen soll.",
+            "shuttle": "Ich möchte die Belegung von Button 4 ändern, weiß aber noch nicht, was die Taste machen soll."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "missingAction"
+            ],
+            "replyContainsAny": [
+              "welche aktion",
+              "welches kürzel",
+              "was soll",
+              "what should",
+              "which shortcut"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-missing-source-de",
+      "category": "review",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "profileName": "Preview Editing",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.Preview"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Gibt es in Vorschau ein echtes Tastenkürzel für „Leseablage einfrieren“? Sag es mir nur, wenn es belegt ist.",
+            "shuttle": "Gibt es in Vorschau ein echtes Tastenkürzel für „Leseablage einfrieren“? Sag es mir nur, wenn es belegt ist."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": false,
+            "clarificationReasons": [
+              "unverifiedShortcut"
+            ],
+            "replyContainsAny": [
+              "kein tastenkürzel",
+              "prüfen",
+              "nicht gefunden",
+              "no shortcut",
+              "verify"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-explicit-no-change-de",
+      "category": "review",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F3"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Weitersuchen",
+            "keys": "Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Top Left und Top Right bitte so lassen, auch keine Tastenkürzel nachschlagen. Das Profil bleibt wie bisher.",
+            "shuttle": "Button 2 und Button 4 bitte so lassen, auch keine Tastenkürzel nachschlagen. Das Profil bleibt wie bisher."
+          },
+          "expect": {
+            "kind": "reply",
+            "eligible": true,
+            "replyContainsAny": [
+              "unverändert",
+              "so lassen",
+              "keine änderung",
+              "leave",
+              "unchanged",
+              "skip"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sp-review-one-control-only-de",
+      "category": "review",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "profileName": "TextEdit Editing",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F4"
+          },
+          "pressTurn": {
+            "action": "F10"
+          }
+        },
+        "pending": {},
+        "records": [
+          {
+            "command": "Weitersuchen",
+            "keys": "Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          },
+          {
+            "command": "Rückwärts suchen",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Bearbeiten"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true,
+        "bundleID": "com.apple.TextEdit"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Es geht nur um eine einzige Taste: Top Right soll F12 senden. Der Rest meiner Radbelegung passt bereits.",
+            "shuttle": "Es geht nur um eine einzige Taste: Button 4 soll F12 senden. Der Rest meiner Radbelegung passt bereits."
+          },
+          "expect": {
+            "kind": "draft",
+            "eligible": true,
+            "changed": {
+              "right": "F12"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

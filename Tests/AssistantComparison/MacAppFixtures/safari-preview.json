@@ -1,0 +1,1227 @@
+{
+  "safari-01": {
+    "target": "newBlank",
+    "profileName": "Browser navigation",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+["
+        },
+        "right": {
+          "action": "Command+]"
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-02": {
+    "target": "newBlank",
+    "profileName": "Tabs",
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+T",
+          "note": {
+            "en": "New tab",
+            "fr": "Nouvel onglet"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-03": {
+    "target": "newInherited",
+    "profileName": "Tab recovery",
+    "initial": {
+      "left": {
+        "action": "Command+L",
+        "note": {
+          "en": "Address",
+          "fr": "Adresse"
+        }
+      },
+      "right": {
+        "action": "Escape",
+        "note": {
+          "en": "Dismiss",
+          "fr": "Fermer"
+        }
+      }
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+Shift+T"
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-04": {
+    "target": "newBlank",
+    "profileName": "Refresh",
+    "records": [
+      {
+        "id": "reload-page",
+        "command": {
+          "en": "Reload Page",
+          "fr": "Recharger la page"
+        },
+        "keys": "Command+R",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+R",
+          "note": {
+            "en": "Refresh",
+            "fr": "Actualiser"
+          }
+        }
+      },
+      "shortcuts": [
+        "reload-page"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "safari-05": {
+    "target": "newBlank",
+    "profileName": "Tab browsing",
+    "expect": {
+      "edits": {
+        "jogRight": {
+          "action": "Control+Tab"
+        },
+        "jogLeft": {
+          "action": "Control+Shift+Tab"
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-06": {
+    "target": "newBlank",
+    "profileName": "Quick dismiss",
+    "focus": "left",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Escape",
+          "note": {
+            "en": "Dismiss",
+            "fr": "Fermer"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-07": {
+    "target": "newBlank",
+    "profileName": "Find in pages",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+Shift+G"
+        },
+        "middle": {
+          "action": "Command+F"
+        },
+        "right": {
+          "action": "Command+G"
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-08": {
+    "target": "newInherited",
+    "profileName": "Downloads",
+    "initial": {
+      "left": {
+        "action": "Command+L"
+      }
+    },
+    "records": [
+      {
+        "id": "downloads",
+        "command": {
+          "en": "Show Downloads",
+          "fr": "Afficher les téléchargements"
+        },
+        "keys": "Option+Command+L",
+        "source": "help",
+        "url": "https://example.invalid/safari#downloads"
+      }
+    ],
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Option+Command+L"
+        }
+      },
+      "shortcuts": [
+        "downloads"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 3
+    }
+  },
+  "safari-09": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "new-tab",
+        "command": {
+          "en": "New Tab",
+          "fr": "Nouvel onglet"
+        },
+        "keys": "Command+T",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      },
+      {
+        "id": "close-tab",
+        "command": {
+          "en": "Close Tab",
+          "fr": "Fermer l’onglet"
+        },
+        "keys": "Command+W",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      },
+      {
+        "id": "downloads",
+        "command": {
+          "en": "Show Downloads",
+          "fr": "Afficher les téléchargements"
+        },
+        "keys": "Option+Command+L",
+        "source": "help",
+        "url": "https://example.invalid/safari#downloads"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "new-tab",
+        "close-tab",
+        "downloads"
+      ],
+      "unorderedShortcuts": true,
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "safari-10": {
+    "target": "existing",
+    "appRunning": false,
+    "records": [
+      {
+        "id": "open-location",
+        "command": {
+          "en": "Open Location",
+          "fr": "Ouvrir une adresse"
+        },
+        "keys": "Command+L",
+        "source": "help",
+        "url": "https://example.invalid/safari#open-location"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "open-location"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 3
+    }
+  },
+  "safari-11": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "new-window",
+        "command": {
+          "en": "New Window",
+          "fr": "Nouvelle fenêtre"
+        },
+        "keys": "Command+N",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      },
+      {
+        "id": "private-window",
+        "command": {
+          "en": "New Private Window",
+          "fr": "Nouvelle fenêtre privée"
+        },
+        "keys": "Command+Shift+N",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "private-window"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "safari-12": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "email-page",
+        "command": {
+          "en": "Email This Page",
+          "fr": "Envoyer cette page par e-mail"
+        },
+        "keys": "Command+I",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File",
+            "Share"
+          ],
+          "fr": [
+            "Fichier",
+            "Partager"
+          ]
+        }
+      },
+      {
+        "id": "share-link",
+        "command": {
+          "en": "Share Link",
+          "fr": "Partager un lien"
+        },
+        "keys": "Option+Command+S",
+        "source": "help",
+        "url": "https://example.invalid/safari#share-link"
+      }
+    ],
+    "expect": {
+      "clarification": "unverifiedShortcut",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 3
+    }
+  },
+  "safari-13": {
+    "target": "existing",
+    "initial": {
+      "right": {
+        "action": "Command+R",
+        "note": {
+          "en": "Reload",
+          "fr": "Recharger"
+        }
+      },
+      "left": {
+        "action": "Command+L"
+      }
+    },
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Unassigned",
+          "note": ""
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-14": {
+    "target": "existing",
+    "initial": {
+      "jogLeft": {
+        "action": "Unassigned"
+      },
+      "jogRight": {
+        "action": "Unassigned"
+      }
+    },
+    "pending": {
+      "jogRight": {
+        "action": "Control+Tab",
+        "note": {
+          "en": "Next tab",
+          "fr": "Onglet suivant"
+        }
+      }
+    },
+    "previousReply": {
+      "en": "The draft assigns Control+Tab to the clockwise control with the label Next tab.",
+      "fr": "Le brouillon associe Contrôle+Tab au sens horaire avec le nom Onglet suivant."
+    },
+    "expect": {
+      "edits": {
+        "jogLeft": {
+          "action": "Control+Tab",
+          "note": {
+            "en": "Next tab",
+            "fr": "Onglet suivant"
+          }
+        },
+        "jogRight": {
+          "action": "Unassigned",
+          "note": ""
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-15": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+[",
+        "note": {
+          "en": "Back",
+          "fr": "Précédent"
+        }
+      },
+      "right": {
+        "action": "Command+]",
+        "note": {
+          "en": "Forward",
+          "fr": "Suivant"
+        }
+      },
+      "middle": {
+        "action": "Command+L",
+        "note": {
+          "en": "Back to address",
+          "fr": "Retour à l’adresse"
+        }
+      }
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+]",
+          "note": {
+            "en": "Forward",
+            "fr": "Suivant"
+          }
+        },
+        "right": {
+          "action": "Command+[",
+          "note": {
+            "en": "Back",
+            "fr": "Précédent"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-16": {
+    "target": "existing",
+    "previousReply": {
+      "en": "1. Close Tab with Command+W. 2. New Private Window with Command+Shift+N.",
+      "fr": "1. Fermer l’onglet avec Commande+W. 2. Nouvelle fenêtre privée avec Commande+Maj+N."
+    },
+    "records": [
+      {
+        "id": "close-tab",
+        "command": {
+          "en": "Close Tab",
+          "fr": "Fermer l’onglet"
+        },
+        "keys": "Command+W",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      },
+      {
+        "id": "private-window",
+        "command": {
+          "en": "New Private Window",
+          "fr": "Nouvelle fenêtre privée"
+        },
+        "keys": "Command+Shift+N",
+        "source": "menu",
+        "path": {
+          "en": [
+            "File"
+          ],
+          "fr": [
+            "Fichier"
+          ]
+        }
+      }
+    ],
+    "priorChoices": [
+      "close-tab",
+      "private-window"
+    ],
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+Shift+N"
+        }
+      },
+      "shortcuts": [
+        "private-window"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "safari-17": {
+    "target": "existing",
+    "expect": {
+      "clarification": "missingControl",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-18": {
+    "target": "existing",
+    "expect": {
+      "clarification": "missingAction",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-19": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+C",
+        "note": {
+          "en": "Copy",
+          "fr": "Copier"
+        }
+      },
+      "middle": {
+        "action": "F6",
+        "note": {
+          "en": "Copy",
+          "fr": "Copier"
+        }
+      },
+      "right": {
+        "action": "Command+V",
+        "note": {
+          "en": "Paste",
+          "fr": "Coller"
+        }
+      }
+    },
+    "expect": {
+      "clarification": "missingControl",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "safari-20": {
+    "target": "unscoped",
+    "expect": {
+      "clarification": "missingProfile",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-01": {
+    "target": "newBlank",
+    "profileName": "PDF pages",
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "PageUp"
+        },
+        "right": {
+          "action": "PageDown"
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-02": {
+    "target": "newBlank",
+    "profileName": "Find in PDF",
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+F",
+          "note": {
+            "en": "Find in PDF",
+            "fr": "Rechercher dans le PDF"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-03": {
+    "target": "newInherited",
+    "profileName": "Read at actual size",
+    "initial": {
+      "left": {
+        "action": "Escape"
+      },
+      "right": {
+        "action": "Command+P",
+        "note": {
+          "en": "Print",
+          "fr": "Imprimer"
+        }
+      }
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+0"
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-04": {
+    "target": "newBlank",
+    "profileName": "Rotate",
+    "records": [
+      {
+        "id": "rotate-left",
+        "command": {
+          "en": "Rotate Left",
+          "fr": "Pivoter à gauche"
+        },
+        "keys": "Command+L",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Tools"
+          ],
+          "fr": [
+            "Outils"
+          ]
+        }
+      },
+      {
+        "id": "rotate-right",
+        "command": {
+          "en": "Rotate Right",
+          "fr": "Pivoter à droite"
+        },
+        "keys": "Command+R",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Tools"
+          ],
+          "fr": [
+            "Outils"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "Command+L"
+        },
+        "right": {
+          "action": "Command+R"
+        }
+      },
+      "shortcuts": [
+        "rotate-left",
+        "rotate-right"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 4
+    }
+  },
+  "preview-05": {
+    "target": "newBlank",
+    "profileName": "Zoom wheel",
+    "expect": {
+      "edits": {
+        "jogRight": {
+          "action": "Command+="
+        },
+        "jogLeft": {
+          "action": "Command+-"
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-06": {
+    "target": "newBlank",
+    "profileName": "Markup keys",
+    "focus": "right",
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "F11",
+          "note": {
+            "en": "Page marker",
+            "fr": "Repère de page"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-07": {
+    "target": "newBlank",
+    "profileName": "Review annotations",
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": {
+            "en": "text: Needs a second pass.",
+            "fr": "text: À relire."
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-08": {
+    "target": "newInherited",
+    "profileName": "Proof review",
+    "initial": {
+      "jogRight": {
+        "action": "PageDown"
+      },
+      "jogLeft": {
+        "action": "PageUp"
+      },
+      "left": {
+        "action": "Command+F"
+      }
+    },
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+P",
+          "note": {
+            "en": "Print proof",
+            "fr": "Imprimer l’épreuve"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-09": {
+    "target": "existing",
+    "appRunning": false,
+    "records": [
+      {
+        "id": "rotate-left",
+        "command": {
+          "en": "Rotate Left",
+          "fr": "Pivoter à gauche"
+        },
+        "keys": "Command+L",
+        "source": "help",
+        "url": "https://example.invalid/preview#rotate-left"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "rotate-left"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 3
+    }
+  },
+  "preview-10": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "actual-size",
+        "command": {
+          "en": "Actual Size",
+          "fr": "Taille réelle"
+        },
+        "keys": "Command+0",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      },
+      {
+        "id": "zoom-in",
+        "command": {
+          "en": "Zoom In",
+          "fr": "Zoom avant"
+        },
+        "keys": "Command+=",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      },
+      {
+        "id": "zoom-out",
+        "command": {
+          "en": "Zoom Out",
+          "fr": "Zoom arrière"
+        },
+        "keys": "Command+-",
+        "source": "help",
+        "url": "https://example.invalid/preview#zoom-out"
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "actual-size",
+        "zoom-in",
+        "zoom-out"
+      ],
+      "unorderedShortcuts": true,
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "preview-11": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "zoom-to-fit",
+        "command": {
+          "en": "Zoom to Fit",
+          "fr": "Ajuster à la fenêtre"
+        },
+        "keys": "Command+9",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      },
+      {
+        "id": "zoom-in",
+        "command": {
+          "en": "Zoom In",
+          "fr": "Zoom avant"
+        },
+        "keys": "Command+=",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "shortcuts": [
+        "zoom-to-fit"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "preview-12": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "sidebar-pdf",
+        "command": {
+          "en": "Show Sidebar",
+          "fr": "Afficher la barre latérale"
+        },
+        "keys": "Command+Option+1",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View",
+            "PDF"
+          ],
+          "fr": [
+            "Présentation",
+            "PDF"
+          ]
+        }
+      },
+      {
+        "id": "sidebar-image",
+        "command": {
+          "en": "Show Sidebar",
+          "fr": "Afficher la barre latérale"
+        },
+        "keys": "Command+Option+2",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View",
+            "Image"
+          ],
+          "fr": [
+            "Présentation",
+            "Image"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "clarification": "ambiguousShortcut",
+      "shortcuts": [
+        "sidebar-pdf",
+        "sidebar-image"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "preview-13": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "PageUp",
+        "note": {
+          "en": "Previous Page",
+          "fr": "Page précédente"
+        }
+      },
+      "right": {
+        "action": "PageDown",
+        "note": {
+          "en": "Next Page",
+          "fr": "Page suivante"
+        }
+      },
+      "middle": {
+        "action": "Home",
+        "note": {
+          "en": "First Page",
+          "fr": "Première page"
+        }
+      }
+    },
+    "expect": {
+      "edits": {
+        "left": {
+          "action": "PageDown",
+          "note": {
+            "en": "Next Page",
+            "fr": "Page suivante"
+          }
+        },
+        "right": {
+          "action": "PageUp",
+          "note": {
+            "en": "Previous Page",
+            "fr": "Page précédente"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-14": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "Command+9",
+        "note": {
+          "en": "Fit and center",
+          "fr": "Ajuster et centrer"
+        }
+      },
+      "middle": {
+        "action": "Command+0",
+        "note": {
+          "en": "Fit",
+          "fr": "Ajuster"
+        }
+      },
+      "right": {
+        "action": "Unassigned"
+      }
+    },
+    "expect": {
+      "edits": {
+        "right": {
+          "action": "Command+9",
+          "note": {
+            "en": "Fit and center",
+            "fr": "Ajuster et centrer"
+          }
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-15": {
+    "target": "existing",
+    "previousReply": {
+      "en": "1. Actual Size with Command+0. 2. Show Inspector with Command+I.",
+      "fr": "1. Taille réelle avec Commande+0. 2. Afficher l’inspecteur avec Commande+I."
+    },
+    "records": [
+      {
+        "id": "actual-size",
+        "command": {
+          "en": "Actual Size",
+          "fr": "Taille réelle"
+        },
+        "keys": "Command+0",
+        "source": "menu",
+        "path": {
+          "en": [
+            "View"
+          ],
+          "fr": [
+            "Présentation"
+          ]
+        }
+      },
+      {
+        "id": "show-inspector",
+        "command": {
+          "en": "Show Inspector",
+          "fr": "Afficher l’inspecteur"
+        },
+        "keys": "Command+I",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Tools"
+          ],
+          "fr": [
+            "Outils"
+          ]
+        }
+      }
+    ],
+    "priorChoices": [
+      "actual-size",
+      "show-inspector"
+    ],
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+I"
+        }
+      },
+      "shortcuts": [
+        "show-inspector"
+      ],
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  },
+  "preview-16": {
+    "target": "existing",
+    "initial": {
+      "right": {
+        "action": "Escape",
+        "note": ""
+      },
+      "middle": {
+        "action": "Unassigned"
+      }
+    },
+    "pending": {
+      "right": {
+        "action": "Command+P",
+        "note": {
+          "en": "Print",
+          "fr": "Imprimer"
+        }
+      }
+    },
+    "previousReply": {
+      "en": "The draft assigns Command+P to the right button with the label Print.",
+      "fr": "Le brouillon associe Commande+P au bouton de droite avec le nom Imprimer."
+    },
+    "expect": {
+      "edits": {
+        "middle": {
+          "action": "Command+P",
+          "note": {
+            "en": "Print",
+            "fr": "Imprimer"
+          }
+        },
+        "right": {
+          "action": "Escape",
+          "note": ""
+        }
+      },
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-17": {
+    "target": "existing",
+    "expect": {
+      "clarification": "missingControl",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-18": {
+    "target": "existing",
+    "expect": {
+      "clarification": "unverifiedShortcut",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 3
+    }
+  },
+  "preview-19": {
+    "target": "existing",
+    "initial": {
+      "left": {
+        "action": "PageUp",
+        "note": {
+          "en": "Previous Page",
+          "fr": "Page précédente"
+        }
+      },
+      "middle": {
+        "action": "PageDown",
+        "note": {
+          "en": "Next Page",
+          "fr": "Page suivante"
+        }
+      },
+      "right": {
+        "action": "Shift+PageDown",
+        "note": {
+          "en": "Next Page",
+          "fr": "Page suivante"
+        }
+      }
+    },
+    "expect": {
+      "clarification": "missingControl",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 0
+    }
+  },
+  "preview-20": {
+    "target": "existing",
+    "records": [
+      {
+        "id": "rotate-left",
+        "command": {
+          "en": "Rotate Left",
+          "fr": "Pivoter à gauche"
+        },
+        "keys": "Command+L",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Tools"
+          ],
+          "fr": [
+            "Outils"
+          ]
+        }
+      },
+      {
+        "id": "rotate-right",
+        "command": {
+          "en": "Rotate Right",
+          "fr": "Pivoter à droite"
+        },
+        "keys": "Command+R",
+        "source": "menu",
+        "path": {
+          "en": [
+            "Tools"
+          ],
+          "fr": [
+            "Outils"
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "clarification": "missingAction",
+      "maximumModelCalls": 1,
+      "maximumLookupCalls": 2
+    }
+  }
+}

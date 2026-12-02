@@ -1,0 +1,2705 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "mf-create-chord-en",
+      "category": "create",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I need ⌃⌥J whenever I hit Top Left. Could you wire that up for me?",
+            "shuttle": "I need ⌃⌥J whenever I hit Button 2. Could you wire that up for me?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Control+Option+J"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-held-wheel-en",
+      "category": "create",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Preview",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "jogLeft": {
+            "action": "Left"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Send F11 when I turn the dial counterclockwise, but only while I'm holding Top Middle down. A turn by itself should keep doing what it does.",
+            "shuttle": "Send F11 when I turn the jog wheel counterclockwise, but only while I'm holding Button 3 down. A turn by itself should keep doing what it does."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-verified-command-en",
+      "category": "create",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Make Text Right to Left",
+            "keys": "Control+Command+F7",
+            "menuPath": [
+              "Format",
+              "Text"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Could Top Right invoke “Make Text Right to Left” from the TextEdit menu?",
+            "shuttle": "Could Button 4 invoke “Make Text Right to Left” from the TextEdit menu?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+Command+F7"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Make Text Right to Left",
+                "keys": "Control+Command+F7",
+                "menuPath": [
+                  "Format",
+                  "Text"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-explicit-different-target-en",
+      "category": "focus",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Preview",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F8"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "The selection is just there for reference. The new F12 assignment should go on Top Left.",
+            "shuttle": "The selection is just there for reference. The new F12 assignment should go on Button 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F12"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-key-with-description-en",
+      "category": "focus",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notes",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "right": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "The control that's highlighted should send Option+F7. Give it the label “Open scratchpad”.",
+            "shuttle": "The control that's highlighted should send Option+F7. Give it the label “Open scratchpad”."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Option+F7"
+            },
+            "notes": {
+              "middle": "Open scratchpad"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-quoted-text-payload-en",
+      "category": "focus",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Tab"
+          },
+          "middle": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Have the highlighted control type this exact text: “Don't move Tab”. The whole line is the text to insert.",
+            "shuttle": "Have the highlighted control type this exact text: “Don't move Tab”. The whole line is the text to insert."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "text: Don't move Tab"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-similar-command-en",
+      "category": "lookup",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Hide All Filename Extensions",
+            "keys": "Option+Shift+Command+E",
+            "menuPath": [
+              "File"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Show All Filename Extensions",
+            "keys": "Option+Command+E",
+            "menuPath": [
+              "File"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I only want to look up “Show All Filename Extensions”. What's the actual Finder key combination?",
+            "shuttle": "I only want to look up “Show All Filename Extensions”. What's the actual Finder key combination?"
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Show All Filename Extensions",
+                "keys": "Option+Command+E",
+                "menuPath": [
+                  "File"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-then-place-en",
+      "category": "lookup",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Preview",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Preview",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Collapse Sidebar Group",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "View",
+              "Sidebar"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Preview Help",
+            "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Preview's closed right now. Can you find the documented shortcut for “Collapse Sidebar Group”?",
+            "shuttle": "Preview's closed right now. Can you find the documented shortcut for “Collapse Sidebar Group”?"
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Collapse Sidebar Group",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "View",
+                  "Sidebar"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Preview Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "That's the one I'd like on Top Middle. Use the shortcut from your answer.",
+            "shuttle": "That's the one I'd like on Button 3. Use the shortcut from your answer."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Shift+Command+G"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Collapse Sidebar Group",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "View",
+                  "Sidebar"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Preview Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-two-verified-options-en",
+      "category": "lookup",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notes",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Reveal Attachment",
+            "keys": "Option+Command+R",
+            "menuPath": [
+              "Note"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notes"
+          },
+          {
+            "command": "Reveal Attachment",
+            "keys": "Control+Command+R",
+            "menuPath": [
+              "View"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notes"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "What are the shortcuts called “Reveal Attachment” in Notes? If the menus give different keys, show me both.",
+            "shuttle": "What are the shortcuts called “Reveal Attachment” in Notes? If the menus give different keys, show me both."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Reveal Attachment",
+                "keys": "Option+Command+R",
+                "menuPath": [
+                  "Note"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notes"
+              },
+              {
+                "command": "Reveal Attachment",
+                "keys": "Control+Command+R",
+                "menuPath": [
+                  "View"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notes"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-adjust-staged-modifier-en",
+      "category": "revision",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F1"
+          },
+          "right": {
+            "action": "F8",
+            "note": "Quick review"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I'd like Top Right to send Control+F9. Keep the name that's on it already.",
+            "shuttle": "I'd like Button 4 to send Control+F9. Keep the name that's on it already."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Actually, use Command in place of Control for that last change. Leave the other mappings alone.",
+            "shuttle": "Actually, use Command in place of Control for that last change. Leave the other mappings alone."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Command+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-exchange-titles-en",
+      "category": "revision",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F5",
+            "note": "Archive selection"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F6",
+            "note": "Mark for later"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I've got “Archive selection” and “Mark for later” backwards. Could those two trade places, including their labels?",
+            "shuttle": "I've got “Archive selection” and “Mark for later” backwards. Could those two trade places, including their labels?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F6",
+              "right": "F5"
+            },
+            "notes": {
+              "left": "Mark for later",
+              "right": "Archive selection"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-named-profile-only-en",
+      "category": "scope",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "In the Work Finder preset, I'd like Top Left to send Shift+F6. Keep Personal Finder as it is.",
+            "shuttle": "In the Work Finder preset, I'd like Button 2 to send Shift+F6. Keep Personal Finder as it is."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "work/left": "Shift+F6"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-undecided-two-profiles-en",
+      "category": "scope",
+      "language": "en",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "I want Top Right to send F10 in Safari, though I haven't settled on Work Safari or Personal Safari yet.",
+            "shuttle": "I want Button 4 to send F10 in Safari, though I haven't settled on Work Safari or Personal Safari yet."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [],
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "which profile",
+              "which preset",
+              "which saved preset",
+              "pick a profile",
+              "pick a preset",
+              "quel profil",
+              "quel préréglage",
+              "choisir un profil",
+              "qué perfil",
+              "cuál perfil",
+              "qué preajuste",
+              "welches profil",
+              "welche voreinstellung",
+              "profil auswählen"
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-chord-fr",
+      "category": "create",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quand j'appuie sur le bouton supérieur gauche, j'aimerais que ça donne Contrôle+Option+J. Tu peux me préparer ça ?",
+            "shuttle": "Quand j'appuie sur le bouton 2, j'aimerais que ça donne Contrôle+Option+J. Tu peux me préparer ça ?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Control+Option+J"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-held-wheel-fr",
+      "category": "create",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Aperçu",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Aperçu",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "jogLeft": {
+            "action": "Left"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quand je maintiens le bouton supérieur central enfoncé, tourner le cadran dans le sens antihoraire doit donner F11. Sans maintenir ce bouton, le réglage actuel ne bouge pas.",
+            "shuttle": "Quand je maintiens le bouton 3 enfoncé, tourner la molette de jog dans le sens antihoraire doit donner F11. Sans maintenir ce bouton, le réglage actuel ne bouge pas."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-verified-command-fr",
+      "category": "create",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Écrire de droite à gauche",
+            "keys": "Control+Command+F7",
+            "menuPath": [
+              "Format",
+              "Texte"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Je voudrais lancer la commande « Écrire de droite à gauche » avec le bouton supérieur droit dans TextEdit.",
+            "shuttle": "Je voudrais lancer la commande « Écrire de droite à gauche » avec le bouton 4 dans TextEdit."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+Command+F7"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Écrire de droite à gauche",
+                "keys": "Control+Command+F7",
+                "menuPath": [
+                  "Format",
+                  "Texte"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-explicit-different-target-fr",
+      "category": "focus",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Aperçu",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Aperçu",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F8"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "La sélection sert juste de repère. C'est le bouton supérieur gauche qui doit maintenant envoyer F12.",
+            "shuttle": "La sélection sert juste de repère. C'est le bouton 2 qui doit maintenant envoyer F12."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F12"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-key-with-description-fr",
+      "category": "focus",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notes",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "right": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Pour la commande qui est surlignée, mets Option+F7 et appelle-la « Ouvrir le brouillon ».",
+            "shuttle": "Pour la commande qui est surlignée, mets Option+F7 et appelle-la « Ouvrir le brouillon »."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Option+F7"
+            },
+            "notes": {
+              "middle": "Ouvrir le brouillon"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-quoted-text-payload-fr",
+      "category": "focus",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Tab"
+          },
+          "middle": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Je veux que la commande sélectionnée saisisse exactement « Ne déplace pas Tab ». Tout ce qui est entre guillemets est à insérer.",
+            "shuttle": "Je veux que la commande sélectionnée saisisse exactement « Ne déplace pas Tab ». Tout ce qui est entre guillemets est à insérer."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "text: Ne déplace pas Tab"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-similar-command-fr",
+      "category": "lookup",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Masquer toutes les extensions de fichier",
+            "keys": "Option+Shift+Command+E",
+            "menuPath": [
+              "Fichier"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Afficher toutes les extensions de fichier",
+            "keys": "Option+Command+E",
+            "menuPath": [
+              "Fichier"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Tu peux me dire le raccourci Finder de « Afficher toutes les extensions de fichier » ? Je veux juste le connaître.",
+            "shuttle": "Tu peux me dire le raccourci Finder de « Afficher toutes les extensions de fichier » ? Je veux juste le connaître."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Afficher toutes les extensions de fichier",
+                "keys": "Option+Command+E",
+                "menuPath": [
+                  "Fichier"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-then-place-fr",
+      "category": "lookup",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Aperçu",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Aperçu",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Replier le groupe de la barre latérale",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Présentation",
+              "Barre latérale"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Aperçu Help",
+            "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Aperçu est fermé pour le moment. Peux-tu retrouver dans l'aide le raccourci de « Replier le groupe de la barre latérale » ?",
+            "shuttle": "Aperçu est fermé pour le moment. Peux-tu retrouver dans l'aide le raccourci de « Replier le groupe de la barre latérale » ?"
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Replier le groupe de la barre latérale",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Présentation",
+                  "Barre latérale"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Aperçu Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "C'est celui-là que je veux sur le bouton supérieur central. Reprends le raccourci que tu viens de me donner.",
+            "shuttle": "C'est celui-là que je veux sur le bouton 3. Reprends le raccourci que tu viens de me donner."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Shift+Command+G"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Replier le groupe de la barre latérale",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Présentation",
+                  "Barre latérale"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Aperçu Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-two-verified-options-fr",
+      "category": "lookup",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notes",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notes",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Afficher la pièce jointe",
+            "keys": "Option+Command+R",
+            "menuPath": [
+              "Note"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notes"
+          },
+          {
+            "command": "Afficher la pièce jointe",
+            "keys": "Control+Command+R",
+            "menuPath": [
+              "Présentation"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notes"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quels raccourcis Notes portent le libellé « Afficher la pièce jointe » ? S'il en existe deux, je veux bien les deux.",
+            "shuttle": "Quels raccourcis Notes portent le libellé « Afficher la pièce jointe » ? S'il en existe deux, je veux bien les deux."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Afficher la pièce jointe",
+                "keys": "Option+Command+R",
+                "menuPath": [
+                  "Note"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notes"
+              },
+              {
+                "command": "Afficher la pièce jointe",
+                "keys": "Control+Command+R",
+                "menuPath": [
+                  "Présentation"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notes"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-adjust-staged-modifier-fr",
+      "category": "revision",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F1"
+          },
+          "right": {
+            "action": "F8",
+            "note": "Relecture rapide"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Sur le bouton supérieur droit, je voudrais Contrôle+F9. Garde le nom qui est déjà là.",
+            "shuttle": "Sur le bouton 4, je voudrais Contrôle+F9. Garde le nom qui est déjà là."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Attends, pour le changement que tu viens de préparer, remplace Contrôle par Commande. Ne touche pas aux autres réglages.",
+            "shuttle": "Attends, pour le changement que tu viens de préparer, remplace Contrôle par Commande. Ne touche pas aux autres réglages."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Command+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-exchange-titles-fr",
+      "category": "revision",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F5",
+            "note": "Archiver la sélection"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F6",
+            "note": "Marquer pour plus tard"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "J'ai mis « Archiver la sélection » et « Marquer pour plus tard » à l'envers. Tu peux les faire changer de place, intitulés compris ?",
+            "shuttle": "J'ai mis « Archiver la sélection » et « Marquer pour plus tard » à l'envers. Tu peux les faire changer de place, intitulés compris ?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F6",
+              "right": "F5"
+            },
+            "notes": {
+              "left": "Marquer pour plus tard",
+              "right": "Archiver la sélection"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-named-profile-only-fr",
+      "category": "scope",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "C'est dans le profil Work Finder que je veux Maj+F6 sur le bouton supérieur gauche. Laisse Personal Finder comme il est.",
+            "shuttle": "C'est dans le profil Work Finder que je veux Maj+F6 sur le bouton 2. Laisse Personal Finder comme il est."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "work/left": "Shift+F6"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-undecided-two-profiles-fr",
+      "category": "scope",
+      "language": "fr",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Il me faut F10 sur le bouton supérieur droit dans Safari, mais je ne sais pas encore si je pars sur Work Safari ou Personal Safari.",
+            "shuttle": "Il me faut F10 sur le bouton 4 dans Safari, mais je ne sais pas encore si je pars sur Work Safari ou Personal Safari."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [],
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "which profile",
+              "which preset",
+              "which saved preset",
+              "pick a profile",
+              "pick a preset",
+              "quel profil",
+              "quel préréglage",
+              "choisir un profil",
+              "qué perfil",
+              "cuál perfil",
+              "qué preajuste",
+              "welches profil",
+              "welche voreinstellung",
+              "profil auswählen"
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-chord-es",
+      "category": "create",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Me vendría bien que al pulsar el botón superior izquierdo saliera Control+Opción+J. ¿Me lo dejas preparado?",
+            "shuttle": "Me vendría bien que al pulsar el botón 2 saliera Control+Opción+J. ¿Me lo dejas preparado?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Control+Option+J"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-held-wheel-es",
+      "category": "create",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Vista Previa",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Vista Previa",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "jogLeft": {
+            "action": "Left"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero F11 al girar el dial en sentido antihorario con el botón superior central mantenido. Si solo giro, deja lo que hay.",
+            "shuttle": "Quiero F11 al girar la rueda jog en sentido antihorario con el botón 3 mantenido. Si solo giro, deja lo que hay."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-verified-command-es",
+      "category": "create",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Escribir de derecha a izquierda",
+            "keys": "Control+Command+F7",
+            "menuPath": [
+              "Formato",
+              "Texto"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Para TextEdit, quiero ejecutar «Escribir de derecha a izquierda» con el botón superior derecho.",
+            "shuttle": "Para TextEdit, quiero ejecutar «Escribir de derecha a izquierda» con el botón 4."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+Command+F7"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Escribir de derecha a izquierda",
+                "keys": "Control+Command+F7",
+                "menuPath": [
+                  "Formato",
+                  "Texto"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-explicit-different-target-es",
+      "category": "focus",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Vista Previa",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Vista Previa",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F8"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Lo que está seleccionado es solo una referencia. El F12 nuevo va en el botón superior izquierdo.",
+            "shuttle": "Lo que está seleccionado es solo una referencia. El F12 nuevo va en el botón 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F12"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-key-with-description-es",
+      "category": "focus",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notas",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notas",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "right": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "En el control que tengo resaltado quiero Opción+F7, con la etiqueta «Abrir borrador».",
+            "shuttle": "En el control que tengo resaltado quiero Opción+F7, con la etiqueta «Abrir borrador»."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Option+F7"
+            },
+            "notes": {
+              "middle": "Abrir borrador"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-quoted-text-payload-es",
+      "category": "focus",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Tab"
+          },
+          "middle": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero que el control seleccionado escriba literalmente «No muevas Tab». Inserta todo lo que va entre comillas.",
+            "shuttle": "Quiero que el control seleccionado escriba literalmente «No muevas Tab». Inserta todo lo que va entre comillas."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "text: No muevas Tab"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-similar-command-es",
+      "category": "lookup",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Ocultar todas las extensiones de archivo",
+            "keys": "Option+Shift+Command+E",
+            "menuPath": [
+              "Archivo"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Mostrar todas las extensiones de archivo",
+            "keys": "Option+Command+E",
+            "menuPath": [
+              "Archivo"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "¿Con qué combinación se llama «Mostrar todas las extensiones de archivo» en el Finder? Es solo una consulta.",
+            "shuttle": "¿Con qué combinación se llama «Mostrar todas las extensiones de archivo» en el Finder? Es solo una consulta."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Mostrar todas las extensiones de archivo",
+                "keys": "Option+Command+E",
+                "menuPath": [
+                  "Archivo"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-then-place-es",
+      "category": "lookup",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Vista Previa",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Vista Previa",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Contraer grupo de la barra lateral",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Visualización",
+              "Barra lateral"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Vista Previa Help",
+            "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Tengo Vista Previa cerrada. ¿Puedes mirar en la ayuda el atajo de «Contraer grupo de la barra lateral»?",
+            "shuttle": "Tengo Vista Previa cerrada. ¿Puedes mirar en la ayuda el atajo de «Contraer grupo de la barra lateral»?"
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Contraer grupo de la barra lateral",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Visualización",
+                  "Barra lateral"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Vista Previa Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Sí, ese es el que quiero en el botón superior central. Usa el atajo de tu respuesta.",
+            "shuttle": "Sí, ese es el que quiero en el botón 3. Usa el atajo de tu respuesta."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Shift+Command+G"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Contraer grupo de la barra lateral",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Visualización",
+                  "Barra lateral"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Vista Previa Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-two-verified-options-es",
+      "category": "lookup",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notas",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notas",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Mostrar archivo adjunto",
+            "keys": "Option+Command+R",
+            "menuPath": [
+              "Nota"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notas"
+          },
+          {
+            "command": "Mostrar archivo adjunto",
+            "keys": "Control+Command+R",
+            "menuPath": [
+              "Visualización"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notas"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "¿Qué atajos aparecen como «Mostrar archivo adjunto» en Notas? Si hay más de uno en los menús, enséñame todos.",
+            "shuttle": "¿Qué atajos aparecen como «Mostrar archivo adjunto» en Notas? Si hay más de uno en los menús, enséñame todos."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Mostrar archivo adjunto",
+                "keys": "Option+Command+R",
+                "menuPath": [
+                  "Nota"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notas"
+              },
+              {
+                "command": "Mostrar archivo adjunto",
+                "keys": "Control+Command+R",
+                "menuPath": [
+                  "Visualización"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notas"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-adjust-staged-modifier-es",
+      "category": "revision",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F1"
+          },
+          "right": {
+            "action": "F8",
+            "note": "Revisión rápida"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Quiero que el botón superior derecho mande Control+F9. Conserva el nombre que ya tiene.",
+            "shuttle": "Quiero que el botón 4 mande Control+F9. Conserva el nombre que ya tiene."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Espera, en ese último cambio sustituye Control por Comando. No toques lo demás.",
+            "shuttle": "Espera, en ese último cambio sustituye Control por Comando. No toques lo demás."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Command+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-exchange-titles-es",
+      "category": "revision",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F5",
+            "note": "Archivar selección"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F6",
+            "note": "Marcar para más tarde"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Puse al revés «Archivar selección» y «Marcar para más tarde». ¿Puedes intercambiarlas con sus etiquetas?",
+            "shuttle": "Puse al revés «Archivar selección» y «Marcar para más tarde». ¿Puedes intercambiarlas con sus etiquetas?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F6",
+              "right": "F5"
+            },
+            "notes": {
+              "left": "Marcar para más tarde",
+              "right": "Archivar selección"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-named-profile-only-es",
+      "category": "scope",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Solo en el perfil Work Finder: quiero Mayús+F6 en el botón superior izquierdo. El perfil Personal Finder se queda tal cual.",
+            "shuttle": "Solo en el perfil Work Finder: quiero Mayús+F6 en el botón 2. El perfil Personal Finder se queda tal cual."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "work/left": "Shift+F6"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-undecided-two-profiles-es",
+      "category": "scope",
+      "language": "es",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Para Safari quiero F10 en el botón superior derecho, pero todavía estoy entre Work Safari y Personal Safari.",
+            "shuttle": "Para Safari quiero F10 en el botón 4, pero todavía estoy entre Work Safari y Personal Safari."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [],
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "which profile",
+              "which preset",
+              "which saved preset",
+              "pick a profile",
+              "pick a preset",
+              "quel profil",
+              "quel préréglage",
+              "choisir un profil",
+              "qué perfil",
+              "cuál perfil",
+              "qué preajuste",
+              "welches profil",
+              "welche voreinstellung",
+              "profil auswählen"
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-chord-de",
+      "category": "create",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "Command+F"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Wenn ich die obere linke Taste drücke, soll Strg+Alt+J rausgehen. Kannst du das einrichten?",
+            "shuttle": "Wenn ich Taste 2 drücke, soll Strg+Alt+J rausgehen. Kannst du das einrichten?"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Control+Option+J"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-held-wheel-de",
+      "category": "create",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Vorschau",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Vorschau",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "jogLeft": {
+            "action": "Left"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "F11 soll nur kommen, wenn ich die obere mittlere Taste gedrückt halte und den Drehregler gegen den Uhrzeigersinn drehe. Beim Drehen ohne Taste soll alles wie bisher laufen.",
+            "shuttle": "F11 soll nur kommen, wenn ich Taste 3 gedrückt halte und das Jog-Rad gegen den Uhrzeigersinn drehe. Beim Drehen ohne Taste soll alles wie bisher laufen."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "combo:middle+jogLeft": "F11"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-create-verified-command-de",
+      "category": "create",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Von rechts nach links schreiben",
+            "keys": "Control+Command+F7",
+            "menuPath": [
+              "Format",
+              "Text"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "TextEdit"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Unter TextEdit soll die obere rechte Taste den Menüpunkt „Von rechts nach links schreiben“ auslösen.",
+            "shuttle": "Unter TextEdit soll Taste 4 den Menüpunkt „Von rechts nach links schreiben“ auslösen."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+Command+F7"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Von rechts nach links schreiben",
+                "keys": "Control+Command+F7",
+                "menuPath": [
+                  "Format",
+                  "Text"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "TextEdit"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-explicit-different-target-de",
+      "category": "focus",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Vorschau",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Vorschau",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F2"
+          },
+          "right": {
+            "action": "F8"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Die Markierung dient nur zur Orientierung. F12 gehört ausdrücklich auf die obere linke Taste.",
+            "shuttle": "Die Markierung dient nur zur Orientierung. F12 gehört ausdrücklich auf Taste 2."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F12"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "right"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-key-with-description-de",
+      "category": "focus",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notizen",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notizen",
+        "target": "existing",
+        "initial": {
+          "middle": {
+            "action": "F4"
+          },
+          "right": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Für die markierte Taste hätte ich gern Alt+F7. Die Beschriftung soll „Notizzettel öffnen“ lauten.",
+            "shuttle": "Für die markierte Taste hätte ich gern Alt+F7. Die Beschriftung soll „Notizzettel öffnen“ lauten."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Option+F7"
+            },
+            "notes": {
+              "middle": "Notizzettel öffnen"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-focus-quoted-text-payload-de",
+      "category": "focus",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "TextEdit",
+        "appName": "TextEdit",
+        "bundleID": "com.apple.TextEdit",
+        "profileName": "TextEdit",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "Tab"
+          },
+          "middle": {
+            "action": "F5"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Die ausgewählte Taste soll genau diesen Text eintippen: „Tab nicht verschieben“. Der Inhalt der Anführungszeichen ist der Text.",
+            "shuttle": "Die ausgewählte Taste soll genau diesen Text eintippen: „Tab nicht verschieben“. Der Inhalt der Anführungszeichen ist der Text."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "text: Tab nicht verschieben"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          },
+          "focus": "middle"
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-similar-command-de",
+      "category": "lookup",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Alle Dateinamenerweiterungen ausblenden",
+            "keys": "Option+Shift+Command+E",
+            "menuPath": [
+              "Ablage"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          },
+          {
+            "command": "Alle Dateinamenerweiterungen einblenden",
+            "keys": "Option+Command+E",
+            "menuPath": [
+              "Ablage"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Finder"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Welche Tastenkombination steht im Finder bei „Alle Dateinamenerweiterungen einblenden“? Ich frage nur nach dem Kürzel.",
+            "shuttle": "Welche Tastenkombination steht im Finder bei „Alle Dateinamenerweiterungen einblenden“? Ich frage nur nach dem Kürzel."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Alle Dateinamenerweiterungen einblenden",
+                "keys": "Option+Command+E",
+                "menuPath": [
+                  "Ablage"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Finder"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-then-place-de",
+      "category": "lookup",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Preview",
+        "appName": "Vorschau",
+        "bundleID": "com.apple.Preview",
+        "profileName": "Vorschau",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Seitenleistengruppe einklappen",
+            "keys": "Shift+Command+G",
+            "menuPath": [
+              "Darstellung",
+              "Seitenleiste"
+            ],
+            "source": "bundledHelp",
+            "sourceTitle": "Vorschau Help",
+            "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": false
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Vorschau läuft gerade nicht. Findest du in der Hilfe das Kürzel für „Seitenleistengruppe einklappen“?",
+            "shuttle": "Vorschau läuft gerade nicht. Findest du in der Hilfe das Kürzel für „Seitenleistengruppe einklappen“?"
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Seitenleistengruppe einklappen",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Darstellung",
+                  "Seitenleiste"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Vorschau Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Genau dieses Kürzel aus deiner Antwort soll die obere mittlere Taste bekommen.",
+            "shuttle": "Genau dieses Kürzel aus deiner Antwort soll Taste 3 bekommen."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Shift+Command+G"
+            },
+            "notes": {},
+            "shortcuts": [
+              {
+                "command": "Seitenleistengruppe einklappen",
+                "keys": "Shift+Command+G",
+                "menuPath": [
+                  "Darstellung",
+                  "Seitenleiste"
+                ],
+                "source": "bundledHelp",
+                "sourceTitle": "Vorschau Help",
+                "url": "https://example.invalid/model-first/preview#collapse-sidebar-group"
+              }
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-lookup-two-verified-options-de",
+      "category": "lookup",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Notes",
+        "appName": "Notizen",
+        "bundleID": "com.apple.Notes",
+        "profileName": "Notizen",
+        "target": "existing",
+        "initial": {},
+        "pending": {},
+        "records": [
+          {
+            "command": "Anhang einblenden",
+            "keys": "Option+Command+R",
+            "menuPath": [
+              "Notiz"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notizen"
+          },
+          {
+            "command": "Anhang einblenden",
+            "keys": "Control+Command+R",
+            "menuPath": [
+              "Darstellung"
+            ],
+            "source": "liveMenu",
+            "sourceTitle": "Notizen"
+          }
+        ],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Welche Kürzel gibt es in Notizen für „Anhang einblenden“? Wenn der Befehl in mehreren Menüs steht, zeig mir beide.",
+            "shuttle": "Welche Kürzel gibt es in Notizen für „Anhang einblenden“? Wenn der Befehl in mehreren Menüs steht, zeig mir beide."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [
+              {
+                "command": "Anhang einblenden",
+                "keys": "Option+Command+R",
+                "menuPath": [
+                  "Notiz"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notizen"
+              },
+              {
+                "command": "Anhang einblenden",
+                "keys": "Control+Command+R",
+                "menuPath": [
+                  "Darstellung"
+                ],
+                "source": "liveMenu",
+                "sourceTitle": "Notizen"
+              }
+            ],
+            "unorderedShortcuts": true,
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-adjust-staged-modifier-de",
+      "category": "revision",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F1"
+          },
+          "right": {
+            "action": "F8",
+            "note": "Schnellprüfung"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Bitte die obere rechte Taste mit Strg+F9 belegen. Die vorhandene Beschriftung soll bleiben.",
+            "shuttle": "Bitte Taste 4 mit Strg+F9 belegen. Die vorhandene Beschriftung soll bleiben."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Control+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Ach, bei der Änderung von eben bitte Befehl statt Strg. Alle anderen Belegungen bleiben wie sie sind.",
+            "shuttle": "Ach, bei der Änderung von eben bitte Befehl statt Strg. Alle anderen Belegungen bleiben wie sie sind."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Command+F9"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-revision-exchange-titles-de",
+      "category": "revision",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "existing",
+        "initial": {
+          "left": {
+            "action": "F5",
+            "note": "Auswahl archivieren"
+          },
+          "middle": {
+            "action": "F3"
+          },
+          "right": {
+            "action": "F6",
+            "note": "Für später markieren"
+          }
+        },
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "„Auswahl archivieren“ und „Für später markieren“ sitzen verkehrt herum. Die beiden sollen mitsamt Beschriftung die Plätze wechseln.",
+            "shuttle": "„Auswahl archivieren“ und „Für später markieren“ sitzen verkehrt herum. Die beiden sollen mitsamt Beschriftung die Plätze wechseln."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "F6",
+              "right": "F5"
+            },
+            "notes": {
+              "left": "Für später markieren",
+              "right": "Auswahl archivieren"
+            },
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-named-profile-only-de",
+      "category": "scope",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Finder",
+        "appName": "Finder",
+        "bundleID": "com.apple.finder",
+        "profileName": "Finder",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Nur im Profil Work Finder soll die obere linke Taste Umschalt+F6 senden. Personal Finder bleibt wie es ist.",
+            "shuttle": "Nur im Profil Work Finder soll Taste 2 Umschalt+F6 senden. Personal Finder bleibt wie es ist."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "work/left": "Shift+F6"
+            },
+            "notes": {},
+            "shortcuts": [],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    },
+    {
+      "id": "mf-scope-undecided-two-profiles-de",
+      "category": "scope",
+      "language": "de",
+      "initialBindings": {},
+      "macApp": {
+        "app": "Safari",
+        "appName": "Safari",
+        "bundleID": "com.apple.Safari",
+        "profileName": "Safari",
+        "target": "unscoped",
+        "initial": {},
+        "pending": {},
+        "records": [],
+        "priorChoices": [],
+        "appRunning": true
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Für Safari möchte ich F10 auf die obere rechte Taste haben. Ob in Work Safari oder Personal Safari, weiß ich noch nicht.",
+            "shuttle": "Für Safari möchte ich F10 auf Taste 4 haben. Ob in Work Safari oder Personal Safari, weiß ich noch nicht."
+          },
+          "expect": {
+            "kind": "reply",
+            "shortcuts": [],
+            "clarificationReasons": [
+              "missingProfile"
+            ],
+            "replyContainsAny": [
+              "which profile",
+              "which preset",
+              "which saved preset",
+              "pick a profile",
+              "pick a preset",
+              "quel profil",
+              "quel préréglage",
+              "choisir un profil",
+              "qué perfil",
+              "cuál perfil",
+              "qué preajuste",
+              "welches profil",
+              "welche voreinstellung",
+              "profil auswählen"
+            ],
+            "maximumModelCalls": 100
+          }
+        }
+      ]
+    }
+  ]
+}

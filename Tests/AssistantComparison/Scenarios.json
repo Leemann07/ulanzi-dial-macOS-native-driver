@@ -1,0 +1,466 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "explicit-save",
+      "category": "baseline",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Map Top Left to Command+S.",
+            "shuttle": "Map Button 2 to Command+S."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Command+S"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "explicit-turns",
+      "category": "baseline",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Make clockwise send Right Arrow and counterclockwise send Left Arrow.",
+            "shuttle": "Make jog clockwise send Right Arrow and jog counterclockwise send Left Arrow."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "jogLeft": "Left",
+              "jogRight": "Right"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "misspelled-middle",
+      "category": "shorthand",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "tp midle cmand+s pls",
+            "shuttle": "buton 3 cmand+s pls"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Command+S"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abbreviated-control",
+      "category": "shorthand",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "top rt esc, thats it",
+            "shuttle": "btn 4 esc, thats it"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Escape"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "focused-key-and-label",
+      "category": "focused",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "focus": "right",
+          "prompt": {
+            "dial": "this one — F11, call it Jump",
+            "shuttle": "this one — F11, call it Jump"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "F11"
+            },
+            "notes": {
+              "right": "Jump"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange-outer-buttons",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Trade whatever Top Left and Top Right are doing. Leave the middle one alone.",
+            "shuttle": "Trade whatever Buttons 2 and 4 are doing. Leave Button 3 alone."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Command+V",
+              "right": "Command+Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "copy-existing-action",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "What Top Left does, let Top Middle do that too pls",
+            "shuttle": "What button 2 does, let 3 do that too pls"
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "middle": "Command+Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "move-existing-action",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Top Left's job belongs in Top Middle. Clear the old button after moving it.",
+            "shuttle": "Button 2's job belongs on Button 3. Clear the old button after moving it."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Unassigned",
+              "middle": "Command+Z"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "exchange-directional-pairs",
+      "category": "transfer",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "The turn directions and the two outer top buttons need to trade jobs. Counterclockwise goes with Top Left, clockwise goes with Top Right.",
+            "shuttle": "The jog directions and Buttons 2 and 4 need to trade jobs. Jog left goes with Button 2, jog right goes with Button 4."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Home",
+              "right": "End",
+              "jogLeft": "Command+Z",
+              "jogRight": "Command+V"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "unspecified-button",
+      "category": "ambiguous",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "make the button hit Escape",
+            "shuttle": "make the button hit Escape"
+          },
+          "expect": {
+            "kind": "reply",
+            "clarificationReason": "missingControl",
+            "replyContainsAny": [
+              "which button",
+              "which control",
+              "select a button",
+              "select a control",
+              "what button"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "unspecified-action",
+      "category": "ambiguous",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "give Top Left a different shortcut",
+            "shuttle": "give Button 2 a different shortcut"
+          },
+          "expect": {
+            "kind": "reply",
+            "clarificationReason": "missingAction",
+            "replyContainsAny": [
+              "which shortcut",
+              "what shortcut",
+              "which key",
+              "what key",
+              "key combination"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "french-space",
+      "category": "multilingual",
+      "language": "fr",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Mets la touche espace sur le bouton en haut à gauche, juste celui-là.",
+            "shuttle": "Mets la touche espace sur le bouton 2, juste celui-là."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Space"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "german-copy",
+      "category": "multilingual",
+      "language": "de",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Was die obere mittlere Taste macht, soll rechts oben auch gehen. Mitte so lassen.",
+            "shuttle": "Was Taste 3 macht, soll auf Taste 4 auch gehen. 3 so lassen."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Command+C"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "spanish-direction",
+      "category": "multilingual",
+      "language": "es",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "El giro a la izq. con F8. El otro sentido déjalo como está.",
+            "shuttle": "El jog a la izq. con F8. El otro sentido déjalo como está."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "jogLeft": "F8"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "french-follow-up",
+      "category": "follow-up",
+      "language": "en+fr",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Map Top Left to Command+S.",
+            "shuttle": "Map Button 2 to Command+S."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "left": "Command+S"
+            }
+          }
+        },
+        {
+          "prompt": {
+            "dial": "En fait, aussi celui de droite en haut. Même touche, garde le premier.",
+            "shuttle": "En fait, aussi le bouton 4. Même touche, garde le premier."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "right": "Command+S"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "change-direction-in-follow-up",
+      "category": "follow-up",
+      "language": "en",
+      "initialBindings": {
+        "left": "Command+Z",
+        "middle": "Command+C",
+        "right": "Command+V",
+        "jogLeft": "Home",
+        "jogRight": "End"
+      },
+      "turns": [
+        {
+          "prompt": {
+            "dial": "Make a clockwise turn send F6.",
+            "shuttle": "Make jog right send F6."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "jogRight": "F6"
+            }
+          }
+        },
+        {
+          "prompt": {
+            "dial": "Nah, the other direction instead. Put the first back as it was.",
+            "shuttle": "Nah, the other direction instead. Put the first back as it was."
+          },
+          "expect": {
+            "kind": "draft",
+            "changed": {
+              "jogLeft": "F6",
+              "jogRight": "End"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
