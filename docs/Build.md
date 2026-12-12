@@ -38,7 +38,7 @@ Build both apps, package them with the included `hdiutil` script, then stage the
 
 The website builds to `build/site/` and links to the architecture-specific disk images it finds in `build/distribution/`. You can pass different output and distribution directories to `build-site.sh` in that order.
 
-GitHub Actions uploads **Dial-OSS-Apple-silicon**, **Dial-OSS-Intel**, and **Dial-OSS-Website** as artifacts. To deploy GitHub Pages from `main` in the project repository, run **Build macOS** manually with `publish_pages` enabled. [Build workflow](../.github/workflows/build-macos.yml)
+GitHub Actions uploads **Dial-OSS-Apple-silicon**, **Dial-OSS-Intel**, and **Dial-OSS-Website** as artifacts. Successful **Build macOS** runs on `main` in the official repository automatically publish the site and both installers to GitHub Pages. [Build workflow](../.github/workflows/build-macos.yml)
 
 ## Refresh screenshots and bundled Help
 

@@ -5,10 +5,6 @@ on:
   pull_request:
   workflow_dispatch:
     inputs:
-      publish_pages:
-        description: Publish the site to GitHub Pages
-        type: boolean
-        default: false
       refresh_screenshots:
         description: Capture Settings screenshot previews
         type: boolean
@@ -123,14 +119,14 @@ jobs:
           if-no-files-found: error
 
       - name: Upload GitHub Pages site
-        if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.repository == 'clementmouchet/ulanzi-dial-macOS-native-driver' && github.ref == 'refs/heads/main'
+        if: github.repository == 'clementmouchet/ulanzi-dial-macOS-native-driver' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
         with:
           path: build/site
 
   deploy:
     name: Publish GitHub Pages
-    if: github.event_name == 'workflow_dispatch' && inputs.publish_pages && github.repository == 'clementmouchet/ulanzi-dial-macOS-native-driver' && github.ref == 'refs/heads/main'
+    if: github.repository == 'clementmouchet/ulanzi-dial-macOS-native-driver' && github.ref == 'refs/heads/main'
     needs: site
     runs-on: ubuntu-latest
     concurrency:
