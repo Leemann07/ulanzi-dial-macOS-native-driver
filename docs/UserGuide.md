@@ -29,6 +29,8 @@ Choose **Set Up Later** to keep editing mappings and seeing live input. Open the
 
 Use the **Control** picker at the top of the editor on the right to select a control from **Left Side**, **Top**, **Right Side**, or **Dial**. In **Diagram**, select a button or the dial directly, or choose **Left** or **Right** in the **Turn** and **Press and Turn** rows. **List** shows all 12 controls and their current assignments in the same four groups.
 
+![In the Premiere Pro profile, the inspector shows a clockwise turn mapped to Right Arrow to advance one frame.](../site/images/dial-oss-settings.png)
+
 | Action | How to set it |
 | --- | --- |
 | Keyboard Shortcut | Record a chord, toggle modifiers individually, or pick a special key from the keyboard menu. A shortcut starts sending events after you assign its key. |
@@ -47,6 +49,8 @@ Use the **Control** picker at the top of the editor on the right to select a con
 **All Applications** applies when the foreground app has no override. By default, **Turn Counterclockwise** scrolls up and **Turn Clockwise** scrolls down. Choose **Restore Default** to reset one fallback mapping.
 
 Choose **Preview** beside **Diagram** to see the current profile’s physical button assignments around the D100H. Wheel mappings, combinations, and configured button triggers appear below the same diagram. Scroll the lists to see Virtual Shuttle zones and configured transitions. Select a row to highlight its controls on the device. Live input highlights the controls the D100H reports.
+
+![The Premiere Pro Preview shows button descriptions around the dial, with wheel mappings and combinations below.](../site/images/dial-oss-profile-preview.png)
 
 Add a **Description** to show it alongside the action in List. Use the modifier buttons on a click or scroll mapping to send that action with Control, Option, Shift, or Command. Use **Repetition** on a physical button to hold a shortcut until release, pick a repeat rate, or enter a custom interval. The D100H reports the dial click when you release it. Use a top or side button for an action that should stay held.
 
@@ -87,6 +91,8 @@ Enable **Driver Settings → Profile Switching → Show profile switch overlay**
 3. Use **Add Group** to define another sequence. Each activation runs one group, then advances to the next group for the following activation.
 4. Choose **Done**. In a control’s editor, choose **Run Macro** and select your macro.
 
+![A Premiere Pro macro goes to the previous edit, advances two frames using a repeat count of 2, and adds a marker.](../site/images/dial-oss-macros.png)
+
 A pending macro stops when a new macro starts, the frontmost app changes, or the device disconnects.
 
 ## Combinations
@@ -98,6 +104,8 @@ For one-handed use, choose neighboring top buttons or hold a side button with yo
 - **Premiere Pro.** Press **Top Left + Top Middle** to add a marker (`M`). [Premiere shortcuts](https://helpx.adobe.com/premiere/desktop/get-started/keyboard-shortcuts/default-keyboard-shortcuts.html)
 - **After Effects.** Hold **Upper Left** and turn counterclockwise for the previous frame (`Page Up`) or clockwise for the next frame (`Page Down`). With the same button held, use a dial click to start or stop the preview (`Space`). [After Effects shortcuts](https://helpx.adobe.com/after-effects/desktop/get-started/keyboard-shortcuts/keyboard-shortcuts-reference.html)
 - **Lightroom Classic.** With a local adjustment brush active, hold **Lower Left** and turn the dial. Turn counterclockwise for a smaller brush (`[`) or clockwise for a larger brush (`]`). [Lightroom Classic shortcuts](https://helpx.adobe.com/lightroom-classic/desktop/introduction-to-lightroom-classic/keyboard-shortcuts.html)
+
+![The After Effects combination editor shows Upper Left plus a clockwise turn assigned to Page Down.](../site/images/dial-oss-combinations.png)
 
 With the D100H connected, choose **Record Combination…**. Hold the buttons together and release one to record a button combination. To include the dial, keep the buttons held while you click, turn, or press and turn it. The dial itself can act as a held input only while turning.
 
@@ -127,6 +135,8 @@ With a Virtual Shuttle trigger enabled for the selected profile, open **Diagram*
 In **Diagram**, click a blue marker along the top of the dial or a position on the shuttle track to edit its mapping. Select **All Applications** to edit mappings shared by profiles.
 
 To map a transition, click a directional arrow between positions on the track. You can also choose a transition from the inspector’s **Control** menu or expand **Shuttle Transitions** in **List**. Set **From** and **To** to any two different positions. Click **Swap** to reverse the direction.
+
+![The Virtual Shuttle track highlights Right 2 to Right 3. The inspector maps that transition to L to speed up playback in Premiere Pro.](../site/images/dial-oss-virtual-shuttle.png)
 
 Zones can run once on entry, repeat, scroll smoothly, or hold modifier keys. A longer transition such as **Center → Right 3** can fire as you turn through the intervening zones. Keep turning in the same direction with no more than half a second between detents. A pause or a reversal starts a new sweep. If several assigned transitions end at the same position, the longest matching transition runs at that detent.
 
@@ -163,6 +173,8 @@ Dial OSS converts shortcuts, text, multimedia, HTTP and HTTPS websites, and acti
 
 On ShuttlePRO v1 and v2, Buttons **6**, **7**, and **8** map to **Top Left**, **Top Middle**, and **Top Right**. Assigned actions on Buttons 1 and 4 appear under **Skipped** in the review.
 
+![The Premiere Pro import preview shows ShuttlePRO v2 Buttons 6 and 8 mapping to D100H Top Left and Top Right, with notes to the left of the mapping rows.](../site/images/dial-oss-shuttle-import.png)
+
 The import carries over assigned combinations of mapped buttons and combinations of mapped buttons with a jog turn. The review flags combinations with other inputs that the D100H cannot reproduce.
 
 The **Shuttle Ring** picker defaults to **Virtual Shuttle · Click Dial to Toggle**. It preserves separate ring zones and transitions and uses **Dial Click** to toggle Virtual Shuttle in each profile with imported ring mappings. Zones keep their repeat intervals, smooth scrolling, and held shortcuts when supported. Center and transitions keep explicitly configured finite repeats. The review shows any timing adjustments.
@@ -175,9 +187,11 @@ To migrate an official Contour `.shuttleSettings` or `.contourmmcfgm` file, impo
 
 1. Select a profile and open **Preview**. Use the sparkle button to show the Agents and Apple Intelligence sidebar. **Settings Files → Agents and Apple Intelligence…** opens the same workspace.
 2. Keep the current profile or choose **New Profile**. Use **Start With** to select **Blank Preset** or **Inherit All Applications**. Choose an application or enter a name for a manual profile.
-3. Describe a mapping and click **Send**. You can use an example from the empty conversation or click a control in Preview and refer to it as “this control”. For a Premiere Pro profile, ask for Top Left and Top Right to mark in and out points. Keep the target app running for live menu lookup. Dial OSS can also check the app’s installed Help.
+3. Describe a mapping and click **Send**. You can use an example from the empty conversation or click a control in Preview and refer to it as “this control”. For a Premiere Pro profile, try “Set Top Right to M and label it Add marker.” Keep the target app running for live menu lookup. Dial OSS can also check the app’s installed Help.
 4. Follow **Drafting steps** to see which sources Dial OSS checks and what it finds. Review proposed mappings on the diagram beside the conversation. Expand **Proposed Changes** for before-and-after details and shortcut sources. Send a follow-up to refine the same draft.
 5. Choose **Apply Draft** to save the changes as one undoable edit, or **Discard Draft** to return the diagram to the saved mappings. Use **Start Over** to clear the conversation and pick a new destination.
+
+![The Add marker draft highlights Top Right on the Premiere Pro diagram beside the Apple Intelligence conversation.](../site/images/dial-oss-apple-intelligence.png)
 
 On an application profile, ask “What shortcuts does this app have?” to see verified commands, keys, and sources in the conversation. You can refer to an option by number in a follow-up, such as “Option 2 on Top Left.” Dial OSS checks that the listed shortcut still matches before staging it. To update a selected control while keeping its description, ask “F7 on that selected button instead. Keep the label.”
 
