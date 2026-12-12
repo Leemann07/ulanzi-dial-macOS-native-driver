@@ -1,6 +1,6 @@
 # Dial OSS for macOS
 
-Dial OSS is a native macOS app and Bluetooth driver for the Ulanzi D100H. Map the buttons and dial to shortcuts, scrolling, macros, and system controls, with different mappings for each app.
+Dial OSS[^oss] is a native macOS app and Bluetooth driver for the Ulanzi D100H. Map the buttons and dial to shortcuts, scrolling, macros, and system controls, with different mappings for each app.
 
 [Download Dial OSS](https://clementmouchet.github.io/ulanzi-dial-macOS-native-driver/) · [User guide](docs/UserGuide.md)
 
@@ -36,3 +36,5 @@ You can also download **Dial-OSS-Apple-silicon** or **Dial-OSS-Intel** from **Ar
 - [MCP tool reference](docs/MCPTools.md)
 
 Dial OSS is an independent project by Clément Mouchet, unaffiliated with Ulanzi. [MIT License](LICENSE)
+
+[^oss]: OSS stands for **Open Source Software**.
