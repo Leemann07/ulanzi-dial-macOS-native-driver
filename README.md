@@ -6,7 +6,7 @@ Dial OSS[^oss] is a native macOS app and Bluetooth driver for the Ulanzi D100H. 
 
 ## Install and use
 
-You need an Apple silicon or Intel Mac running **macOS 15 Sequoia or later** and a **Ulanzi D100H** using Bluetooth. Physical-device testing is pending. [Device compatibility](docs/Compatibility.md)
+You need an Apple silicon or Intel Mac running **macOS 15 Sequoia or later** and a **Ulanzi D100H** using Bluetooth. [Device compatibility](docs/Compatibility.md)
 
 1. Open **Apple menu → About This Mac**. Download the **Apple silicon** DMG if you see an Apple **Chip**, or the **Intel** DMG if you see an Intel **Processor**.
 2. Open the DMG and drag **Dial OSS** into **Applications**.

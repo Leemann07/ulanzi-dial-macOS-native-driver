@@ -153,7 +153,6 @@ button { color: inherit; font: inherit; }
   list-style: none;
 }
 .compatibility li::before { margin-inline-end: 0.28rem; color: var(--accent); content: "✓"; }
-.testing-note { margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; }
 
 .feature-showcase {
   min-width: 0;

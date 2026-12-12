@@ -9,7 +9,7 @@ Dial OSS requires macOS 15 Sequoia or later. Separate installers are available f
 | Standard | Bluetooth Low Energy. The USB-C port is for charging. |
 | Dual-Mode | Bluetooth Low Energy. Disconnect the USB cable to use Bluetooth because the wired connection takes priority. |
 
-The Bluetooth implementation follows the protocol captured on firmware 1.3.8.1. Physical-device verification of pairing, all 12 inputs, reconnection, and action delivery is pending. [Ulanzi D100H specifications](https://www.ulanzi.com/products/d100h-dial-creative-controller-i003) · [D100H protocol notes](https://github.com/kriomant/ulanzi-d100h/blob/main/PROTOCOL.md) · [Connected-device test procedure](Build.md#test-connected-devices)
+Dial OSS has been tested with a physical D100H over Bluetooth. The implementation follows the protocol captured on firmware 1.3.8.1. [Ulanzi D100H specifications](https://www.ulanzi.com/products/d100h-dial-creative-controller-i003) · [D100H protocol notes](https://github.com/kriomant/ulanzi-d100h/blob/main/PROTOCOL.md) · [Connected-device test procedure](Build.md#test-connected-devices)
 
 ## Settings files
 
