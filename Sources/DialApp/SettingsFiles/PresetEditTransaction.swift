@@ -751,10 +751,12 @@ struct PresetEditStorage: Codable {
 extension DialMappings {
     func detachedProfile(copying profileID: String?, name: String, id: String) -> DialProfile {
         let actions = Dictionary(uniqueKeysWithValues: D100HControl.allCases.map { ($0, action(for: $0, profileID: profileID)) })
-        let options = Dictionary(uniqueKeysWithValues: D100HControl.allCases.compactMap { control in
-            let options = options(for: control, profileID: profileID)
-            return options == MappingOptions() ? nil : (control, options)
-        })
+        let options: [D100HControl: MappingOptions] = Dictionary(
+            uniqueKeysWithValues: D100HControl.allCases.compactMap { control in
+                let mappingOptions = self.options(for: control, profileID: profileID)
+                return mappingOptions == MappingOptions() ? nil : (control, mappingOptions)
+            }
+        )
         let combinations = combinationSnapshot(profileID: profileID)
         return DialProfile(application: profile(withID: profileID)?.application, name: name, overrides: actions,
                            options: options.isEmpty ? nil : options, identifier: id, gestures: gestureSnapshot(profileID: profileID),
