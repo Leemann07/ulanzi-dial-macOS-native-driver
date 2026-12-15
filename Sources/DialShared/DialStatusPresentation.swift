@@ -10,8 +10,13 @@ extension D100HStatus {
         case .unsupported: String(localized: "Bluetooth unavailable")
         case .searching: String(localized: "Searching for D100H")
         case .connecting: String(localized: "Connecting to D100H")
-        case .connected: String(localized: "Connected")
+        case .connected: transport == .usb ? String(localized: "Connected · USB") : String(localized: "Connected")
         }
+    }
+
+    var connectionDetail: String {
+        if connection == .connected && transport == .bluetooth { return String(localized: "Connected · Bluetooth") }
+        return connectionTitle
     }
 }
 

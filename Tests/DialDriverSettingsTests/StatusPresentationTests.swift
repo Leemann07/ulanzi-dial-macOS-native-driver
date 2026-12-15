@@ -14,6 +14,10 @@ func testConnectionTitles() throws {
     for (connection, label) in states {
         try expect(D100HStatus(connection: connection).connectionTitle == label, "Show the correct status for \(connection)")
     }
+    let wired = D100HStatus(connection: .connected, transport: .usb)
+    try expectEqual(wired.connectionDetail, "Connected · USB", "Identify the active wired connection")
+    let wireless = D100HStatus(connection: .connected, transport: .bluetooth)
+    try expectEqual(wireless.connectionDetail, "Connected · Bluetooth", "Identify Bluetooth in Driver Settings")
 }
 
 func testMenuBarBattery() throws {

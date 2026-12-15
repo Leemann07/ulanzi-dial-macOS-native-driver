@@ -2,6 +2,7 @@ runTests("Dial driver settings and messaging", [
     ("Preserves driver command names and payloads", testDriverCommandsRoundTrip),
     ("Reads existing and invalid driver requests", testExistingDriverRequests),
     ("Preserves the driver's complete snapshot", testDriverSnapshotRoundTrip),
+    ("Tracks standby and sleep independently and accepts legacy sleep values", testTimerStatus),
     ("Reads snapshots without optional device information", testSparseDriverSnapshot),
     ("Resolves a live turn in snapshots from older drivers", testLegacyDialTurnIndication),
     ("Reads an error reply without a snapshot", testDriverErrorReply),

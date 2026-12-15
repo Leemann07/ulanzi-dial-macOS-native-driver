@@ -98,6 +98,10 @@ private final class DriverDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
             guard runtime.setHaptics(enabled) else {
                 return DriverResponse(snapshot: snapshot, error: String(localized: "The dial isn’t ready to change haptic feedback."))
             }
+        case .setTimer(let timer, let seconds):
+            guard runtime.setTimer(timer, seconds: seconds) else {
+                return DriverResponse(snapshot: snapshot, error: String(localized: "The dial isn’t ready to change this timer."))
+            }
         case .requestAccessibility:
             DispatchQueue.main.async { [weak self] in self?.runtime.requestAccessibility() }
         case .restartForAccessibility:
@@ -223,7 +227,7 @@ private final class DriverDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
             return
         }
 
-        deviceItem.title = "Ulanzi D100H"
+        deviceItem.title = status.transport == .usb ? "Ulanzi D100H · USB" : "Ulanzi D100H"
         let active = runtime.activeProfile
         let name = active.displayName
         let profileName = runtime.manualProfileID != nil

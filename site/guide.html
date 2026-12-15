@@ -45,6 +45,7 @@
           <li><a href="#mcp-setup">MCP setup</a></li>
           <li><a href="#agent-edit-setup">ACP and command-line edits</a></li>
           <li><a href="#undo-and-redo">Undo and redo</a></li>
+          <li><a href="#set-standby-and-sleep-timers">Set standby and sleep timers</a></li>
           <li><a href="#run-at-login">Run at login</a></li>
           <li><a href="#remove-dial-oss">Remove Dial OSS</a></li>
         </ul>
@@ -62,17 +63,17 @@
 
       <section aria-labelledby="connect-the-d100h">
         <h2 id="connect-the-d100h">Connect the D100H</h2>
-        <ol>
-          <li>Quit Ulanzi Studio if it is running. Both apps use the same Bluetooth connection.</li>
-          <li>Power on the D100H. Put it in pairing mode if needed and connect to <strong>Ulanzi Dial</strong> in <strong>System Settings → Bluetooth</strong>.</li>
-          <li>Open Dial OSS and allow Bluetooth access for <strong>Dial OSS Driver</strong> when macOS prompts you.</li>
-          <li>When Dial OSS offers Accessibility setup, choose <strong>Request Access…</strong> and enable <strong>Dial OSS Driver</strong> in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.</li>
-        </ol>
+        <p>Quit Ulanzi Studio and turn on your D100H. Choose a connection for <a href="https://www.ulanzi.com/products/d100h-dial-creative-controller-i003">your model</a>.</p>
+        <ul>
+          <li><strong>USB (Dual-Mode)</strong> — Connect the dial to your Mac with a USB data cable. Open Dial OSS and check for <strong>USB</strong> under <strong>Driver Settings… → Ulanzi D100H → Connection</strong>.</li>
+          <li><strong>Bluetooth (both models)</strong> — Unplug the USB cable on a Dual-Mode dial. Hold the underside device-switch button for about three seconds until the pairing indicator flashes. Select <strong>UlanziDial</strong> in <strong>System Settings → Bluetooth</strong>. Open Dial OSS and allow Bluetooth access for <strong>Dial OSS Driver</strong>.</li>
+        </ul>
+        <p>Dial OSS automatically uses USB when the Dual-Mode dial responds over the cable. Unplug it to resume Bluetooth if the dial is paired with this Mac and Bluetooth is available. The Standard model uses Bluetooth even while charging over USB-C.</p>
+        <p>When Dial OSS offers Accessibility setup, choose <strong>Request Access…</strong> and enable <strong>Dial OSS Driver</strong> in <strong>System Settings → Privacy &amp; Security → Accessibility</strong>.</p>
         <p>If the driver is missing from the list, choose <strong>Copy Driver Folder Path</strong> in the setup sheet. In Accessibility, click <strong>+</strong>, press <strong>Shift–Command–G</strong>, and paste the path. Select <strong>Dial OSS Driver</strong>, click <strong>Open</strong>, then turn it on. If Dial OSS still shows that access is needed, choose <strong>Relaunch After Enabling Access</strong>. Click <strong>Done</strong> once access is enabled.</p>
         <p>You can choose <strong>Set Up Later</strong> and keep editing mappings. To resume, choose <strong>Set Up…</strong> in the warning banner or <strong>Driver Settings… → Set Up Accessibility…</strong>.</p>
         <p>When you upgrade from a version that ran the driver inside Settings, Dial OSS keeps your saved mappings and preferences, including your launch-at-login choice. macOS may ask for Bluetooth and Accessibility access for <strong>Dial OSS Driver</strong>.</p>
-        <p>Dial OSS connects over Bluetooth. On the <a href="https://www.ulanzi.com/products/d100h-dial-creative-controller-i003">Dual-Mode D100H</a>, disconnect USB before connecting over Bluetooth.</p>
-        <p>If the dial is missing, wake it and check that it is using the paired slot for this Mac. If you previously declined Bluetooth access, enable <strong>Dial OSS Driver</strong> in <strong>System Settings → Privacy &amp; Security → Bluetooth</strong>. Choose <strong>Reconnect</strong> in <strong>Driver Settings…</strong> to retry.</p>
+        <p>If Dial OSS keeps searching, quit Ulanzi Studio and wake the dial. For USB, check that you have the Dual-Mode model and try a cable that can transfer files. For Bluetooth, select the pairing slot for this Mac and check that <strong>Dial OSS Driver</strong> is enabled in <strong>System Settings → Privacy &amp; Security → Bluetooth</strong>. Choose <strong>Reconnect</strong> in <strong>Driver Settings…</strong> to retry. Battery and device information appear as the dial supplies them.</p>
       </section>
 
       <section aria-labelledby="map-a-control">
@@ -290,9 +291,19 @@
         <p>Use <strong>Edit → Undo</strong> or <strong>Redo</strong> for mapping edits, macros, profiles, settings imports, and driver preferences. The menu names the edit. Typing in a mapping field remains one edit until you leave the field.</p>
       </section>
 
+      <section aria-labelledby="set-standby-and-sleep-timers">
+        <h2 id="set-standby-and-sleep-timers">Set standby and sleep timers</h2>
+        <p>With the dial connected, open <strong>Driver Settings… → Ulanzi D100H</strong>. Both timers apply to the dial across all profiles.</p>
+        <ul>
+          <li><strong>Standby timer</strong> sets how long the dial can sit idle before entering standby. If the dial misses the first few steps when you turn it after a pause, try a longer interval or <strong>Off</strong>.</li>
+          <li><strong>Sleep timer</strong> sets when the idle dial enters a deeper power-saving state.</li>
+        </ul>
+        <p>Choosing <strong>Off</strong> disables only that timer. Dial OSS reads both timers when the dial connects and reads back each change to verify it.</p>
+      </section>
+
       <section aria-labelledby="run-at-login">
         <h2 id="run-at-login">Run at login</h2>
-        <p>Choose <strong>Driver Settings…</strong> in Dial OSS and enable <strong>Launch at login</strong> to start <strong>Dial OSS Driver</strong> when you sign in. Closing Settings quits the editor. The driver keeps the Bluetooth connection, mappings, and global Settings shortcut running in the background.</p>
+        <p>Choose <strong>Driver Settings…</strong> in Dial OSS and enable <strong>Launch at login</strong> to start <strong>Dial OSS Driver</strong> when you sign in. Closing Settings quits the editor. <strong>Dial OSS Driver</strong> keeps the dial connected, runs your mappings, and listens for the global Settings shortcut in the background.</p>
         <p>In <strong>Driver Settings…</strong>, set <strong>Show menu bar icon</strong> to <strong>When Connected</strong> (default), <strong>Always</strong>, or <strong>Never</strong>. The menu shows the connection status, active profile, and battery percentage when the dial reports it. It also has shortcuts to Settings and Bluetooth Settings. Under <strong>Appearance</strong>, choose <strong>D100H</strong> or <strong>Dial Only</strong> independently for the Dock and menu bar. Both default to <strong>Dial Only</strong>.</p>
         <p>Open <strong>Dial OSS</strong> from the Dock or Applications to reach Settings while disconnected. While the driver is running, you can also use the global Settings shortcut, <strong>Control–Option–Command–D</strong> by default. Change the shortcut in <strong>Driver Settings…</strong>. Choose <strong>Help → Dial OSS Help</strong> for the offline guide.</p>
         <p>Choose <strong>Quit Driver</strong> from the menu bar to stop the driver. If the icon is hidden, set <strong>Show menu bar icon</strong> to <strong>Always</strong> in <strong>Driver Settings…</strong> first. To start the driver again, reopen <strong>Dial OSS</strong> or choose <strong>Reconnect</strong> in <strong>Driver Settings…</strong> if Settings is still open.</p>

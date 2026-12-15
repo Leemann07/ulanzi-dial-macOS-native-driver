@@ -87,7 +87,8 @@ final class DialModel: ObservableObject {
             }
         }
         if preview {
-            status = D100HStatus(connection: .connected, deviceName: "UlanziDial", batteryLevel: 84, haptics: true)
+            status = D100HStatus(connection: .connected, deviceName: "UlanziDial", batteryLevel: 84, haptics: true,
+                                 standbySeconds: 180, sleepSeconds: 3600, firmwareVersion: "1.4.4")
             accessibility = true
             mappings.fallback[.clockwise] = .smoothScroll(.down, pixels: 48)
             let sample = DialMacro(name: String(localized: "Jump Through a Page"), groups: [
@@ -463,6 +464,17 @@ final class DialModel: ObservableObject {
             status.haptics = enabled
         } else {
             perform(.setHaptics(enabled))
+        }
+    }
+
+    func setTimer(_ timer: D100HTimer, seconds: UInt32) {
+        guard status.connection == .connected, let current = status.seconds(for: timer),
+              current != seconds, timer.presets.contains(seconds) else { return }
+        if case .pending = status.update(for: timer) { return }
+        if preview {
+            status.setTimer(timer, seconds: seconds)
+        } else {
+            perform(.setTimer(timer, seconds: seconds))
         }
     }
 

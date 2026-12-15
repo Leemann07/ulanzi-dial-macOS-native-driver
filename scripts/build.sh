@@ -58,7 +58,7 @@ if [[ "$command" == test ]]; then
 
     test_shared_sources=("$root/Sources/DialCore/D100HProtocol.swift" "$root/Sources/DialCore/D100HStatus.swift"
         "${shared_sources[@]}")
-    compile_test DialCoreTests "$root"/Sources/DialCore/{D100HProtocol,D100HStatus,DetentScrollMotion}.swift
+    compile_test DialCoreTests "${core_sources[@]}" "$root/Sources/DialDriver/Device/D100HUSB.swift"
     compile_test DialMacroTests "${test_shared_sources[@]}" "$root/Sources/DialDriver/Output/MacroRunner.swift"
     compile_test DialSettingsFilesTests "${test_shared_sources[@]}"
     compile_test DialStudioPresetTests "${test_shared_sources[@]}" \

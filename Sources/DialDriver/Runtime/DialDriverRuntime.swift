@@ -2,7 +2,7 @@ import AppKit
 
 @MainActor
 final class DialDriverRuntime {
-    private let device = D100HDriver()
+    private let device = D100HDriver(bluetooth: D100HBluetooth(), usb: D100HUSB(interface: D100HUSBHID()))
     private let output = ActionOutput()
     private let smoothScroller = SmoothScroller()
     private let buttonHold = ButtonHold()
@@ -203,6 +203,10 @@ final class DialDriverRuntime {
 
     func setHaptics(_ enabled: Bool) -> Bool {
         device.setHaptics(enabled)
+    }
+
+    func setTimer(_ timer: D100HTimer, seconds: UInt32) -> Bool {
+        device.setTimer(timer, seconds: seconds)
     }
 
     func setCombinationCapture(_ token: UUID?) {

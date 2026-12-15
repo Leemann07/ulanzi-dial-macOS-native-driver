@@ -51,26 +51,52 @@ struct D100HEvent: Equatable, Sendable {
     let phase: D100HPhase
 }
 
-// Observed on firmware 1.3.8.1 in kriomant/ulanzi-d100h's PROTOCOL.md.
+enum D100HTransport: String, Codable, Sendable {
+    case bluetooth, usb
+
+    // The wired vendor interface uses 64-byte HID reports without a report ID byte.
+    var packetSize: Int {
+        switch self {
+        case .bluetooth: 20
+        case .usb: 64
+        }
+    }
+}
+
+// Timer properties on settings page 1. Both use signed 32-bit seconds, with zero disabling the timer.
+enum D100HTimer: UInt8, CaseIterable, Codable, Hashable, Sendable {
+    case standby = 0x2c
+    case sleep = 0x42
+}
+
+// Bluetooth captures from kriomant/ulanzi-d100h, wired framing from rGnng/UlanziD100HProtocol.
 // The dial sends a synthetic down/up pair when a knob click is released.
 enum D100HProtocol {
     enum Command {
         case heartbeat
+        case readBattery
         case readFirmwareVersion
         case readHaptics
         case setHaptics(Bool)
-        case readSleepTimer
+        case readTimer(D100HTimer)
+        case setTimer(D100HTimer, seconds: UInt32)
 
-        var packet: Data {
-            let prefix: [UInt8]
+        var packet: Data { packet(for: .bluetooth) }
+
+        func packet(for transport: D100HTransport) -> Data {
+            var prefix: [UInt8]
             switch self {
             case .heartbeat: prefix = [0x06, 0x01, 0x23, 0x00, 0x01]
+            case .readBattery: prefix = [0x01, 0x01, 0x02, 0x01]
             case .readFirmwareVersion: prefix = [0x01, 0x04, 0x04, 0x01]
             case .readHaptics: prefix = [0x01, 0x06, 0x40, 0x01]
             case .setHaptics(let enabled): prefix = [0x01, 0x06, 0x40, 0x04, enabled ? 0xff : 0x00]
-            case .readSleepTimer: prefix = [0x01, 0x01, 0x42, 0x01]
+            case .readTimer(let timer): prefix = [0x01, 0x01, timer.rawValue, 0x01]
+            case .setTimer(let timer, let seconds):
+                prefix = [0x01, 0x01, timer.rawValue, 0x02, 0, 0, 0, 0]
+                write(seconds, to: &prefix, at: 4)
             }
-            var packet = [UInt8](repeating: 0, count: packetSize)
+            var packet = [UInt8](repeating: 0, count: transport.packetSize)
             packet.replaceSubrange(prefix.indices, with: prefix)
             transform(&packet, encrypting: true)
             return Data(packet)
@@ -80,25 +106,29 @@ enum D100HProtocol {
     enum Message: Equatable {
         case event(D100HEvent)
         case heartbeat
-        case battery(level: Int, charging: Bool)
+        case battery(level: Int, charging: Bool?)
         case firmwareVersion(String)
         case haptics(Bool)
         case hapticsAcknowledged(Bool)
-        case sleepTimer(UInt16)
+        case timer(D100HTimer, seconds: UInt32)
+        case timerAcknowledged(D100HTimer, seconds: UInt32)
     }
 
-    private static let packetSize = 20
     private static let delta: UInt32 = 0x9e3779b9
     private static let key: (UInt32, UInt32, UInt32, UInt32) = (0xcaa5baca, 0xbc2a8a6d, 0xca5a9eba, 0x9bb88bca)
 
-    static func decode(_ wire: Data) -> Message? {
-        guard wire.count == packetSize else { return nil }
+    static func decode(_ wire: Data, transport: D100HTransport = .bluetooth) -> Message? {
+        guard wire.count == transport.packetSize else { return nil }
         var packet = Array(wire)
         transform(&packet, encrypting: false)
+        // The D100H messages below fit in 20 bytes. Firmware can leave the USB tail uncleared.
+        if transport == .usb { packet.removeSubrange(20...) }
 
         switch (packet[0], packet[1], packet[2], packet[3]) {
-        case (0x8b, 0x10, let id, let state):
-            guard let control = D100HControl(rawValue: id), packet[4...].allSatisfy({ $0 == 0 }) else { return nil }
+        case (let kind, 0x10, let id, let state) where kind == 0x8b || (transport == .usb && kind == 0x0b):
+            // Wired dial clicks can carry unrelated data after the first event block.
+            let end = transport == .usb ? 8 : packet.count
+            guard let control = D100HControl(rawValue: id), packet[4..<end].allSatisfy({ $0 == 0 }) else { return nil }
             if control.isRotation {
                 guard state == 0x01 else { return nil }
                 return .event(D100HEvent(control: control, phase: .step))
@@ -111,6 +141,12 @@ enum D100HProtocol {
         case (0x0b, 0x7b, _, _):
             guard packet[4] & 0xe0 == 0, packet[5] <= 100, packet[6...].allSatisfy({ $0 == 0 }) else { return nil }
             return .battery(level: Int(packet[5]), charging: packet[4] & 0x08 != 0)
+        case (0x01, 0x01, 0x02, 0x11):
+            // The query reply carries two 16-bit fields (voltage, percentage) and a charging byte.
+            let level = Int(packet[6]) | (Int(packet[7]) << 8)
+            guard level <= 100, packet[8] == 0, packet[9] == 0, packet[10] <= 1,
+                  packet[11] & 0xf0 == 0, packet[12...].allSatisfy({ $0 == 0 }) else { return nil }
+            return .battery(level: level, charging: packet[10] == 1)
         case (0x01, 0x04, 0x04, 0x11):
             var components = [packet[10], packet[11], packet[12]]
             if packet[18] != 0 { components.append(packet[18]) }
@@ -119,17 +155,19 @@ enum D100HProtocol {
             guard packet[4] == 0 || packet[4] == 0xff, packet[5...].allSatisfy({ $0 == 0 }) else { return nil }
             let enabled = packet[4] == 0xff
             return response == 0x11 ? .haptics(enabled) : .hapticsAcknowledged(enabled)
-        case (0x01, 0x01, 0x42, 0x11):
-            guard packet[6...].allSatisfy({ $0 == 0 }) else { return nil }
-            return .sleepTimer(UInt16(packet[4]) | UInt16(packet[5]) << 8)
+        case (0x01, 0x01, let property, let response) where response == 0x11 || response == 0x12:
+            guard let timer = D100HTimer(rawValue: property), packet[8...].allSatisfy({ $0 == 0 }) else { return nil }
+            let seconds = word(packet, at: 4)
+            guard seconds <= Int32.max else { return nil }
+            return response == 0x11 ? .timer(timer, seconds: seconds) : .timerAcknowledged(timer, seconds: seconds)
         default:
             return nil
         }
     }
 
     private static func transform(_ packet: inout [UInt8], encrypting: Bool) {
-        // TEA operates on two eight-byte blocks. The last four bytes travel as plaintext.
-        for offset in [0, 8] {
+        // Encrypt every full TEA block. Only Bluetooth has a four-byte plaintext tail.
+        for offset in stride(from: 0, through: packet.count - 8, by: 8) {
             var left = word(packet, at: offset)
             var right = word(packet, at: offset + 4)
             if encrypting {

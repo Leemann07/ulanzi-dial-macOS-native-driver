@@ -2,7 +2,7 @@
 
 ## Settings and background driver
 
-Dial OSS runs two user-space processes in the signed-in user’s session. **Dial OSS** opens the SwiftUI and AppKit Settings window and starts its bundled **Dial OSS Driver** when needed. The driver manages Bluetooth, mapped actions, the menu bar icon, and the global Settings shortcut after Settings quits. When **Launch at Login** is enabled, macOS can start the driver at sign-in. [Settings app](../Sources/DialApp) · [Background driver](../Sources/DialDriver)
+Dial OSS runs two user-space processes in the signed-in user’s session. **Dial OSS** opens the SwiftUI and AppKit Settings window and starts its bundled **Dial OSS Driver** when needed. The driver manages USB and Bluetooth connections, mapped actions, the menu bar icon, and the global Settings shortcut after Settings quits. When **Launch at Login** is enabled, macOS can start the driver at sign-in. [Settings app](../Sources/DialApp) · [Background driver](../Sources/DialDriver)
 
 ```mermaid
 flowchart TB
@@ -20,33 +20,40 @@ flowchart TB
     login -->|Starts at sign-in| driver
 ```
 
-Settings saves mappings to a shared `UserDefaults` suite and sends changes to the running driver over a local Core Foundation message port. The same connection returns status snapshots with Bluetooth state, battery, the active profile, and control activity for the diagram and Preview. Live menu shortcut lookup uses a separate message port. [Shared settings](../Sources/DialShared/SharedDriverSettings.swift) · [Driver messaging](../Sources/DialShared/DriverIPC.swift)
+Settings saves mappings to a shared `UserDefaults` suite and sends changes to the running driver over a local Core Foundation message port. The same connection returns status snapshots with the active connection, battery, the active profile, and control activity for the diagram and Preview. Live menu shortcut lookup uses a separate message port. [Shared settings](../Sources/DialShared/SharedDriverSettings.swift) · [Driver messaging](../Sources/DialShared/DriverIPC.swift)
+
+The D100H stores its own standby and sleep timers. The driver reads both on connection and writes only the timer the user changes. A separate read verifies the result even if the write acknowledgement goes missing. Disconnecting discards pending requests so they cannot carry over to another dial. [Timer synchronization](../Sources/DialCore/D100HTimerSync.swift)
 
 ## From dial input to macOS action
 
-CoreBluetooth connects to the D100H’s vendor GATT service. The driver sends a heartbeat to keep that mode active and decodes vendor notifications into control events and device status. This input path uses Bluetooth on both D100H variants. [Bluetooth implementation](../Sources/DialCore/D100HDriver.swift) · [Device compatibility](Compatibility.md)
+CoreBluetooth connects to the vendor GATT service on either D100H model. On the Dual-Mode model, IOKit also receives USB HID reports. The driver prefers USB once the dial responds over the cable and resumes Bluetooth discovery after unplugging. It sends a heartbeat and routes input from one connection at a time to the same mapping logic. [Device driver](../Sources/DialCore/D100HDriver.swift) · [Device compatibility](Compatibility.md)
 
 ```mermaid
 flowchart TB
     accTitle: From D100H input to macOS action
-    accDescr: The dial sends Bluetooth notifications. The driver decodes control events, uses the active profile to resolve an action, and performs it through Core Graphics or another macOS API. Settings can preview input while it is in the foreground.
+    accDescr: The dial sends Bluetooth notifications or USB HID reports. The driver uses the active connection and profile to resolve each action and performs it through Core Graphics or another macOS API. Settings can preview input while it is in the foreground.
     dial["Ulanzi D100H<br/>Buttons and dial"]
     apps["Frontmost application<br/>NSWorkspace"]
     preview["Settings<br/>Live Preview and combination recording"]
 
     subgraph driver["Driver process"]
         bluetooth["CoreBluetooth<br/>Vendor GATT service"]
+        usb["IOKit<br/>USB HID interface"]
+        active["Use one active connection"]
         decode["Decode control events"]
         profile["Resolve the active profile"]
         recognize["Resolve Virtual Shuttle, combinations,<br/>gestures, or a single control"]
         output["Dispatch the action<br/>Holds, repeats, scrolling, and macros"]
-        bluetooth --> decode --> profile --> recognize --> output
+        bluetooth --> active
+        usb --> active
+        active --> decode --> profile --> recognize --> output
     end
 
     events["Core Graphics<br/>Keyboard, mouse, and scroll events"]
     other["Other macOS APIs<br/>App launches and system actions"]
 
     dial -->|BLE notifications| bluetooth
+    dial -->|USB reports on Dual-Mode| usb
     apps --> profile
     decode -->|Settings in foreground| preview
     output --> events
@@ -87,7 +94,7 @@ flowchart TB
 | Directory | Contents |
 | --- | --- |
 | [`Sources/DialApp`](../Sources/DialApp) | Settings window, editors, profile imports, and edit history |
-| [`Sources/DialCore`](../Sources/DialCore) | CoreBluetooth connection lifecycle and D100H packet handling |
+| [`Sources/DialCore`](../Sources/DialCore) | Device connection lifecycle and D100H packet handling |
 | [`Sources/DialDriver`](../Sources/DialDriver) | Background runtime, menu bar, input recognition, and action output |
 | [`Sources/DialShared`](../Sources/DialShared) | Mappings, profiles, backup formats, and local messaging |
 | [`Sources/DialMCP`](../Sources/DialMCP) and [`Sources/DialAgent`](../Sources/DialAgent) | MCP tools, ACP server, and the explicit edit command |

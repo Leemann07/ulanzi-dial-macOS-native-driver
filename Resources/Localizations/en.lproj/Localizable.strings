@@ -47,7 +47,6 @@
 "%lld times, %lld ms apart" = "%lld times, %lld ms apart";
 "%lld times, %lld ms apart after a %lld ms delay" = "%lld times, %lld ms apart after a %lld ms delay";
 "%lld. %@" = "%lld. %@";
-"%u s" = "%u s";
 "A Dial OSS combination cannot hold modifier keys." = "A Dial OSS combination cannot hold modifier keys.";
 "A modifier hold needs a noncenter shuttle zone." = "A modifier hold needs a noncenter shuttle zone.";
 "A preset edit has missing or incompatible fields." = "A preset edit has missing or incompatible fields.";
@@ -202,6 +201,8 @@
 "Connect a D100H to record" = "Connect a D100H to record";
 "Connected" = "Connected";
 "Connected Devices" = "Connected Devices";
+"Connected · Bluetooth" = "Connected · Bluetooth";
+"Connected · USB" = "Connected · USB";
 "Connecting to D100H" = "Connecting to D100H";
 "Connection" = "Connection";
 "Continuous ring scrolling becomes smooth scrolling per press-and-turn step." = "Continuous ring scrolling becomes smooth scrolling per press-and-turn step.";
@@ -341,6 +342,8 @@
 "Hold the buttons, then use the dial or release a button to finish." = "Hold the buttons, then use the dial or release a button to finish.";
 /* Home key. */
 "Home" = "Home";
+"How long the dial can sit idle before entering deep sleep." = "How long the dial can sit idle before entering deep sleep.";
+"How long the dial can sit idle before entering standby. A longer interval can help if the dial misses the first turn after a pause." = "How long the dial can sit idle before entering standby. A longer interval can help if the dial misses the first turn after a pause.";
 "I couldn’t find any shortcuts for this app." = "I couldn’t find any shortcuts for this app.";
 "I couldn’t verify a shortcut for “%@”." = "I couldn’t verify a shortcut for “%@”.";
 "I couldn’t verify that shortcut. Which keys should the control send?" = "I couldn’t verify that shortcut. Which keys should the control send?";
@@ -490,14 +493,13 @@
 "Page Down" = "Page Down";
 /* Page Up key. */
 "Page Up" = "Page Up";
-"Pair UlanziDial in Bluetooth settings to see live input." = "Pair UlanziDial in Bluetooth settings to see live input.";
+"Pair your D100H over Bluetooth or connect a Dual-Mode dial by USB to see live input." = "Pair your D100H over Bluetooth or connect a Dual-Mode dial by USB to see live input.";
 "Paste" = "Paste";
 "Planning changes" = "Planning changes";
 "Planning preset changes" = "Planning preset changes";
 "Play / Pause" = "Play / Pause";
 "Position Rate" = "Position Rate";
 "Power" = "Power";
-"Power on your D100H. Hold its device-switch button for about three seconds, then pair UlanziDial in Bluetooth settings. Quit Ulanzi Studio before connecting. If you have the dual-mode version, unplug its USB cable to use Bluetooth." = "Power on your D100H. Hold its device-switch button for about three seconds, then pair UlanziDial in Bluetooth settings. Quit Ulanzi Studio before connecting. If you have the dual-mode version, unplug its USB cable to use Bluetooth.";
 "Preparing Preview" = "Preparing Preview";
 "Press" = "Press";
 "Press a key or shortcut. Escape cancels." = "Press a key or shortcut. Escape cancels.";
@@ -531,6 +533,7 @@
 "Quick Note" = "Quick Note";
 "Quit Dial OSS" = "Quit Dial OSS";
 "Quit Driver" = "Quit Driver";
+"Quit Ulanzi Studio and power on your D100H. For Bluetooth, unplug USB, hold the device-switch button for about three seconds, then pair UlanziDial in Bluetooth settings. For a wired connection, use a Dual-Mode D100H and a USB data cable." = "Quit Ulanzi Studio and power on your D100H. For Bluetooth, unplug USB, hold the device-switch button for about three seconds, then pair UlanziDial in Bluetooth settings. For a wired connection, use a Dual-Mode D100H and a USB data cable.";
 /* Abbreviated right shuttle-ring position. */
 "R%lld" = "R%lld";
 "Reading app menus" = "Reading app menus";
@@ -679,6 +682,7 @@
 "Spotlight" = "Spotlight";
 "Standard macOS shortcut" = "Standard macOS shortcut";
 "Standard macOS shortcut · %@ · %@" = "Standard macOS shortcut · %@ · %@";
+"Standby timer" = "Standby timer";
 "Start Over" = "Start Over";
 "Start With" = "Start With";
 "Starting Bluetooth" = "Starting Bluetooth";
@@ -711,8 +715,10 @@
 "The delay must be a whole number from 0 to 60,000 milliseconds." = "The delay must be a whole number from 0 to 60,000 milliseconds.";
 "The dial action has no readable action identifier." = "The dial action has no readable action identifier.";
 "The dial action has no readable press or rotation directions." = "The dial action has no readable press or rotation directions.";
+"The dial didn’t confirm the change. Try again or reconnect to check the timer." = "The dial didn’t confirm the change. Try again or reconnect to check the timer.";
 "The dial direction is unsupported." = "The dial direction is unsupported.";
 "The dial isn’t ready to change haptic feedback." = "The dial isn’t ready to change haptic feedback.";
+"The dial isn’t ready to change this timer." = "The dial isn’t ready to change this timer.";
 "The dial trigger has no readable list of press and rotation actions." = "The dial trigger has no readable list of press and rotation actions.";
 "The draft has no change to restore for %@. Which mapping should I move?" = "The draft has no change to restore for %@. Which mapping should I move?";
 "The driver couldn’t read the request." = "The driver couldn’t read the request.";
@@ -827,6 +833,7 @@
 "Ulanzi D100H" = "Ulanzi D100H";
 "Ulanzi Studio Preset…" = "Ulanzi Studio Preset…";
 "Unassigned" = "Unassigned";
+"Unavailable" = "Unavailable";
 "Undo" = "Undo";
 /* Edit menu with the name of the last action. */
 "Undo %@" = "Undo %@";

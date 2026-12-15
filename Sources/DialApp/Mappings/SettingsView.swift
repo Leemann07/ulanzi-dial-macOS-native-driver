@@ -1024,7 +1024,7 @@ struct SettingsView: View {
                     .accessibilityLabel("Last input: \(recent.displayName)")
             } else {
                 Text(connected ? String(localized: "Select any control to edit its mapping.")
-                               : String(localized: "Pair UlanziDial in Bluetooth settings to see live input."))
+                               : String(localized: "Pair your D100H over Bluetooth or connect a Dual-Mode dial by USB to see live input."))
             }
         }
         .font(.caption)
@@ -1293,7 +1293,7 @@ struct DriverSettingsView: View {
                 .accessibilityAddTraits(.isHeader)
             Form {
                 Section("Ulanzi D100H") {
-                    LabeledContent("Connection", value: model.preview ? String(localized: "Preview") : model.status.connectionTitle)
+                    LabeledContent("Connection", value: model.preview ? String(localized: "Preview") : model.status.connectionDetail)
                     if let level = model.status.batteryLevel {
                         let percentage = (Double(level) / 100).formatted(.percent)
                         let value = model.status.charging == true ? String(localized: "\(percentage) · Charging") : percentage
@@ -1317,11 +1317,12 @@ struct DriverSettingsView: View {
                                 .foregroundStyle(.secondary)
                         }
                     }
-                    if let seconds = model.status.sleepSeconds {
-                        LabeledContent("Sleep timer", value: seconds == 0 ? String(localized: "Off") : String(localized: "\(seconds) s"))
-                    }
+                    timerPicker(.standby, title: "Standby timer")
+                        .help("How long the dial can sit idle before entering standby. A longer interval can help if the dial misses the first turn after a pause.")
+                    timerPicker(.sleep, title: "Sleep timer")
+                        .help("How long the dial can sit idle before entering deep sleep.")
                     if model.status.connection != .connected {
-                        Text("Power on your D100H. Hold its device-switch button for about three seconds, then pair UlanziDial in Bluetooth settings. Quit Ulanzi Studio before connecting. If you have the dual-mode version, unplug its USB cable to use Bluetooth.")
+                        Text("Quit Ulanzi Studio and power on your D100H. For Bluetooth, unplug USB, hold the device-switch button for about three seconds, then pair UlanziDial in Bluetooth settings. For a wired connection, use a Dual-Mode D100H and a USB data cable.")
                             .font(.callout)
                             .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
@@ -1416,6 +1417,34 @@ struct DriverSettingsView: View {
         .nativeSettingsButton(fallback: .automatic)
         .onDisappear { shortcutRecorder.stop() }
         .sheet(isPresented: $showAccessibilitySetup) { AccessibilitySetupView(model: model) }
+    }
+
+    @ViewBuilder
+    private func timerPicker(_ timer: D100HTimer, title: LocalizedStringKey) -> some View {
+        let update = model.status.update(for: timer)
+        if let current = model.status.seconds(for: timer) {
+            let pending = update?.pendingSeconds
+            let choices = timer.presets.contains(current) ? timer.presets : [current] + timer.presets
+            NativeSettingsPicker(title, selection: Binding(
+                get: { pending ?? current }, set: { model.setTimer(timer, seconds: $0) }
+            ), fallback: .menu) {
+                ForEach(choices, id: \.self) { seconds in
+                    Text(seconds == 0 ? String(localized: "Off") :
+                        Duration.seconds(Int64(seconds)).formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide)))
+                        .tag(seconds)
+                }
+            }
+            .disabled(model.status.connection != .connected || pending != nil)
+            if pending != nil {
+                Text("Waiting for the dial…").font(.callout).foregroundStyle(.secondary)
+            } else if update == .failed {
+                Text("The dial didn’t confirm the change. Try again or reconnect to check the timer.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+            }
+        } else if update == .failed {
+            LabeledContent(title) { Text("Unavailable") }
+        }
     }
 
     private func virtualShuttleDefault<Value>(_ key: WritableKeyPath<VirtualShuttleSettings, Value>) -> Binding<Value> {

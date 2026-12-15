@@ -68,14 +68,16 @@ On a supported Mac, use `./scripts/compare-assistants.sh` to compare Dial OSS an
 
 ## Test connected devices
 
-Use a physical D100H to check Bluetooth, the controls, and output in other apps. [Pair the dial and grant access](UserGuide.md#pair-and-grant-access)
+Use a physical D100H to check the controls and output in other apps. Test Bluetooth on either model and repeat the checks over USB on a Dual-Mode dial with a data cable. [Connect the dial and grant access](UserGuide.md#pair-and-grant-access)
 
-1. Check the connection and battery display. Try all seven buttons, **Dial Click**, **Turn Counterclockwise**, **Turn Clockwise**, **Press and Turn Counterclockwise**, and **Press and Turn Clockwise**. Confirm that each input highlights the corresponding control.
+1. Check the connection in **Driver Settings… → Ulanzi D100H** and the battery display when available. Try all seven buttons, **Dial Click**, **Turn Counterclockwise**, **Turn Clockwise**, **Press and Turn Counterclockwise**, and **Press and Turn Clockwise**. Confirm that each input highlights the corresponding control.
 2. Focus a scrollable document. Verify that ordinary rotation scrolls as assigned. Assign a shortcut to one button and confirm it fires once and suppresses the button’s factory action.
 3. Assign a different shortcut in an application profile. Switch between that application and another to verify the override and fallback.
-4. Let the device sleep and wake it. Switch away from the Mac’s pairing slot and back. Confirm the driver reconnects and resumes mappings.
+4. Let the device sleep and wake it. On Bluetooth, switch away from the Mac’s pairing slot and back. Confirm the driver reconnects and resumes mappings.
 5. Set both turn directions to **Smooth Scroll** and check that motion stops after the last detent. Hold a button assigned to repeat or send modifiers, then release it and confirm output stops.
 6. Assign a two-group macro, run it twice, and confirm one group runs each time. Switch apps during a delayed macro and check that pending steps stop.
 7. Record a combination of two buttons and a combination of a held button and a dial turn. Assign different actions and test them in another app. Check that the individual button mappings run only when those controls are used alone.
 8. Close Settings and repeat a mapping in another app. Choose **Quit Driver** and check that the dial returns to its factory behavior. Reopen Dial OSS to restart the driver.
 9. In Driver Settings, turn **Haptic feedback** off and on. Turn the dial after each change and check that the built-in tactile detents follow the displayed setting. With Virtual Shuttle active, drag the overlay and check that it reopens in the saved location.
+10. In **Driver Settings… → Ulanzi D100H**, record the original **Standby timer** and **Sleep timer** values. Set distinct intervals, then try **Off** on each timer separately. After each change, check that the dial confirms the selected value and the other timer stays unchanged. Reconnect, verify both values, then restore the original settings.
+11. On a Dual-Mode dial paired over Bluetooth, plug in a USB data cable while the driver is running. Confirm that **Connection** shows USB and that each press fires once. Unplug while holding a repeating button and verify that the repeat stops. Check that Bluetooth resumes and that each press still fires once. On a Standard dial, confirm that charging leaves Bluetooth active.

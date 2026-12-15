@@ -24,6 +24,12 @@ func testDriverCommandsRoundTrip() throws {
         ("reconnect", .reconnect, { if case .reconnect = $0 { true } else { false } }),
         ("setHaptics", .setHaptics(true), { if case .setHaptics(true) = $0 { true } else { false } }),
         ("setHaptics", .setHaptics(false), { if case .setHaptics(false) = $0 { true } else { false } }),
+        ("setTimer", .setTimer(.standby, seconds: 180), {
+            if case .setTimer(.standby, seconds: 180) = $0 { true } else { false }
+        }),
+        ("setTimer", .setTimer(.sleep, seconds: 0), {
+            if case .setTimer(.sleep, seconds: 0) = $0 { true } else { false }
+        }),
         ("requestAccessibility", .requestAccessibility, {
             if case .requestAccessibility = $0 { true } else { false }
         }),
@@ -95,7 +101,8 @@ func testExistingDriverRequests() throws {
     guard case .activateProfile(.automatic) = try decoder.decode(DriverCommand.self, from: profile) else {
         try fail("Read a pre-existing automatic profile request")
     }
-    for malformed in [#"{"status":{},"reconnect":{}}"#, #"{"setMenuBarVisible":{"_0":"on"}}"#, #"{"unknownCommand":{}}"#] {
+    for malformed in [#"{"status":{},"reconnect":{}}"#, #"{"setMenuBarVisible":{"_0":"on"}}"#, #"{"unknownCommand":{}}"#,
+                      #"{"setTimer":{"_0":67,"seconds":180}}"#, #"{"setTimer":{"_0":44,"seconds":-1}}"#] {
         do {
             _ = try decoder.decode(DriverCommand.self, from: Data(malformed.utf8))
             try fail("Reject an invalid request: \(malformed)")
@@ -104,8 +111,9 @@ func testExistingDriverRequests() throws {
 }
 
 func testDriverSnapshotRoundTrip() throws {
-    let status = D100HStatus(connection: .connected, deviceName: "Test Dial", batteryLevel: 82, charging: true,
-                             haptics: false, sleepSeconds: 300, firmwareVersion: "1.2.3", pendingHaptics: true)
+    let status = D100HStatus(connection: .connected, deviceName: "Test Dial", transport: .usb, batteryLevel: 82, charging: true,
+                             haptics: false, standbySeconds: 0, sleepSeconds: 7200, firmwareVersion: "1.4.4",
+                             pendingHaptics: true, standbyUpdate: .pending(180), sleepUpdate: .failed)
     let active = ActiveDialProfile(id: "editor", name: "Editing", application: .init(pid: 42, bundleID: "example.editor", name: "Editor"),
                                    isManual: true)
     let preview = VirtualShuttlePreviewTarget(ownerPID: 37, profileID: "review")
@@ -123,6 +131,20 @@ func testDriverSnapshotRoundTrip() throws {
     try expect(decoded.snapshot == snapshot && decoded.error == nil, "Keep hardware state, input and profile details together")
     try expectEqual(decoded.snapshot?.resolvedActiveDialTurn, .heldCounterclockwise,
                     "Keep the latest turn when both directions are active and a button is the last input")
+}
+
+func testTimerStatus() throws {
+    let oldStatus = Data(#"{"connection":"connected","sleepSeconds":7200}"#.utf8)
+    var status = try JSONDecoder().decode(D100HStatus.self, from: oldStatus)
+    try expectEqual(status.seconds(for: .sleep), 7200, "Keep sleep information from older drivers")
+    try expectEqual(status.seconds(for: .standby), nil, "Do not invent standby settings for older drivers")
+    status.setTimer(.standby, seconds: 3600, update: .pending(0))
+    status.setTimer(.sleep, seconds: 7200, update: .pending(10800))
+    try expectEqual(status.update(for: .standby)?.pendingSeconds, 0, "Distinguish pending Off from no change")
+    try expectEqual(status.update(for: .sleep)?.pendingSeconds, 10800, "Track simultaneous changes separately")
+    status.setTimer(.sleep, seconds: 7200, update: .failed)
+    try expectEqual(status.update(for: .sleep)?.pendingSeconds, nil, "Release the failed timer")
+    try expectEqual(status.update(for: .standby), .pending(0), "Leave the other timer's request intact")
 }
 
 func testSparseDriverSnapshot() throws {
