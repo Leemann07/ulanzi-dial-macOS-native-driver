@@ -1,4 +1,7 @@
 runTests("Dial driver settings and messaging", [
+    ("Batches status changes and expires the Settings subscription", testStatusSubscription),
+    ("Refreshes a visible window and pauses hidden updates", testSettingsVisibility),
+    ("Expires highlights independently without scheduled driver tasks", testHighlightDeadlines),
     ("Preserves driver command names and payloads", testDriverCommandsRoundTrip),
     ("Reads existing and invalid driver requests", testExistingDriverRequests),
     ("Preserves the driver's complete snapshot", testDriverSnapshotRoundTrip),

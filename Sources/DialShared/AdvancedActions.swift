@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-struct KeyboardModifiers: OptionSet, Codable, Equatable {
+struct KeyboardModifiers: OptionSet, Codable, Hashable {
     let rawValue: UInt64
 
     static let control = Self(rawValue: CGEventFlags.maskControl.rawValue)

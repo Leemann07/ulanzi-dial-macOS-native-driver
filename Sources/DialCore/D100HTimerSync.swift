@@ -6,6 +6,7 @@ struct D100HTimerSync {
     private(set) var seconds: UInt32?
     private(set) var update: D100HTimerUpdate?
     private var phase = Phase.needsRead
+    var needsService: Bool { phase != .idle }
     private var deadline: ContinuousClock.Instant
     private var retriedRead = false
 

@@ -62,10 +62,11 @@ private final class DriverDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
         server = nil
     }
 
-    private var snapshot: DriverSnapshot {
+    private func statusResponse(error commandError: String? = nil) -> DriverResponse {
+        let nextCheck = runtime.prepareSnapshot()
         let error = [runtime.mappingError, shortcutError].compactMap { $0 }.joined(separator: "\n")
         let shuttle = runtime.virtualShuttleSnapshot
-        return DriverSnapshot(
+        let snapshot = DriverSnapshot(
             status: runtime.status,
             activeControls: runtime.activeControls,
             lastInput: runtime.lastInput,
@@ -84,6 +85,7 @@ private final class DriverDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
             alwaysShowsMenuBar: menuBarVisibility == .always,
             menuBarVisibility: menuBarVisibility
         )
+        return DriverResponse(snapshot: snapshot, error: commandError, nextStatusCheck: nextCheck)
     }
 
     private func handle(_ command: DriverCommand) -> DriverResponse {
@@ -96,11 +98,11 @@ private final class DriverDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
             runtime.reconnect()
         case .setHaptics(let enabled):
             guard runtime.setHaptics(enabled) else {
-                return DriverResponse(snapshot: snapshot, error: String(localized: "The dial isn’t ready to change haptic feedback."))
+                return statusResponse(error: String(localized: "The dial isn’t ready to change haptic feedback."))
             }
         case .setTimer(let timer, let seconds):
             guard runtime.setTimer(timer, seconds: seconds) else {
-                return DriverResponse(snapshot: snapshot, error: String(localized: "The dial isn’t ready to change this timer."))
+                return statusResponse(error: String(localized: "The dial isn’t ready to change this timer."))
             }
         case .requestAccessibility:
             DispatchQueue.main.async { [weak self] in self?.runtime.requestAccessibility() }
@@ -144,7 +146,7 @@ private final class DriverDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
         case .appMenuShortcuts:
             return DriverResponse(error: String(localized: "App menus use a separate driver connection."))
         }
-        return DriverResponse(snapshot: snapshot)
+        return statusResponse()
     }
 
     @objc private func openSettings() {

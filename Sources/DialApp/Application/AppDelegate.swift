@@ -56,6 +56,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, NSMe
         model.refreshAfterSettingsChange()
     }
 
+    func applicationDidChangeOcclusionState(_ notification: Notification) {
+        model.setSettingsVisible(NSApp.occlusionState.contains(.visible))
+    }
+
     func applicationDidResignActive(_ notification: Notification) {
         model.history.finishCoalescing()
     }

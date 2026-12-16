@@ -2,7 +2,7 @@ import AppKit
 import Carbon.HIToolbox
 import CoreGraphics
 
-struct Shortcut: Codable, Equatable, Sendable {
+struct Shortcut: Codable, Hashable, Sendable {
     var keyCode: UInt16
     var modifiers: UInt64
     var keyName: String
@@ -210,7 +210,7 @@ enum MediaKey: String, Codable, CaseIterable {
     }
 }
 
-struct ApplicationTarget: Codable, Equatable, Identifiable {
+struct ApplicationTarget: Codable, Hashable, Identifiable {
     var id: String
     var name: String
     var path: String
@@ -233,7 +233,7 @@ struct ApplicationTarget: Codable, Equatable, Identifiable {
     }
 }
 
-enum DialAction: Codable, Equatable {
+enum DialAction: Codable, Hashable {
     case none
     case shortcut(Shortcut)
     case shortcutDraft(KeyboardModifiers)
@@ -380,6 +380,72 @@ struct DialProfile: Codable, Equatable, Identifiable {
     var id: String { identifier ?? application?.id ?? "" }
 }
 
+// Swift String equality treats composed and decomposed Unicode as equal.
+// Only share tables with unambiguous string representations so a profile's
+// typed text, labels, and notes always retain their original UTF-8 bytes.
+private extension String {
+    var canShareInProfile: Bool { utf8.allSatisfy { $0 < 128 } }
+}
+
+private extension DialAction {
+    var canShareInProfile: Bool {
+        switch self {
+        case .shortcut(let shortcut): shortcut.keyName.canShareInProfile
+        case .text(let value), .openWebsite(let value), .macro(let value?), .switchProfile(.profile(let value)):
+            value.canShareInProfile
+        case .openApp(let app?):
+            app.id.canShareInProfile && app.name.canShareInProfile && app.path.canShareInProfile
+        case .none, .shortcutDraft, .scroll, .smoothScroll, .modifierHold, .system, .switchProfile,
+             .macro(nil), .mouse, .media, .openApp(nil): true
+        }
+    }
+}
+
+/// Keep the ordinary profile array on disk and over IPC. Sharing identical
+/// tables as each profile decodes avoids allocating the full set of duplicate
+/// buffers at once. Swift's copy-on-write keeps edits independent afterwards.
+@propertyWrapper
+struct SharedProfileTables: Codable, Equatable {
+    var wrappedValue: [DialProfile]
+
+    init(wrappedValue: [DialProfile]) {
+        self.wrappedValue = wrappedValue
+    }
+
+    func encode(to encoder: Encoder) throws {
+        try wrappedValue.encode(to: encoder)
+    }
+
+    init(from decoder: Decoder) throws {
+        var profiles = try decoder.unkeyedContainer()
+        wrappedValue = []
+        wrappedValue.reserveCapacity(profiles.count ?? 0)
+        var gestureActions = Set<[ButtonGesture: DialAction]>()
+        var gestures = Set<ButtonGestureMappings>()
+        var shuttles = Set<[VirtualShuttleControl: VirtualShuttleBinding]>()
+        var overrides = Set<[D100HControl: DialAction]>()
+        var combinations = Set<[ButtonCombination: DialAction]>()
+        while !profiles.isAtEnd {
+            var profile = try profiles.decode(DialProfile.self)
+            if profile.overrides.values.allSatisfy(\.canShareInProfile) {
+                profile.overrides = overrides.insert(profile.overrides).memberAfterInsert
+            }
+            if let table = profile.gestures, table.values.allSatisfy({ $0.values.allSatisfy(\.canShareInProfile) }) {
+                let shared = table.mapValues { gestureActions.insert($0).memberAfterInsert }
+                profile.gestures = gestures.insert(shared).memberAfterInsert
+            }
+            if let table = profile.virtualShuttle?.bindings,
+               table.values.allSatisfy({ $0.action.canShareInProfile && $0.note?.canShareInProfile != false }) {
+                profile.virtualShuttle?.bindings = shuttles.insert(table).memberAfterInsert
+            }
+            if let table = profile.combinations, table.values.allSatisfy(\.canShareInProfile) {
+                profile.combinations = combinations.insert(table).memberAfterInsert
+            }
+            wrappedValue.append(profile)
+        }
+    }
+}
+
 struct DialMappings: Codable, Equatable {
     static let fallbackProfileName = "All Applications"
     static var defaultProfileDisplayName: String { String(localized: "All Applications") }
@@ -390,7 +456,7 @@ struct DialMappings: Codable, Equatable {
     ]
 
     var fallback: [D100HControl: DialAction] = Self.defaults
-    var profiles: [DialProfile] = []
+    @SharedProfileTables var profiles: [DialProfile] = []
     var fallbackOptions: [D100HControl: MappingOptions]?
     var macros: [DialMacro]?
     var defaultProfiles: [String: String]?
