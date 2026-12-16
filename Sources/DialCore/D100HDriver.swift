@@ -125,6 +125,7 @@ final class D100HDriver {
         }
 
         guard state == .connected else {
+            guard state != status.connection || name != status.deviceName else { return }
             clearSession()
             status = D100HStatus(connection: state, deviceName: name, transport: state == .connecting ? transport : nil)
             return
@@ -200,7 +201,7 @@ final class D100HDriver {
             infoRequests.removeFirst()
             if case .readHaptics = request { expectsHapticsRead = true }
         }
-        flushTimers()
+        if deviceTimers.values.contains(where: \.needsService) { flushTimers() }
     }
 
     private func flushTimers() {

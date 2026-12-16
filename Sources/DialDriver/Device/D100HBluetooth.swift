@@ -18,11 +18,13 @@ final class D100HBluetooth: NSObject, D100HLink, @preconcurrency CBCentralManage
     private let clock = ContinuousClock()
     private var central: CBCentralManager?
     private var peripheral: CBPeripheral?
-    private var timer: Timer?
-    private var nextPairedLookup: ContinuousClock.Instant?
-    private var scanUntil: ContinuousClock.Instant?
-    private var nextScan: ContinuousClock.Instant?
-    private var retryAfter: [UUID: ContinuousClock.Instant] = [:]
+    private var heartbeatTimer: Timer?
+    private var discovery = D100HDiscovery()
+    private var sleeping = false
+    private var discoveryTask: Task<Void, Never>?
+    private var pendingReconnect: CBPeripheral?
+    private let lastDialKey = "LastVerifiedBluetoothDial"
+    private lazy var lastDialID = UserDefaults.standard.string(forKey: lastDialKey).flatMap(UUID.init(uuidString:))
     private var connectionDeadline: ContinuousClock.Instant?
     private var batteryLevel: CBCharacteristic?
     private var nextBatteryRead: ContinuousClock.Instant?
@@ -41,8 +43,9 @@ final class D100HBluetooth: NSObject, D100HLink, @preconcurrency CBCentralManage
     }
 
     func stop() {
-        suspendDiscovery()
+        stopDiscovery()
         if let central {
+            cancelReconnect(using: central)
             releasePeripheral(using: central)
             central.delegate = nil
         }
@@ -55,19 +58,9 @@ final class D100HBluetooth: NSObject, D100HLink, @preconcurrency CBCentralManage
         let connection: D100HConnection
         switch central.state {
         case .poweredOn:
-            if timer == nil {
-                let timer = Timer(timeInterval: 1, repeats: true) { [weak self] timer in
-                    guard let self else {
-                        timer.invalidate()
-                        return
-                    }
-                    MainActor.assumeIsolated { self.tick() }
-                }
-                timer.tolerance = 0.1
-                RunLoop.main.add(timer, forMode: .common)
-                self.timer = timer
-            }
-            tick()
+            guard peripheral == nil, discoveryTask == nil else { return }
+            onConnection?(.searching, nil)
+            resumeDiscovery()
             return
         case .unauthorized: connection = .unauthorized
         case .poweredOff: connection = .bluetoothOff
@@ -76,26 +69,95 @@ final class D100HBluetooth: NSObject, D100HLink, @preconcurrency CBCentralManage
         @unknown default: connection = .waitingForBluetooth
         }
 
-        suspendDiscovery()
+        stopDiscovery()
+        cancelReconnect(using: central)
         releasePeripheral(using: central)
         onConnection?(connection, nil)
     }
 
-    private func suspendDiscovery() {
-        timer?.invalidate()
-        timer = nil
+    /// A foreground request can expedite a replacement dial without interrupting
+    /// a live session, a handshake, or Core Bluetooth's pending reconnection.
+    func resumeDiscovery() {
+        guard !sleeping, peripheral == nil, central?.state == .poweredOn else { return }
+        stopDiscovery()
+        discovery.restart()
+        advanceDiscovery()
+    }
+
+    func setSleeping(_ value: Bool) {
+        sleeping = value
+        if value {
+            stopDiscovery()
+            if let central { cancelReconnect(using: central) }
+        } else {
+            resumeDiscovery()
+        }
+    }
+
+    private func stopDiscovery() {
+        discoveryTask?.cancel()
+        discoveryTask = nil
         stopScan()
-        nextPairedLookup = nil
-        nextScan = nil
-        retryAfter.removeAll()
+    }
+
+    private func stopScan() {
+        if let central, central.state == .poweredOn, central.isScanning { central.stopScan() }
+    }
+
+    private func advanceDiscovery() {
+        guard !sleeping, let central, central.state == .poweredOn, peripheral == nil else { return }
+        let deadline: ContinuousClock.Instant
+        switch discovery.advance(at: clock.now) {
+        case .wait(let until):
+            deadline = until
+        case .scan(let until):
+            // A paired dial already in use by macOS may have stopped advertising.
+            if let dial = pairedDial(using: central) {
+                connect(to: dial, using: central, advertisedName: nil)
+                return
+            }
+            if pendingReconnect == nil, let lastDialID,
+               let dial = central.retrievePeripherals(withIdentifiers: [lastDialID]).first, canConnect(dial) {
+                // Core Bluetooth can wait indefinitely for this dial. Start the
+                // vendor handshake timeout only once the connection succeeds.
+                pendingReconnect = dial
+                central.connect(dial)
+            }
+            // Keep short fallback windows for replacements, stale identifiers
+            // and dials that advertise a local name without the vendor UUID.
+            central.scanForPeripherals(withServices: nil)
+            deadline = until
+        }
+        discoveryTask = Task { [weak self] in
+            do { try await Task.sleep(until: deadline, clock: .continuous) } catch { return }
+            guard !Task.isCancelled, let self else { return }
+            discoveryTask = nil
+            stopScan()
+            advanceDiscovery()
+        }
+    }
+
+    private func pairedDial(using central: CBCentralManager) -> CBPeripheral? {
+        let vendorDevices = central.retrieveConnectedPeripherals(withServices: [GATT.vendor])
+        if let dial = vendorDevices.first(where: canConnect) { return dial }
+        let devices = central.retrieveConnectedPeripherals(withServices: [GATT.deviceInformation, GATT.battery])
+        return devices.first { D100HDiscovery.isDialName($0.name) && canConnect($0) }
+    }
+
+    private func cancelReconnect(using central: CBCentralManager) {
+        if let pendingReconnect, central.state == .poweredOn {
+            central.cancelPeripheralConnection(pendingReconnect)
+        }
+        pendingReconnect = nil
+    }
+
+    private func canConnect(_ peripheral: CBPeripheral) -> Bool {
+        peripheral.state != .disconnecting &&
+            discovery.canConnect(peripheral.identifier, pending: pendingReconnect?.identifier, at: clock.now)
     }
 
     private func tick() {
-        guard let central, central.state == .poweredOn else { return }
-        guard let peripheral else {
-            search(using: central)
-            return
-        }
+        guard central?.state == .poweredOn, let peripheral else { return }
         if let connectionDeadline, clock.now >= connectionDeadline {
             recover(from: peripheral, reason: "Timed out waiting for the dial's vendor service")
             return
@@ -106,98 +168,85 @@ final class D100HBluetooth: NSObject, D100HLink, @preconcurrency CBCentralManage
         }
     }
 
-    private func search(using central: CBCentralManager) {
-        onConnection?(.searching, nil)
-        let now = clock.now
-
-        if nextPairedLookup.map({ now >= $0 }) ?? true {
-            nextPairedLookup = now.advanced(by: .seconds(2))
-            retryAfter = retryAfter.filter { $0.value > now }
-            // The system connection to an already-paired dial may stop it advertising.
-            let vendorDevices = central.retrieveConnectedPeripherals(withServices: [GATT.vendor])
-            if let dial = vendorDevices.first(where: canConnect) {
-                connect(to: dial, using: central, advertisedName: nil)
-                return
-            }
-            let devices = central.retrieveConnectedPeripherals(withServices: [GATT.deviceInformation, GATT.battery])
-            if let dial = devices.first(where: { isDialName($0.name) && canConnect($0) }) {
-                connect(to: dial, using: central, advertisedName: nil)
-                return
-            }
-        }
-
-        if let scanUntil, now >= scanUntil { stopScan() }
-        if scanUntil == nil, nextScan.map({ now >= $0 }) ?? true {
-            // The local name can be advertised without the vendor service UUID.
-            central.scanForPeripherals(withServices: nil)
-            scanUntil = now.advanced(by: .seconds(5))
-            nextScan = now.advanced(by: .seconds(8))
-        }
-    }
-
-    private func stopScan() {
-        if let central, central.state == .poweredOn, central.isScanning { central.stopScan() }
-        scanUntil = nil
-    }
-
-    private func canConnect(_ peripheral: CBPeripheral) -> Bool {
-        peripheral.state != .disconnecting && retryAfter[peripheral.identifier] == nil
-    }
-
-    private func isDialName(_ name: String?) -> Bool {
-        guard let name else { return false }
-        let normalized = name.lowercased().filter { $0.isASCII && ($0.isLetter || $0.isNumber) }
-        return ["ulanzidial", "ulanzid100h", "ulanzid100hdial", "d100h", "diallite", "kehwindiallite"].contains(normalized)
-    }
-
     func centralManager(_ central: CBCentralManager, didDiscover peripheral: CBPeripheral, advertisementData: [String: Any], rssi RSSI: NSNumber) {
-        guard central === self.central, central.state == .poweredOn, self.peripheral == nil, canConnect(peripheral) else { return }
+        guard central === self.central, central.state == .poweredOn, central.isScanning, self.peripheral == nil else { return }
         let advertisedName = advertisementData[CBAdvertisementDataLocalNameKey] as? String
         let services = advertisementData[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID] ?? []
-        guard services.contains(GATT.vendor) || isDialName(advertisedName) || isDialName(peripheral.name) else { return }
+        guard services.contains(GATT.vendor) || D100HDiscovery.isDialName(advertisedName)
+                || D100HDiscovery.isDialName(peripheral.name), canConnect(peripheral) else { return }
         connect(to: peripheral, using: central, advertisedName: advertisedName)
     }
 
     private func connect(to peripheral: CBPeripheral, using central: CBCentralManager, advertisedName: String?) {
-        stopScan()
-        self.peripheral = peripheral
-        connectionDeadline = clock.now.advanced(by: .seconds(12))
-        onConnection?(.connecting, advertisedName ?? peripheral.name ?? "Ulanzi D100H")
+        cancelReconnect(using: central)
+        beginHandshake(with: peripheral, advertisedName: advertisedName)
         // A system-connected peripheral still needs a local connection for this app.
         central.connect(peripheral)
     }
 
-    func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
-        guard central === self.central, peripheral === self.peripheral else { return }
-        discoverServices(on: peripheral)
+    private func beginHandshake(with peripheral: CBPeripheral, advertisedName: String?) {
+        stopDiscovery()
+        self.peripheral = peripheral
+        connectionDeadline = clock.now.advanced(by: .seconds(12))
+        onConnection?(.connecting, advertisedName ?? peripheral.name ?? "Ulanzi D100H")
+        let timer = Timer(timeInterval: 1, repeats: true) { [weak self] timer in
+            guard let self else {
+                timer.invalidate()
+                return
+            }
+            MainActor.assumeIsolated { self.tick() }
+        }
+        timer.tolerance = 0.1
+        RunLoop.main.add(timer, forMode: .common)
+        heartbeatTimer = timer
     }
 
-    private func discoverServices(on peripheral: CBPeripheral) {
+    func centralManager(_ central: CBCentralManager, didConnect peripheral: CBPeripheral) {
+        guard central === self.central, central.state == .poweredOn else { return }
+        if peripheral === pendingReconnect {
+            pendingReconnect = nil
+            beginHandshake(with: peripheral, advertisedName: nil)
+        }
+        guard peripheral === self.peripheral else { return }
         peripheral.delegate = self
         peripheral.discoverServices([GATT.vendor, GATT.battery])
     }
 
     func centralManager(_ central: CBCentralManager, didFailToConnect peripheral: CBPeripheral, error: Error?) {
-        guard central === self.central, peripheral === self.peripheral else { return }
+        guard central === self.central else { return }
         recover(from: peripheral, reason: error?.localizedDescription ?? "Failed to connect")
     }
 
     func centralManager(_ central: CBCentralManager, didDisconnectPeripheral peripheral: CBPeripheral, error: Error?) {
-        guard central === self.central, peripheral === self.peripheral else { return }
+        guard central === self.central else { return }
         recover(from: peripheral, reason: error?.localizedDescription ?? "Dial disconnected")
     }
 
     private func recover(from peripheral: CBPeripheral, reason: String) {
         guard let central else { return }
+        guard peripheral === self.peripheral || peripheral === pendingReconnect else { return }
         log.debug("\(reason, privacy: .public)")
-        retryAfter[peripheral.identifier] = clock.now.advanced(by: .seconds(3))
+        if peripheral === pendingReconnect {
+            pendingReconnect = nil
+            discovery.failed(peripheral.identifier, at: clock.now, interruptedScan: false)
+            return  // Keep the existing fallback schedule.
+        }
+        if connectionDeadline == nil {
+            // A verified dial disconnected. Try it again immediately.
+            discovery.restart()
+        } else {
+            discovery.failed(peripheral.identifier, at: clock.now, interruptedScan: true)
+        }
         releasePeripheral(using: central)
-        nextPairedLookup = nil
-        nextScan = nil
-        if central.state == .poweredOn { search(using: central) }
+        if central.state == .poweredOn {
+            onConnection?(.searching, nil)
+            advanceDiscovery()
+        }
     }
 
     private func releasePeripheral(using central: CBCentralManager) {
+        heartbeatTimer?.invalidate()
+        heartbeatTimer = nil
         if let peripheral {
             peripheral.delegate = nil
             if central.state == .poweredOn, peripheral.state == .connected || peripheral.state == .connecting {
@@ -303,6 +352,10 @@ final class D100HBluetooth: NSObject, D100HLink, @preconcurrency CBCentralManage
             switch message {
             case .heartbeat, .event:
                 connectionDeadline = nil
+                if lastDialID != peripheral.identifier {
+                    lastDialID = peripheral.identifier
+                    UserDefaults.standard.set(peripheral.identifier.uuidString, forKey: lastDialKey)
+                }
                 onConnection?(.connected, peripheral.name)
             default: break
             }

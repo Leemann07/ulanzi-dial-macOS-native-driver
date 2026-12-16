@@ -58,7 +58,7 @@ if [[ "$command" == test ]]; then
 
     test_shared_sources=("$root/Sources/DialCore/D100HProtocol.swift" "$root/Sources/DialCore/D100HStatus.swift"
         "${shared_sources[@]}")
-    compile_test DialCoreTests "${core_sources[@]}" "$root/Sources/DialDriver/Device/D100HUSB.swift"
+    compile_test DialCoreTests "${core_sources[@]}" "$root"/Sources/DialDriver/Device/{D100HUSB,D100HDiscovery}.swift
     compile_test DialMacroTests "${test_shared_sources[@]}" "$root/Sources/DialDriver/Output/MacroRunner.swift"
     compile_test DialSettingsFilesTests "${test_shared_sources[@]}"
     compile_test DialStudioPresetTests "${test_shared_sources[@]}" \
@@ -76,6 +76,7 @@ if [[ "$command" == test ]]; then
         "$root/Sources/DialDriver/Output/VirtualShuttleScrollMotion.swift" \
         "$root/Sources/DialDriver/Runtime/VirtualShuttleSession.swift"
     compile_test DialProfileTests "${test_shared_sources[@]}" \
+        "$root/Sources/DialDriver/Runtime/RuntimeMappings.swift" \
         "$root"/Sources/DialApp/Mappings/{ProfileSidebarSelection,DiagramPreview}.swift
     compile_test DialPresetEditTests "${test_shared_sources[@]}" \
         "$root"/Sources/DialApp/SettingsFiles/{PresetEditTransaction,AssistantRequestSyntax,DialIntelligencePlanner,DialAssistantSpecialists,DialAssistantSpecialistModel,DialRequestGrounding}.swift

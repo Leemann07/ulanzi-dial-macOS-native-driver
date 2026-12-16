@@ -71,6 +71,8 @@ struct DriverResponse: Codable {
     var snapshot: DriverSnapshot? = nil
     var error: String? = nil
     var appMenuShortcuts: [AppShortcutMatch]? = nil
+    // Absent on older drivers that require continuous polling.
+    var nextStatusCheck: TimeInterval? = nil
 }
 
 private enum DriverIPC {

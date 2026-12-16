@@ -2,7 +2,9 @@ import AppKit
 
 @MainActor
 final class DialDriverRuntime {
-    private let device = D100HDriver(bluetooth: D100HBluetooth(), usb: D100HUSB(interface: D100HUSBHID()))
+    private let bluetooth = D100HBluetooth()
+    private lazy var device = D100HDriver(bluetooth: bluetooth, usb: D100HUSB(interface: D100HUSBHID()))
+    private let updates = DriverStatusPublisher()
     private let output = ActionOutput()
     private let smoothScroller = SmoothScroller()
     private let buttonHold = ButtonHold()
@@ -13,7 +15,10 @@ final class DialDriverRuntime {
     private let virtualShuttleTransitionScroller = SmoothScroller()
     private let gestureClock = ContinuousClock()
     private var workspaceObservers: [NSObjectProtocol] = []
-    private var pulses: [D100HControl: Task<Void, Never>] = [:]
+    private enum Pulse: Hashable {
+        case control(D100HControl), combination, transition
+    }
+    private var pulses = ActivityPulses<Pulse>()
     private var lastDialTurn: D100HControl?
     private var gestureRecognizer = ButtonGestureRecognizer()
     private var gestureTimer: Task<Void, Never>?
@@ -21,17 +26,17 @@ final class DialDriverRuntime {
     private var combinationRecognizer = ButtonCombinationRecognizer()
     private var combinationTimer: Task<Void, Never>?
     private var combinationDeadline: ContinuousClock.Instant?
-    private var combinationActions: [ButtonCombination: DialAction] = [:]
-    private var combinationTriggers: Set<ButtonCombination> = []
     private var combinationCaptureToken: UUID?
     private var combinationCapture = ButtonCombinationCapture()
     private var previewInput = ButtonCombinationCapture()
-    private var previewCombinationPulse: Task<Void, Never>?
     private var accessibilityTimer: Timer?
     private var virtualShuttle = VirtualShuttleSession() {
         didSet {
             let position = virtualShuttle.position
-            if oldValue.position != position { onVirtualShuttlePositionChange?(position) }
+            if oldValue.position != position {
+                onVirtualShuttlePositionChange?(position)
+                updates.changed()
+            }
         }
     }
     private var virtualShuttleTimer: Task<Void, Never>?
@@ -41,15 +46,16 @@ final class DialDriverRuntime {
     private var virtualShuttleScroll: VirtualShuttleScrollRun?
     private var virtualShuttleGeneration = 0
     private var virtualShuttlePreviewing = false
-    private var requestedShuttlePreview: VirtualShuttlePreviewTarget?
+    private var requestedShuttlePreview: VirtualShuttlePreviewTarget? { resolved.requestedPreview }
     private var virtualShuttleTransitionDirection: Int?
-    private var virtualShuttleTransitionPulse: Task<Void, Never>?
     private var profileSession = ProfileSession()
-    private var mappings = DialMappings()
+    private var resolved: RuntimeMappings
+    private var mappings: DialMappings { resolved.settings }
     private var showsProfileSwitchOverlay: Bool
 
     private(set) var status = D100HStatus(connection: .stopped) {
         didSet {
+            updates.changed()
             if oldValue.connection != status.connection { onConnectionChange?() }
         }
     }
@@ -115,20 +121,24 @@ final class DialDriverRuntime {
 
     init(defaults: UserDefaults = SharedDriverSettings.defaults) {
         showsProfileSwitchOverlay = defaults.bool(forKey: SharedDriverSettings.profileSwitchOverlayKey)
+        var initial = DialMappings()
         if let saved = defaults.object(forKey: SharedDriverSettings.mappingsKey) {
             if let data = saved as? Data, let settings = try? JSONDecoder().decode(DialMappings.self, from: data) {
-                mappings = settings
+                initial = settings
             } else {
                 mappingError = String(localized: "Saved mappings could not be read. The driver uses the defaults and preserves the saved data.")
             }
         }
+        resolved = RuntimeMappings(initial)
     }
 
     func start() {
         guard workspaceObservers.isEmpty else { return }
+        output.onHoldChange = { [weak self] in self?.monitorHeldOutput() }
         device.onEvent = { [weak self] event in self?.receive(event) }
         device.onStatus = { [weak self] status in
             guard let self else { return }
+            if status.connection == .connected, self.status.connection != .connected { refreshAccessibility() }
             self.status = status
             if status.connection != .connected {
                 setCombinationCapture(nil)
@@ -148,6 +158,9 @@ final class DialDriverRuntime {
                     self?.cancelOutput()
                     self?.profileSwitchOverlay.hide()
                     if let application = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication {
+                        if application.bundleIdentifier == SharedDriverSettings.appIdentifier {
+                            self?.bluetooth.resumeDiscovery()
+                        }
                         self?.observeProfileApplication(application)
                     } else {
                         self?.refreshActiveProfile()
@@ -163,12 +176,30 @@ final class DialDriverRuntime {
                 }
             },
             notifications.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.cancelOutput() }
+                MainActor.assumeIsolated {
+                    self?.cancelOutput()
+                    self?.bluetooth.setSleeping(true)
+                }
+            },
+            notifications.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+                MainActor.assumeIsolated { self?.bluetooth.setSleeping(false) }
             },
             notifications.addObserver(forName: NSWorkspace.sessionDidResignActiveNotification, object: nil, queue: .main) { [weak self] _ in
                 MainActor.assumeIsolated { self?.cancelOutput() }
             }
         ]
+        device.start()
+    }
+
+    // Repeats and macros check permission at dispatch. A locked click or held key
+    // may have no further events until release, so keep the safety check for those.
+    private func monitorHeldOutput() {
+        guard output.hasHeldOutput else {
+            accessibilityTimer?.invalidate()
+            accessibilityTimer = nil
+            return
+        }
+        guard accessibilityTimer == nil else { return }
         let timer = Timer(timeInterval: 2, repeats: true) { [weak self] timer in
             guard let self else {
                 timer.invalidate()
@@ -179,11 +210,11 @@ final class DialDriverRuntime {
         timer.tolerance = 0.25
         RunLoop.main.add(timer, forMode: .common)
         accessibilityTimer = timer
-        device.start()
     }
 
     func stop() {
         profileSwitchOverlay.hide()
+        output.onHoldChange = nil
         accessibilityTimer?.invalidate()
         accessibilityTimer = nil
         for observer in workspaceObservers { NSWorkspace.shared.notificationCenter.removeObserver(observer) }
@@ -219,7 +250,7 @@ final class DialDriverRuntime {
     func setVirtualShuttlePreview(_ target: VirtualShuttlePreviewTarget?) {
         guard target != requestedShuttlePreview else { return }
         if virtualShuttlePreviewing { cancelVirtualShuttle() }
-        requestedShuttlePreview = target
+        resolved.setPreview(target)
     }
 
     func setProfileSwitchOverlay(_ enabled: Bool) {
@@ -238,7 +269,8 @@ final class DialDriverRuntime {
 
     func refreshAccessibility() {
         let trusted = AXIsProcessTrusted()
-        if accessibility, !trusted { cancelOutput() }
+        if !trusted, accessibility || output.hasHeldOutput { cancelOutput() }
+        if accessibility != trusted { updates.changed() }
         accessibility = trusted
     }
 
@@ -246,10 +278,9 @@ final class DialDriverRuntime {
         mappingError = nil
         guard mappings != settings else { return }
         cancelOutput(resetGroups: mappings.macros != settings.macros)
-        mappings = settings
+        resolved = RuntimeMappings(settings, activeID: activeProfile.id, preview: requestedShuttlePreview)
         profileSession.reconcile(in: mappings)
         refreshActiveProfile()
-        refreshCombinationActions()
     }
 
     func refreshActiveProfile() {
@@ -276,8 +307,9 @@ final class DialDriverRuntime {
             if virtualShuttlePosition != nil || !virtualShuttleTransitions.isEmpty { cancelVirtualShuttle() }
             cancelCombinationInput()
         }
+        if activeProfile != profile { updates.changed() }
         activeProfile = profile
-        if changed { refreshCombinationActions() }
+        resolved.activate(profile.id)
     }
 
     func activateProfile(_ selection: ProfileSwitchTarget, showOverlay: Bool = false) {
@@ -323,8 +355,7 @@ final class DialDriverRuntime {
     private var settingsIsFrontmost: Bool { frontmostSettingsApplication != nil }
 
     private func isValidShuttlePreview(_ target: VirtualShuttlePreviewTarget, for application: NSRunningApplication) -> Bool {
-        target.ownerPID == application.processIdentifier
-            && (target.profileID == nil || mappings.profile(withID: target.profileID) != nil)
+        target.ownerPID == application.processIdentifier && resolved.previewShuttle != nil
     }
 
     private func canContinue(in pid: pid_t) -> Bool {
@@ -364,6 +395,7 @@ final class DialDriverRuntime {
     }
 
     private func receive(_ event: D100HEvent) {
+        updates.changed()
         if event.phase != .up {
             lastInput = event.control
             flash(event.control)
@@ -394,12 +426,13 @@ final class DialDriverRuntime {
         guard !receiveVirtualShuttle(event, target: target, profileID: profile), activeProfile.id == profile else { return }
 
         let now = gestureClock.now
+        let combinationTriggers = resolved.active.combinationTriggers
         if combinationTriggers.isEmpty {
             receiveMappedInput(event, at: now, target: target, profileID: profile)
             scheduleGestureDeadline(target: target, profileID: profile)
             return
         }
-        let legacyTurnButtons = legacyTurnButtons(for: event, profileID: profile)
+        let legacyTurnButtons = event.phase == .step ? resolved.active.legacyTurnButtons[event.control] ?? [] : []
         let outputs = combinationRecognizer.receive(event, configured: combinationTriggers, legacyTurnButtons: legacyTurnButtons, at: now)
         processCombinationOutputs(outputs, target: target, profileID: profile)
         scheduleCombinationDeadline(target: target, profileID: profile)
@@ -410,14 +443,14 @@ final class DialDriverRuntime {
         let control = event.control
         if event.phase == .up { buttonHold.end(control) }
 
-        let enabled = event.phase == .down ? mappings.enabledGestures(for: control, profileID: profileID) : []
+        let enabled = event.phase == .down ? resolved.active.enabledGestures[control] ?? [] : []
         let gestures = gestureRecognizer.receive(event, enabled: enabled, at: time, excluding: combinationRecognizer.bufferedButtons)
         dispatchGestures(gestures.triggers, target: target, profileID: profileID)
         guard !gestures.handled, event.phase != .up, activeProfile.id == profileID else { return }
 
-        let action = mappings.action(for: control, profileID: profileID)
+        let action = resolved.active.actions[control] ?? .none
         if control.isRotation && action.kind != .smoothScroll { smoothScroller.cancel() }
-        let mode = mappings.options(for: control, profileID: profileID).repeatMode
+        let mode = resolved.active.repeatModes[control] ?? .once
         let pid = target.processIdentifier
         let canContinue = { [weak self] in self?.canContinue(in: pid) == true }
         if control.supportsHold, case .modifierHold(let modifiers) = action {
@@ -437,33 +470,11 @@ final class DialDriverRuntime {
         }
     }
 
-    private func refreshCombinationActions() {
-        let profile = activeProfile.id
-        let shuttle = mappings.effectiveVirtualShuttle(profileID: profile).trigger
-        combinationActions = mappings.effectiveCombinations(profileID: profile).filter { combination, action in
-            combination.isValid && !shuttle.reserves(combination) && mappings.isActionAssigned(action)
-        }
-        combinationTriggers = Set(combinationActions.keys)
-    }
-
     private func cancelCombinationInput() {
         combinationTimer?.cancel()
         combinationTimer = nil
         combinationDeadline = nil
         combinationRecognizer = ButtonCombinationRecognizer()
-    }
-
-    private func legacyTurnButtons(for event: D100HEvent, profileID: String?) -> Set<D100HControl> {
-        guard event.phase == .step else { return [] }
-        let gesture: ButtonGesture
-        switch event.control {
-        case .clockwise: gesture = .clockwise
-        case .counterclockwise: gesture = .counterclockwise
-        default: return []
-        }
-        return Set(D100HControl.allCases.filter { control in
-            control.supportsHold && mappings.isActionAssigned(mappings.gestureAction(for: gesture, control: control, profileID: profileID))
-        })
     }
 
     private func processCombinationOutputs(_ outputs: [ButtonCombinationRecognizer.Output],
@@ -474,7 +485,7 @@ final class DialDriverRuntime {
             case .input(let event, let time):
                 receiveMappedInput(event, at: time, target: target, profileID: profileID)
             case .combination(let combination):
-                guard let action = combinationActions[combination] else { continue }
+                guard let action = resolved.active.combinations[combination] else { continue }
                 if combination.dial?.isRotation == true && action.kind != .smoothScroll { smoothScroller.cancel() }
                 dispatch(action, target: target)
             }
@@ -537,11 +548,11 @@ final class DialDriverRuntime {
         for trigger in triggers {
             guard gestureTargetIsCurrent(target, profileID: profileID) else { return }
             if let gesture = trigger.gesture {
-                let action = mappings.gestureAction(for: gesture, control: trigger.control, profileID: profileID)
+                let action = resolved.active.gestures[trigger.control]?[gesture] ?? .none
                 if gesture.dialControl != nil, action.kind != .smoothScroll { smoothScroller.cancel() }
                 dispatch(action, target: target)
             } else {
-                dispatch(mappings.action(for: trigger.control, profileID: profileID), target: target)
+                dispatch(resolved.active.actions[trigger.control] ?? .none, target: target)
             }
         }
     }
@@ -576,36 +587,38 @@ final class DialDriverRuntime {
         case .counterclockwise, .heldCounterclockwise: dialSteps &-= 1
         default: break
         }
-        pulses[control]?.cancel()
+        pulses.flash(.control(control))
         activeControls.insert(control)
-        pulses[control] = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .milliseconds(240))
-            guard !Task.isCancelled, let self else { return }
-            activeControls.remove(control)
-            pulses.removeValue(forKey: control)
-        }
     }
 
     private func clearActivity() {
-        for pulse in pulses.values { pulse.cancel() }
-        pulses.removeAll()
+        pulses = ActivityPulses()
         activeControls.removeAll()
         lastInput = nil
         lastDialTurn = nil
         previewInput = ButtonCombinationCapture()
-        previewCombinationPulse?.cancel()
-        previewCombinationPulse = nil
         previewCombination = nil
     }
 
     private func flashCombination(_ combination: ButtonCombination) {
-        previewCombinationPulse?.cancel()
+        pulses.flash(.combination)
         previewCombination = combination
-        previewCombinationPulse = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .milliseconds(240))
-            guard !Task.isCancelled, let self else { return }
-            previewCombination = nil
-            previewCombinationPulse = nil
+    }
+
+    func prepareSnapshot() -> TimeInterval {
+        let now = ProcessInfo.processInfo.systemUptime
+        updates.acknowledge(now: now, checkAccess: refreshAccessibility)
+        expireHighlights(at: now)
+        return pulses.nextCheck(at: now)
+    }
+
+    private func expireHighlights(at now: TimeInterval) {
+        for pulse in pulses.expire(at: now) {
+            switch pulse {
+            case .control(let control): activeControls.remove(control)
+            case .combination: previewCombination = nil
+            case .transition: clearVirtualShuttleTransitions()
+            }
         }
     }
 }
@@ -636,7 +649,7 @@ private extension DialDriverRuntime {
     }
 
     func receiveVirtualShuttle(_ event: D100HEvent, target: NSRunningApplication?, profileID: String?) -> Bool {
-        let settings = mappings.effectiveVirtualShuttle(profileID: profileID)
+        let settings = target == nil ? resolved.previewShuttle ?? resolved.active.shuttle : resolved.active.shuttle
         guard settings.trigger != .off else {
             if virtualShuttlePreviewing { cancelVirtualShuttle() }
             return false
@@ -720,8 +733,7 @@ private extension DialDriverRuntime {
     }
 
     func clearVirtualShuttleTransitions() {
-        virtualShuttleTransitionPulse?.cancel()
-        virtualShuttleTransitionPulse = nil
+        pulses.cancel(.transition)
         virtualShuttleTransitionDirection = nil
         virtualShuttleMovement = nil
         virtualShuttleTransitions.removeAll()
@@ -729,18 +741,16 @@ private extension DialDriverRuntime {
 
     func recordVirtualShuttleTransitions(_ movement: VirtualShuttleSession.Movement,
                                          assigned: [VirtualShuttleControl]) {
+        let now = ProcessInfo.processInfo.systemUptime
+        expireHighlights(at: now)
         if virtualShuttleTransitionDirection != movement.direction { virtualShuttleTransitions.removeAll() }
         virtualShuttleTransitionDirection = movement.direction
         virtualShuttleMovement = movement.directTransition
         virtualShuttleTransitions.insert(movement.directTransition)
         virtualShuttleTransitions.formUnion(movement.crossedTransitions)
         virtualShuttleTransitions.formUnion(assigned)
-        virtualShuttleTransitionPulse?.cancel()
-        virtualShuttleTransitionPulse = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .milliseconds(240))
-            guard !Task.isCancelled else { return }
-            self?.clearVirtualShuttleTransitions()
-        }
+        pulses.flash(.transition, now: now)
+        updates.changed()
     }
 
     func stopVirtualShuttleZone() {

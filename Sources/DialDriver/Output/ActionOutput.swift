@@ -18,10 +18,15 @@ final class ActionOutput {
         case virtualShuttle
     }
 
-    private var heldKeys: [HeldShortcutInput: HeldKey] = [:]
-    private var modifierHolds: [D100HControl: KeyboardModifiers] = [:]
-    private var virtualShuttleModifiers: KeyboardModifiers = []
-    private var lockedClicks: [MouseClick: KeyboardModifiers] = [:]
+    var onHoldChange: (() -> Void)?
+    var hasHeldOutput: Bool {
+        !heldKeys.isEmpty || !modifierHolds.isEmpty || !virtualShuttleModifiers.isEmpty || !lockedClicks.isEmpty
+    }
+
+    private var heldKeys: [HeldShortcutInput: HeldKey] = [:] { didSet { onHoldChange?() } }
+    private var modifierHolds: [D100HControl: KeyboardModifiers] = [:] { didSet { onHoldChange?() } }
+    private var virtualShuttleModifiers: KeyboardModifiers = [] { didSet { onHoldChange?() } }
+    private var lockedClicks: [MouseClick: KeyboardModifiers] = [:] { didSet { onHoldChange?() } }
 
     private static let modifierKeys: [(flag: CGEventFlags, key: CGKeyCode, sides: UInt64, left: UInt64)] = [
         (.maskControl, CGKeyCode(kVK_Control), UInt64(NX_DEVICELCTLKEYMASK | NX_DEVICERCTLKEYMASK), UInt64(NX_DEVICELCTLKEYMASK)),

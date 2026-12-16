@@ -42,13 +42,13 @@ final class DialModel: ObservableObject {
     private let defaults = SharedDriverSettings.defaults
     private let ipc = DriverIPCClient()
     private let ipcQueue = DispatchQueue(label: "Dial OSS settings connection", qos: .userInitiated)
-    private var refreshTimer: Timer?
+    private let statusMonitor = SettingsStatusMonitor()
+    private var refreshQueued = false
     private var launchInProgress = false
     private var refreshInProgress = false
     private var commandRevision = 0
     private var restartingDriverAfterLoginChange = false
     private var replyToTermination: (() -> Void)?
-    private var nextOfflinePoll = Date.distantPast
     private var lastReportedDriverError: String?
     private var pendingMappings: DialMappings?
     private var pendingProfileSwitchOverlay: Bool?
@@ -144,19 +144,21 @@ final class DialModel: ObservableObject {
         migrateLegacyLoginItem()
         refreshLoginState()
         if !inBackground {
-            let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
-                MainActor.assumeIsolated { self?.refreshDriver() }
+            statusMonitor.start(visible: NSApp.occlusionState.contains(.visible), pendingChanges: { [weak self] in
+                self?.pendingMappings != nil || self?.pendingProfileSwitchOverlay != nil
+            }) { [weak self] in
+                self?.refreshDriver()
             }
-            timer.tolerance = 0.01
-            refreshTimer = timer
-            RunLoop.main.add(timer, forMode: .common)
         }
         launchDriver(completion: completion)
     }
 
+    func setSettingsVisible(_ visible: Bool) {
+        statusMonitor.setVisible(visible)
+    }
+
     func stop() {
-        refreshTimer?.invalidate()
-        refreshTimer = nil
+        statusMonitor.stop()
         endCombinationCapture()
         if let pendingMappings {
             _ = try? ipcQueue.sync { try ipc.send(.updateMappings(pendingMappings)) }
@@ -214,7 +216,7 @@ final class DialModel: ObservableObject {
                 if let error = try ipc.send(command).error { throw CommandFailure(message: error) }
             }
             DispatchQueue.main.async {
-                self?.refreshDriver(force: true)
+                self?.refreshDriver()
                 switch result {
                 case .success: completion(nil)
                 case .failure(let error): completion(error)
@@ -314,19 +316,19 @@ final class DialModel: ObservableObject {
     func refreshAfterSettingsChange() {
         guard !preview else { return }
         refreshLoginState()
-        refreshDriver(force: true)
+        refreshDriver()
     }
 
     func setSettingsWindowIsKey(_ isKey: Bool) {
         guard settingsWindowIsKey != isKey else { return }
         settingsWindowIsKey = isKey
-        if !preview { refreshDriver(force: true) }
+        if !preview { refreshDriver() }
     }
 
     func setVirtualShuttlePreview(_ target: VirtualShuttlePreviewTarget?) {
         guard requestedShuttlePreview != target else { return }
         requestedShuttlePreview = target
-        if !preview { refreshDriver(force: true) }
+        if !preview { refreshDriver() }
     }
 
     func showsVirtualShuttleActivity(for profileID: String?) -> Bool {
@@ -352,14 +354,18 @@ final class DialModel: ObservableObject {
                 guard let self else { return }
                 self.launchInProgress = false
                 if let error { self.driverError = error.localizedDescription }
-                if self.refreshTimer != nil { self.refreshDriver(force: true) }
+                if self.statusMonitor.isRunning { self.refreshDriver() }
                 completion?()
             }
         }
     }
 
-    private func refreshDriver(force: Bool = false) {
-        guard !refreshInProgress, force || driverReachable || Date() >= nextOfflinePoll else { return }
+    private func refreshDriver() {
+        guard !refreshInProgress else {
+            refreshQueued = true
+            return
+        }
+        statusMonitor.requesting()
         refreshInProgress = true
         let revision = commandRevision
         let sentMappings = pendingMappings
@@ -371,20 +377,30 @@ final class DialModel: ObservableObject {
             let result = Result { try ipc.send(command) }
             DispatchQueue.main.async {
                 guard let self else { return }
-                self.refreshInProgress = false
+                defer {
+                    self.refreshInProgress = false
+                    if self.refreshQueued {
+                        self.refreshQueued = false
+                        self.refreshDriver()
+                    }
+                }
+                self.statusMonitor.received(try? result.get())
                 switch result {
                 case .success(let response):
                     if let snapshot = response.snapshot {
                         if response.error == nil {
                             if self.pendingMappings == sentMappings { self.pendingMappings = nil }
                             if self.pendingProfileSwitchOverlay == sentOverlay { self.pendingProfileSwitchOverlay = nil }
+                            if sentMappings != nil || sentOverlay != nil {
+                                // Flush any subsequent edit and restore the current preview target.
+                                self.refreshQueued = true
+                            }
                         }
                         if self.commandRevision == revision { self.applySnapshot(snapshot) }
                     }
                     if let error = response.error { self.reportDriverError(error) }
                 case .failure:
                     guard self.commandRevision == revision else { return }
-                    self.nextOfflinePoll = Date().addingTimeInterval(1)
                     if self.driverReachable {
                         self.driverReachable = false
                         self.status = D100HStatus(connection: .stopped)
@@ -445,6 +461,7 @@ final class DialModel: ObservableObject {
             self.pendingMappings = nil
         }
         let response = try ipcQueue.sync { try ipc.send(command) }
+        statusMonitor.received(response)
         if let error = response.error { throw CommandFailure(message: error) }
         if let snapshot = response.snapshot { applySnapshot(snapshot) }
     }
@@ -455,7 +472,7 @@ final class DialModel: ObservableObject {
         } catch {
             driverError = error.localizedDescription
         }
-        refreshDriver(force: true)
+        refreshDriver()
     }
 
     func setHaptics(_ enabled: Bool) {
@@ -585,7 +602,7 @@ final class DialModel: ObservableObject {
         guard !preview else { return }
         defaults.set(show, forKey: SharedDriverSettings.profileSwitchOverlayKey)
         pendingProfileSwitchOverlay = show
-        refreshDriver(force: true)
+        refreshDriver()
     }
 
     func setVirtualShuttleOverlayAppearance(_ appearance: VirtualShuttleOverlayAppearance) {
@@ -886,7 +903,7 @@ final class DialModel: ObservableObject {
             activeProfile = previewProfileSession.active(in: mappings)
         } else {
             pendingMappings = settings
-            refreshDriver(force: true)
+            refreshDriver()
         }
     }
 

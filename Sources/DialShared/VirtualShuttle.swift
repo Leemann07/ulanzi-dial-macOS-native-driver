@@ -104,7 +104,7 @@ enum VirtualShuttleControl: Hashable, Codable, Sendable {
     }
 }
 
-struct VirtualShuttleEventRepetition: Codable, Equatable {
+struct VirtualShuttleEventRepetition: Codable, Hashable {
     var count: Int
     var intervalMilliseconds: Int
     var startDelayMilliseconds: Int
@@ -114,7 +114,7 @@ struct VirtualShuttleEventRepetition: Codable, Equatable {
     var startDelay: Int { min(max(startDelayMilliseconds, 0), MacroStep.delayRange.upperBound) }
 }
 
-struct VirtualShuttleBinding: Codable, Equatable {
+struct VirtualShuttleBinding: Codable, Hashable {
     var action: DialAction = .none
     var repeats = false
     var repeatIntervalMilliseconds: Int?

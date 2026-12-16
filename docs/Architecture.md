@@ -62,6 +62,20 @@ flowchart TB
 
 The runtime selects the app’s default profile unless an active override applies. **All Applications** provides fallback mappings. The runtime gives Virtual Shuttle first use of the controls it reserves, then checks configured combinations and button gestures before falling through to individual mappings. Posting input events requires Accessibility. When Settings is in the foreground, input can light up the diagram and be used to preview Virtual Shuttle or record combinations. [Runtime](../Sources/DialDriver/Runtime/DialDriverRuntime.swift) · [Profile selection](../Sources/DialShared/ProfileSession.swift)
 
+## Idle work and live updates
+
+The driver starts AppKit and creates one menu bar item at launch. **When Connected** shows it while at least one device is connected. **Always** and **Never** override that rule. The same button and menu stay attached across disconnects and reconnects.
+
+The driver remembers the last verified Bluetooth dial locally. It asks Core Bluetooth to reconnect and also checks for a replacement dial, including devices advertising only a name. Three-second scan windows start 8, 16, 30 and then 60 seconds apart. Activating Settings, waking the Mac or choosing **Reconnect** restarts fast discovery. A working USB connection stops Bluetooth discovery. The connected dial keeps its one-second heartbeat.
+
+The driver shares repeated gesture and Virtual Shuttle tables when reading profiles and caches the current mappings. Edits keep each profile independent. Visible Settings requests snapshots on changes, up to 30 times per second during active input. It also refreshes when a highlight expires and checks every two seconds for missed notifications and Accessibility changes. Hidden Settings pauses polling while still retrying undelivered edits. Held output retains its own permission checks.
+
+### Repeatable driver measurements
+
+Run `python3 scripts/measure-driver.py` on macOS to sample the running driver three times for 60 seconds each. The script reports CPU as a percentage of one core, interrupt wakeups per second, physical footprint and resident memory. It never sends commands to the driver. Use `--pid` to select an isolated test process.
+
+Keep profiles, hardware, build type and foreground app the same when comparing revisions. Measure connected and disconnected states separately with Settings closed, visible and minimised. Allow two minutes after disconnect for discovery to settle. Measure reconnect latency, first input, Virtual Shuttle transitions, application switching and USB handoff separately.
+
 ## Preset tools and approved edits
 
 The bundled `dial-oss-mcp` process serves tools over stdio. It reads saved mappings, validates local backups, previews imports, and looks up app shortcuts using installed Help and live menus when available. Live menu lookup goes through the running driver with Accessibility access. [MCP tool reference](MCPTools.md) · [Preset tool implementation](../Sources/DialMCP/PresetTools.swift)

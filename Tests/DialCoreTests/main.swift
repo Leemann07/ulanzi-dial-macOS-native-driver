@@ -15,6 +15,10 @@ runTests("Dial protocol and scroll motion", [
     ("Limits hold support to physical buttons", testHoldSupport),
     ("Drains queued detents without losing distance", testQueuedDetents),
     ("Caps backlog and frame delta after a stall", testScrollStall),
+    ("Spaces fallback scans while a dial is absent", testDiscoveryBackoff),
+    ("Recovers from missing or unresponsive dials", testDiscoveryRecovery),
+    ("Lets a replacement dial through after a failed handshake", testFailedPairedDial),
+    ("Recognizes Bluetooth name-only advertisements", testNameOnlyDiscovery),
 ])
 
 await runAsyncTests("D100H connections", [
